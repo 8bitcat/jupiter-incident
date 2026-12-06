@@ -1,15 +1,38 @@
 // Allt ljud görs i Web Audio, utan ljudfiler: brus, Jupiters radiostorm (L- och S-bursts), "röster" i bruset,
 // knackningar, larm, motorbränning och puzzlets bärvåg. Startas vid första tryck (iOS kräver det).
 let ctx = null, master = null, noiseBuf = null, bed = null, tone = null, drone = null;
-let muted = false;
+let muted = false, tystEl = null, topp = null, musOnskad = 0;
+
+// iPhone: Web Audio följer annars ljudlöst-knappen, och då hörs ingenting alls (Carl 2026-12-06).
+// 'playback' = som en video- eller musikapp. Äldre iOS utan audioSession: ett tyst <audio>-element i loop.
+function ljudlage() {
+  try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } } catch { /* ok */ }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if (!ios || tystEl) return;
+  try {
+    const n = 2000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, str) => [...str].forEach((c, i) => (b[o + i] = c.charCodeAt(0)));
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+    tystEl = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); tystEl.loop = true; tystEl.setAttribute('playsinline', '');
+    tystEl.play().catch(() => { tystEl = null; });
+  } catch { tystEl = null; }
+}
+// webben: ljud får starta först vid ett tryck – det första trycket var som helst räcker
+for (const ev of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(ev, () => initAudio(), true);
+// iPhone pausar ljudet när appen läggs undan – starta igen när den kommer tillbaka
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); });
 
 export function audioReady() { return !!ctx; }
 
 export function initAudio() {
-  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  ljudlage();
+  if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => {}); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   ctx = new AC();
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
   master = ctx.createGain(); master.gain.value = muted ? 0 : 0.9; master.connect(ctx.destination);
+  topp = ctx.createAnalyser(); topp.fftSize = 2048; master.connect(topp);
+  setTimeout(() => { if (musOnskad > 0) setMusic(musOnskad); }, 0);
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   // Statisk bädd: brus genom bandpass, nivån styrs av setStatic
@@ -140,7 +163,101 @@ export function blip(f = 1200, len = 0.04, vol = 0.06) {
   o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
   o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.01);
 }
-export const chatTick = () => blip(2200 + Math.random() * 300, 0.015, 0.018);
+// ett nytt chattmeddelande: det gamla pipet (Carl 12-06: «ta inte bort det gamla») plus ett mjukt "plopp" som hörs i telefonens högtalare
+export function chatTick() {
+  if (!ctx) return;
+  blip(2200 + Math.random() * 300, 0.015, 0.018);
+  const t = now(), o = ctx.createOscillator(), g = ctx.createGain(), f = 1500 + Math.random() * 250;
+  o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.45, t + 0.04);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.1);
+}
+
+// NASA:s Quindar-toner: pip före (2525 Hz) och efter (2475 Hz) varje radiosändning
+export function quindar(slut = false) {
+  if (!ctx || muted) return Promise.resolve();
+  const t = now() + 0.02, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.value = slut ? 2475 : 2525;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.setValueAtTime(0.05, t + 0.24); g.gain.linearRampToValueAtTime(0, t + 0.25);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.27);
+  return new Promise((r) => setTimeout(r, 320));
+}
+
+// högsta nivån just nu (0–1), för testerna
+export function niva() { if (!topp) return 0; const d = new Float32Array(topp.fftSize); topp.getFloatTimeDomainData(d); return d.reduce((m, x) => Math.max(m, Math.abs(x)), 0); }
+
+// ---------- musiken i menyerna: långsam, mörk rymdmusik som görs här och nu (ingen ljudfil) ----------
+// D-moll med en främmande ton i varje ackord: Dm(add9) – B♭maj7(#11) – Gm(add9) – A7sus4(♭9). Över det
+// glesa klockor ur D-moll med eko, och ibland ett radiosus. Spelar i start, filer, tråd och inställningar,
+// tystnar när ett segment eller ett pussel öppnas.
+const ACKORD = [[38, 50, 53, 57, 64], [34, 46, 53, 57, 64], [31, 50, 55, 58, 69], [33, 52, 55, 58, 62]];
+const KLOCKOR = [74, 76, 77, 81, 84, 86, 89];
+const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+let mus = null;
+function musikBuss() {
+  if (mus) return mus;
+  const ut = ctx.createGain(); ut.gain.value = 0; ut.connect(master);
+  // efterklang: brus som klingar av under 4 s
+  const len = ctx.sampleRate * 4, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+  const rev = ctx.createConvolver(); rev.buffer = ir; const revG = ctx.createGain(); revG.gain.value = 0.55; rev.connect(revG); revG.connect(ut);
+  const eko = ctx.createDelay(2); eko.delayTime.value = 0.43; const ekoG = ctx.createGain(); ekoG.gain.value = 0.42;
+  eko.connect(ekoG); ekoG.connect(eko); ekoG.connect(rev); ekoG.connect(ut);
+  mus = { ut, rev, eko, niva: 0, nasta: 0, ackord: 0, timer: 0, klocka: 0, sus: 0 };
+  return mus;
+}
+function ackord(t0, notes) {
+  const LEN = 10, A = 3.5, R = 4.5, lp = ctx.createBiquadFilter(), g = ctx.createGain();
+  lp.type = 'lowpass'; lp.Q.value = 0.7; lp.frequency.setValueAtTime(520, t0); lp.frequency.linearRampToValueAtTime(950, t0 + LEN * 0.55); lp.frequency.linearRampToValueAtTime(600, t0 + LEN + R);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + A); g.gain.setValueAtTime(1, t0 + LEN); g.gain.linearRampToValueAtTime(0, t0 + LEN + R);
+  lp.connect(g); g.connect(mus.ut); g.connect(mus.rev);
+  const slut = t0 + LEN + R + 0.1;
+  notes.forEach((m, i) => {
+    if (i === 0) { // basen: ren sinus, en oktav upp så att telefonen kan återge den
+      const o = ctx.createOscillator(), bg = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz(m + 12); bg.gain.value = 0.11;
+      o.connect(bg); bg.connect(g); o.start(t0); o.stop(slut); return;
+    }
+    for (const [typ, cent, amp] of [['sawtooth', -7, 0.022], ['triangle', 6, 0.04]]) {
+      const o = ctx.createOscillator(), og = ctx.createGain(); o.type = typ; o.frequency.value = hz(m); o.detune.value = cent; og.gain.value = amp;
+      o.connect(og); og.connect(lp); o.start(t0); o.stop(slut);
+    }
+  });
+  return LEN;
+}
+function klocka(t) {
+  const m = KLOCKOR[Math.floor(Math.random() * KLOCKOR.length)], amp = 0.03 + Math.random() * 0.03;
+  for (const [mm, a] of [[m, amp], ...(Math.random() < 0.3 ? [[m - 5, amp * 0.6]] : [])]) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz(mm);
+    const o2 = ctx.createOscillator(), g2 = ctx.createGain(); o2.type = 'sine'; o2.frequency.value = hz(mm) * 2.76; g2.gain.value = 0.25; // klockans övertoner
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(a, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(mus.eko); g.connect(mus.rev); g.connect(mus.ut);
+    o.start(t); o2.start(t); o.stop(t + 3.3); o2.stop(t + 3.3);
+  }
+}
+function radiosus(t) {
+  const n = noise(), bp = ctx.createBiquadFilter(), g = ctx.createGain(), d = 5 + Math.random() * 3;
+  bp.type = 'bandpass'; bp.Q.value = 6; bp.frequency.setValueAtTime(380, t); bp.frequency.exponentialRampToValueAtTime(1500, t + d * 0.6); bp.frequency.exponentialRampToValueAtTime(500, t + d);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.11, t + d * 0.5); g.gain.linearRampToValueAtTime(0, t + d);
+  n.connect(bp); bp.connect(g); g.connect(mus.rev); g.connect(mus.ut); n.start(t); n.stop(t + d + 0.1);
+}
+function musikVarv() {
+  if (!mus || mus.niva <= 0) { if (mus) mus.timer = 0; return; }
+  mus.timer = setTimeout(musikVarv, 400);
+  if (ctx.state !== 'running') return;
+  const t = now();
+  if (mus.nasta < t + 1.5) { const s = Math.max(mus.nasta, t + 0.1); mus.nasta = s + ackord(s, ACKORD[mus.ackord++ % ACKORD.length]); }
+  if (mus.klocka < t) { klocka(t + 0.05); mus.klocka = t + 2.5 + Math.random() * 5; }
+  if (mus.sus < t) { if (mus.sus) radiosus(t + 0.05); mus.sus = t + 14 + Math.random() * 16; }
+}
+// nivå 0–1; 0 tonar ut på ett par sekunder
+export function setMusic(niva = 1) {
+  musOnskad = niva;
+  if (!ctx) return;
+  musikBuss();
+  mus.niva = niva;
+  mus.ut.gain.setTargetAtTime(niva * 0.9, now(), niva > 0 ? 1.2 : 0.5);
+  if (niva > 0 && !mus.timer) { mus.klocka = now() + 2; musikVarv(); }
+}
 
 // Puzzlets bärvåg: en ton som blir renare ju närmare spelaren är
 export function setTone(on, freq = 440, purity = 0) {

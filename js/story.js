@@ -30,7 +30,7 @@ export const CREW = {
 };
 
 const fans = ['xXpixelkidXx', 'hej_fran_malmo', 'ohio_dave', 'mooncake22', 'gg_no_re', 'lilmonk', 'Kappa_Kid', 'nightowl_99',
-  'ruth_stan', 'speedrun_steve', 'astro_bex', 'tobbe_gbg', 'rainyday', 'pancakez', 'deadbeef', 'sk8rgrl2011'];
+  'ruth_stan', 'speedrun_steve', 'astro_bex', 'tx_tommy', 'rainyday', 'pancakez', 'deadbeef', 'sk8rgrl2011'];
 
 export const SEGMENTS = [
   {
@@ -39,7 +39,7 @@ export const SEGMENTS = [
     puzzle: { type: 'tune', f: 0.32, p: 0.55, tol: 0.08, tutorial: true },
     ev: [
       S('NILZ', 'Is it live? Chat, are we live?'),
-      C('xXpixelkidXx', 'WE ARE LIVE'), C('tobbe_gbg', 'NILZ I RYMDEN'), C('ohio_dave', 'hi from ohio'), C('gg_no_re', 'LETS GOOOO'),
+      C('xXpixelkidXx', 'WE ARE LIVE'), C('tx_tommy', 'USA USA USA'), C('ohio_dave', 'hi from ohio'), C('gg_no_re', 'LETS GOOOO'),
       S('MAYA', 'Okay, hi everyone! We are officially the first livestream to leave Earth orbit.'),
       S('JUN', 'First one with a chat. Delay is two seconds right now. Enjoy it, it only gets worse.'),
       C('mooncake22', 'maya ur hair is floating lol'), C('speedrun_steve', 'jun what category is space'),

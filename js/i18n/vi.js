@@ -7,7 +7,7 @@ export default {
   "LAUNCH DAY": "NGÀY PHÓNG",
   "Is it live? Chat, are we live?": "Lên sóng chưa? Chat ơi, mình live chưa?",
   "WE ARE LIVE": "LIVE RỒI",
-  "NILZ I RYMDEN": "NILZ I RYMDEN",
+  "USA USA USA": "USA USA USA",
   "hi from ohio": "chào từ ohio",
   "LETS GOOOO": "LÊN THÔIIII",
   "Okay, hi everyone! We are officially the first livestream to leave Earth orbit.": "Rồi, chào mọi người! Chính thức luôn, tụi mình là buổi livestream đầu tiên rời quỹ đạo Trái Đất.",

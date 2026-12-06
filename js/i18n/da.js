@@ -7,7 +7,7 @@ export default {
   "LAUNCH DAY": "OPSENDELSESDAGEN",
   "Is it live? Chat, are we live?": "Kører det? Chat, er vi live?",
   "WE ARE LIVE": "VI ER LIVE",
-  "NILZ I RYMDEN": "NILZ I RYMDEN",
+  "USA USA USA": "USA USA USA",
   "hi from ohio": "hej fra ohio",
   "LETS GOOOO": "LETS GOOOO",
   "Okay, hi everyone! We are officially the first livestream to leave Earth orbit.": "Okay, hej allesammen! Vi er officielt den første livestream, der forlader Jordens kredsløb.",

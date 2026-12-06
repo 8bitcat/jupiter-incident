@@ -7,7 +7,7 @@ export default {
   "LAUNCH DAY": "FIRLATMA GÜNÜ",
   "Is it live? Chat, are we live?": "Yayında mıyız? Chat, canlı mıyız?",
   "WE ARE LIVE": "CANLIYIZ",
-  "NILZ I RYMDEN": "NILZ I RYMDEN",
+  "USA USA USA": "USA USA USA",
   "hi from ohio": "ohio'dan selamlar",
   "LETS GOOOO": "GİDİYORUZZZZ",
   "Okay, hi everyone! We are officially the first livestream to leave Earth orbit.": "Tamam, herkese selam! Resmen Dünya yörüngesinden çıkan ilk canlı yayınız.",

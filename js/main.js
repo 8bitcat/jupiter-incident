@@ -52,7 +52,7 @@ function updateBadge() { const n = allPosts().length - S.seen; const b = $('#bad
 let tab = 'files';
 tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; A.initAudio(); A.blip(800, 0.03, 0.04); show(b.dataset.tab); });
 function show(name) {
-  tab = name; tabs.hidden = false;
+  tab = name; tabs.hidden = false; A.setMusic(1);
   tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
   view.scrollTop = 0;
   ({ files: renderFiles, thread: renderThread, settings: renderSettings })[name]();
@@ -61,7 +61,7 @@ function show(name) {
 
 // ---------- start ----------
 function boot() {
-  tabs.hidden = true;
+  tabs.hidden = true; A.initAudio(); A.setMusic(1);  // i appen får ljudet starta direkt; på webben vid första trycket
   view.innerHTML = `<div class="boot">
     <div class="feedwrap bootfeed"><canvas id="bootcv"></canvas></div>
     <h1><small>${esc(t('A FOUND-FOOTAGE HORROR GAME'))}</small>2011 JUPITER<br>INCIDENT</h1>
@@ -227,7 +227,7 @@ function renderSettings() {
 // ---------- pussel ----------
 let curPz = null;
 function openPuzzle(s) {
-  ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(s.id)} · ${s.id === 12 ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</span><button class="x">✕</button></div><div class="pz"></div>`;
+  A.setMusic(0); ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(s.id)} · ${s.id === 12 ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</span><button class="x">✕</button></div><div class="pz"></div>`;
   A.setDrone(0.3);
   const pz = curPz = mountPuzzle($('.pz', ov), s.puzzle, {
     segId: s.id,
@@ -254,15 +254,18 @@ function waitFor(promise, ms) {
 async function speak(s, idx, e) {
   const parts = voiceParts(s.id, idx, e.text);
   let any = false;
+  const radio = s.kind !== 'cctv' && e.who !== 'HALCYON';  // sändningar från skeppet: Quindar-pip före och efter
+  if (radio) await A.quindar();
   for (let i = 0; i < parts.length; i++) {
     if (i > 0) { await A.sayName(S.handle || 'anon'); any = true; }
     if (parts[i] && await A.playVoice(parts[i])) any = true;
   }
+  if (radio && any) A.quindar(true);
   return any;
 }
 
 async function play(s) {
-  const my = ++runId;
+  const my = ++runId; A.setMusic(0);
   ov.hidden = false;
   ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(s.id)} · ${esc(t(s.title))}</span><button class="x">✕</button></div>
     <div class="feedwrap"><canvas></canvas><div class="caption"></div></div>
@@ -352,7 +355,7 @@ function doFx(name, arg) {
 
 // ---------- slutet ----------
 function choice() {
-  ov.hidden = false;
+  A.setMusic(0); ov.hidden = false;
   ov.innerHTML = `<div class="end">
     <h2>HALCYON_FDR.bin</h2>
     <p>${esc(t('All 12 segments recovered.'))}<br>${esc(t('2,417,330 people are waiting for your mirror.'))}</p>
@@ -419,7 +422,7 @@ function restart() {
 }
 
 // ---------- test/genvägar: ?seg=5 spelar ett segment, ?pz=3 öppnar ett pussel, ?unlock=all, ?lang=sv ----------
-window.__jup = { get S() { return S; }, solve: () => curPz && curPz.solve(), SEGMENTS, play: (id) => play(SEGMENTS[id - 1]), puzzle: (id) => openPuzzle(SEGMENTS[id - 1]), ending, choice, paywall, show, opp: false };
+window.__jup = { get S() { return S; }, solve: () => curPz && curPz.solve(), SEGMENTS, play: (id) => play(SEGMENTS[id - 1]), puzzle: (id) => openPuzzle(SEGMENTS[id - 1]), ending, choice, paywall, show, niva: () => A.niva(), opp: false };
 if (Q.get('unlock') === 'all') { window.__jup.opp = true; SEGMENTS.forEach((s) => { S.decoded[s.id] = true; S.played[s.id] = true; }); S.handle ||= 'tester'; }
 if (Q.get('paid') === '1') window.__jup.opp = true;
 if (Q.get('voices') === '0') S.voices = false;

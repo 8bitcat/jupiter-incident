@@ -7,7 +7,7 @@ export default {
   "LAUNCH DAY": "HARI PELUNCURAN",
   "Is it live? Chat, are we live?": "Udah live? Chat, kita udah live?",
   "WE ARE LIVE": "KITA LIVE",
-  "NILZ I RYMDEN": "NILZ I RYMDEN",
+  "USA USA USA": "USA USA USA",
   "hi from ohio": "halo dari ohio",
   "LETS GOOOO": "AYOOOOO",
   "Okay, hi everyone! We are officially the first livestream to leave Earth orbit.": "Oke, halo semuanya! Kita resmi jadi livestream pertama yang keluar dari orbit Bumi.",
