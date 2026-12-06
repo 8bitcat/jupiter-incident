@@ -424,5 +424,6 @@ if (Q.get('seg')) { window.__jup.opp = true; S.handle ||= 'tester'; show('files'
 else if (Q.get('pz')) { window.__jup.opp = true; S.handle ||= 'tester'; show('files'); openPuzzle(SEGMENTS[+Q.get('pz') - 1]); }
 else if (Q.get('screen')) { S.handle ||= 'tester'; show(Q.get('screen')); }
 else boot();
-K.startKop(() => { if (!ov.hidden) return; if (tab === 'files' || tab === 'settings') show(tab); });
+// rita om bara den vy som faktiskt visas (annars hoppade appen över start och namnval när köpkontrollen svarade)
+K.startKop(() => { if (!ov.hidden) return; if (tab === 'files' && $('#segs')) show('files'); else if (tab === 'settings' && $('#wipe')) show('settings'); });
 startaAppuppdatering();
