@@ -1,0 +1,12 @@
+{
+  "appId": "io.eightbitcat.jupiterincident",
+  "appName": "2011 Jupiter Incident",
+  "webDir": "www",
+  "backgroundColor": "#07090c",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  }
+}
