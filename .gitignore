@@ -3,3 +3,4 @@ shots/
 node_modules/
 app/www/
 app/node_modules/
+app/out/

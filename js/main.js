@@ -4,6 +4,7 @@ import { SEGMENTS, INTRO_POSTS, ENDINGS, CREW, FANS } from './story.js';
 import { Feed, fmt } from './feed.js';
 import { mountPuzzle } from './puzzles.js';
 import * as A from './audio.js';
+import { startaAppuppdatering } from './appuppdatering.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -156,7 +157,7 @@ function renderSettings() {
     <div class="set-row">Text speed <button class="btn" id="spd">${S.fast ? 'FAST' : 'NORMAL'}</button></div>
     <div class="set-row">Board handle <span style="color:var(--amber)">${esc(S.handle)}</span></div>
     <div class="set-row">Erase all progress <button class="btn danger" id="wipe">ERASE</button></div>
-    <div class="credits">2011 JUPITER INCIDENT ${VERSION}<br>A game by 8bitcat.<br>A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.<br>Endings found: ${Object.keys(S.endings).length} / 2</div>`;
+    <div class="credits">2011 JUPITER INCIDENT ${VERSION}${window.Capacitor?.isNativePlatform?.() ? ' (app)' : ''}<br>A game by 8bitcat.<br>A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.<br>Endings found: ${Object.keys(S.endings).length} / 2</div>`;
   $('#snd').onclick = () => { S.sound = !S.sound; A.setMuted(!S.sound); save(); renderSettings(); };
   $('#spd').onclick = () => { S.fast = !S.fast; save(); renderSettings(); };
   $('#wipe').onclick = () => { if (!confirm('Erase all progress and your handle?')) return; S = fresh(); save(); boot(); };
@@ -334,3 +335,4 @@ if (Q.get('seg')) { S.handle ||= 'tester'; show('files'); play(SEGMENTS[+Q.get('
 else if (Q.get('pz')) { S.handle ||= 'tester'; show('files'); openPuzzle(SEGMENTS[+Q.get('pz') - 1]); }
 else if (Q.get('screen')) { S.handle ||= 'tester'; show(Q.get('screen')); }
 else boot();
+startaAppuppdatering();
