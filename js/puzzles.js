@@ -93,7 +93,9 @@ function order(root, def, sub, done, api) {
   const draw = () => {
     grid.innerHTML = '';
     perm.forEach((p, slot) => {
-      const tile = el('button', 'pz-tile' + (slot === sel ? ' sel' : '')); const cv = el('canvas'); tile.append(cv, el('span', '', 'PKT ?' + ((p * 37 + 11) % 256).toString(16).toUpperCase()));
+      // gröna skarvar där två paket hör ihop (Carl 12-06: pusslet gick inte att lösa utan ledtråd)
+      const jl = slot > 0 && perm[slot - 1] === p - 1, jr = slot < n - 1 && perm[slot + 1] === p + 1;
+      const tile = el('button', 'pz-tile' + (slot === sel ? ' sel' : '') + (jl ? ' jl' : '') + (jr ? ' jr' : '')); const cv = el('canvas'); tile.append(cv, el('span', '', 'PKT ?' + ((p * 37 + 11) % 256).toString(16).toUpperCase()));
       grid.append(tile);
       const dpr = Math.min(2, devicePixelRatio || 1), cw = Math.max(40, tile.clientWidth || 60);
       cv.width = cw * dpr; cv.height = cw * 1.6 * dpr; const c = cv.getContext('2d'), w = cv.width, h = cv.height;

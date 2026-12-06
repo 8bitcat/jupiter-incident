@@ -118,6 +118,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pz-tile span { font-size: 9px; color: var(--dim); }
 .pz-tile.sel { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
 .pz-tiles.ok .pz-tile { border-color: var(--green); }
+.pz-tile.jl { border-left: 2px solid var(--green); }
+.pz-tile.jr { border-right: 2px solid var(--green); }
 .pz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .pz-key { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .pz-key input { padding: 14px; background: #000; border: 1px solid var(--amber); color: var(--amber); font: 20px var(--mono); letter-spacing: 3px; text-transform: uppercase; border-radius: 3px; -webkit-user-select: text; user-select: text; }

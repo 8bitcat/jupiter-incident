@@ -7,7 +7,7 @@ import { Feed, fmt } from './feed.js';
 import { mountPuzzle } from './puzzles.js';
 import * as A from './audio.js';
 import * as K from './kop.js';
-import { voiceParts } from './rost.js';
+import { voiceParts, ROSTER } from './rost.js';
 import { startaAppuppdatering } from './appuppdatering.js';
 import { LITE } from './variant.js';
 // Lite-appen: segment 1–3 och bara det första minispelet (bärvågen) – segment 2 och 3 får bärvågspussel
@@ -386,7 +386,7 @@ async function ending(kind) {
     ov.innerHTML = `<div class="end" style="background:#000"></div>`;
     await sleep(2600);
     $('.end', ov).innerHTML = `<p style="color:#6fd3ff">NILZ: Tack.</p>${LANG === 'sv' ? '' : `<p style="font-size:12px">(${esc(t('Thanks.'))})</p>`}`;
-    if (S.voices) A.playVoice('audio/v/end-tack.mp3');
+    if (S.voices) A.playVoice(`${ROSTER}/end-tack.mp3`);
     await sleep(3200);
   } else {
     A.burst(1.6); A.setDrone(0.8);
