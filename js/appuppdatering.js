@@ -6,6 +6,7 @@
 // notifyAppReady måste komma inom 15 s, annars rullar Capgo tillbaka till förra paketet.
 // Släpp en ny version: node tools/slapp.mjs 0.1.1 "Vad som är nytt". På webben gör modulen ingenting.
 import { VERSION } from './config.js';
+import { LITE } from './variant.js';
 
 const UPD = (() => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.CapacitorUpdater || null : null; } catch { return null; } })();
 const REPO = '8bitcat/jupiter-incident';
@@ -39,7 +40,7 @@ async function leta() {
 }
 
 export function startaAppuppdatering() {
-  if (!UPD) return;
+  if (!UPD || LITE) return;
   try { UPD.notifyAppReady(); } catch { /* ok */ }
   setTimeout(leta, 3000);
   // kolla igen när appen kommer tillbaka från bakgrunden

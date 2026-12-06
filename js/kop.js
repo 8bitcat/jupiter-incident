@@ -3,13 +3,14 @@
 // Apple-kontot (Återställ köp). iPhone-appen: @capgo/native-purchases (StoreKit 2), samma som Strength Stretching.
 // På webben finns inget köp: där pekar spärren till App Store. ?unlock=all och window.__jup.las styr testerna.
 import { t } from './i18n.js';
+import { LITE } from './variant.js';
 
 export const FREE = 3;
 export const SKU = 'io.eightbitcat.jupiterincident.fullfile';
 export const APPSTORE = 'https://apps.apple.com/app/id6843643256';
 const NYCKEL = 'jupiter2011:kop';
 
-const plugg = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.NativePurchases || null : null; } catch { return null; } };
+const plugg = () => { if (LITE) return null; try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.NativePurchases || null : null; } catch { return null; } };
 export const iApp = () => !!plugg();
 let agd = false;
 try { agd = JSON.parse(localStorage.getItem(NYCKEL) || '{}').full === true; } catch { /* ok */ }

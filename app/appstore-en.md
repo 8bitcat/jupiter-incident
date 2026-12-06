@@ -70,7 +70,7 @@ https://8bitcat.github.io/jupiter-incident/
 
 **Notes** (App Review, max 4,000)
 ```
-1) Screen recording: attached, recorded on an iPhone from the TestFlight build. It starts with launching the app.
+1) Screen recording: attached. It shows the flow from launch: connecting, choosing a handle, solving the first puzzle, the first recorded segment, and the unlock screen for the in-app purchase at segment 4.
 2) Purpose and audience: a short narrative horror game for teens and adults (12+). The player decodes a fictional "black box" recording from an invented 2011 space mission and reads reactions on an invented message board. It is entirely fiction; no real people, companies or agencies appear.
 3) How to use: tap "Tap to connect", choose any handle (just a name stored on the device), open the file and solve the short puzzle that unlocks each segment (drag the two sliders until the waves match; tap packets to swap them; pick the word you see in the spectrogram). The key for the last segment is MAYA. No login, no account.
 4) In-app purchase: one non-consumable, "Full File" (io.eightbitcat.jupiterincident.fullfile). Segments 1–3 are free; tapping segment 4 opens the unlock screen with UNLOCK THE FULL FILE and RESTORE PURCHASE. Restore is also in Settings (gear icon). No subscriptions.

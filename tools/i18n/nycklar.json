@@ -868,10 +868,6 @@
   "ctx": "user interface text in feed.js"
  },
  {
-  "k": "19 kr",
-  "ctx": "user interface text in kop.js"
- },
- {
   "k": "FILES",
   "ctx": "user interface text in main.js"
  },
@@ -976,7 +972,15 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "The full file is in the full version of the game.",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "The full file is in the iPhone app.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "GET THE FULL VERSION",
   "ctx": "user interface text in main.js"
  },
  {
@@ -1257,6 +1261,94 @@
  },
  {
   "k": "Who walked to the airlock first? She always signed off with \":)\"",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "The last photo from the cabin is scrambled. Tap a piece to turn it until the picture is whole.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Something is moving outside the window. Tap the image the moment you see it.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "SIGHTINGS {0}/{1}",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Something is knocking on the hull. Listen, then knock back the same pattern on the panel.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "KNOCK HERE",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "LISTEN AGAIN",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "ROUND {0}/{1}",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "LISTEN",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "YOUR TURN",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "WRONG PATTERN",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "The outer hatch is cycling. Hold SEAL to keep the pressure in the green band until the lock engages.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "LOCK",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "HOLD TO SEAL",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Everything is still running. Each switch also flips the ones next to it. Turn every system off.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "{0} systems still running",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Some of these messages were sent before anyone started typing them. Tap every one.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Found {0} of {1}",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "typing",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "sent",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "The burn window is open. Press BURN when the needle is inside the window. Three good burns.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "BURN",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "BURNS {0}/{1}",
   "ctx": "user interface text in puzzles.js"
  }
 ]

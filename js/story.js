@@ -64,7 +64,7 @@ export const SEGMENTS = [
   {
     id: 2, title: 'CRUISE', met: 'MET 147d 13:02', date: '2011-08-25', kind: 'stream', views: 412009,
     scene: { s: 'cabin', crew: 2, light: 0.8 },
-    puzzle: { type: 'tune', f: 0.61, p: 0.22, tol: 0.06 },
+    puzzle: { type: 'photo', n: 3, seed: 2 },
     ev: [
       S('NILZ', 'Day one hundred forty-seven. Viewer count is... still bigger than my school.'),
       C('nightowl_99', 'first'), C('rainyday', 'how is the food'),
@@ -95,7 +95,7 @@ export const SEGMENTS = [
   {
     id: 3, title: 'THE RADIO', met: 'MET 209d 22:17', date: '2011-10-28', kind: 'stream', views: 9204300,
     scene: { s: 'window', crew: 2, light: 0.7 },
-    puzzle: { type: 'order', n: 4, seed: 3 },
+    puzzle: { type: 'motion', need: 3, dur: 1.2, seed: 3 },
     ev: [
       S('THEO', "Okay. Okay. Look at it. Chat, that's Jupiter out the window. That is not a render."),
       C('astro_bex', 'oh my god'), C('mooncake22', 'its so BIG'),
@@ -155,7 +155,7 @@ export const SEGMENTS = [
   {
     id: 5, title: "COMMANDER'S LOG", met: 'MET 212d 04:40', date: '2011-11-01', kind: 'log', views: 0,
     scene: { s: 'cockpit', crew: 1, light: 0.6 },
-    puzzle: { type: 'tune', f: 0.74, p: 0.81, tol: 0.05, drift: 0.02 },
+    puzzle: { type: 'order', n: 5, seed: 6 },
     ev: [
       N('[PRIVATE CHANNEL – NOT STREAMED]'),
       S('RUTH', 'Commander\'s log. Private channel. Not for Livewire.'),
@@ -184,7 +184,7 @@ export const SEGMENTS = [
   {
     id: 6, title: 'MAYA', met: 'MET 213d 02:58', date: '2011-11-02', kind: 'stream', views: 7000000005,
     scene: { s: 'cabin', crew: 1, light: 0.35, who: 'MAYA' },
-    puzzle: { type: 'order', n: 5, seed: 6 },
+    puzzle: { type: 'knock', rounds: [[3, 1], [2, 2], [3, 1, 2]] },
     ev: [
       S('MAYA', 'Hi chat. Can\'t sleep.'),
       S('MAYA', "Everybody keeps telling me it's noise."),
@@ -214,7 +214,7 @@ export const SEGMENTS = [
   {
     id: 7, title: 'CAM 4 – AIRLOCK', met: 'MET 213d 03:14', date: '2011-11-02', kind: 'cctv', views: 0,
     scene: { s: 'hall', fig: 0.1 },
-    puzzle: { type: 'spectro', word: 'OPEN', options: ['OPEN', 'OVEN', 'OMEN', 'OPAL'] },
+    puzzle: { type: 'hatch', band: 0.16, hold: 5, seed: 7 },
     ev: [
       N('[CAMERA 4 – AIRLOCK CORRIDOR – NO AUDIO]'),
       SC({ s: 'hall', fig: 0.25, walk: 0.06 }),
@@ -245,7 +245,7 @@ export const SEGMENTS = [
   {
     id: 8, title: 'WE TRIED TO TURN IT OFF', met: 'MET 213d 05:30', date: '2011-11-02', kind: 'stream', views: 7000000005,
     scene: { s: 'cabin', crew: 3, red: 1 },
-    puzzle: { type: 'tune', f: 0.18, p: 0.67, tol: 0.05, drift: 0.035 },
+    puzzle: { type: 'breakers', n: 3, presses: 4, seed: 8 },
     ev: [
       S('NILZ', 'Is this still live? Why is this still live?'),
       S('JUN', 'I pulled the uplink. I pulled the breaker. Livewire killed our channel an hour ago.'),
@@ -273,7 +273,7 @@ export const SEGMENTS = [
   {
     id: 9, title: "THEO'S THEORY", met: 'MET 214d 01:05', date: '2011-11-03', kind: 'stream', views: 7000000004,
     scene: { s: 'cabin', crew: 1, light: 0.5, who: 'THEO' },
-    puzzle: { type: 'order', n: 6, seed: 9 },
+    puzzle: { type: 'stamps', from: 9, k: 3, seed: 9 },
     ev: [
       S('THEO', "Recording this in case it matters. They're not in the ship. They're in the signal."),
       S('THEO', "The radio storm. Something has been singing out here for four billion years, and nothing ever answered."),
@@ -301,7 +301,7 @@ export const SEGMENTS = [
   {
     id: 10, title: "COMMANDER'S FINAL LOG", met: 'MET 214d 09:47', date: '2011-11-03', kind: 'log', views: 0,
     scene: { s: 'cockpit', crew: 2, light: 0.45 },
-    puzzle: { type: 'spectro', word: 'WAIT', options: ['WAIT', 'WANT', 'WAKE', 'WALL'] },
+    puzzle: { type: 'burn', need: 3, seed: 10 },
     ev: [
       N('[PRIVATE CHANNEL – NOT STREAMED]'),
       S('RUTH', 'Final log. Theo is gone. Jun went after him to the airlock. I have not heard from Jun in forty minutes.'),

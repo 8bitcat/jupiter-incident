@@ -9,6 +9,9 @@ import * as A from './audio.js';
 import * as K from './kop.js';
 import { voiceParts } from './rost.js';
 import { startaAppuppdatering } from './appuppdatering.js';
+import { LITE } from './variant.js';
+// Lite-appen: segment 1–3 och bara det första minispelet (bärvågen) – segment 2 och 3 får bärvågspussel
+if (LITE) { SEGMENTS[1].puzzle = { type: 'tune', f: 0.61, p: 0.22, tol: 0.06 }; SEGMENTS[2].puzzle = { type: 'tune', f: 0.74, p: 0.81, tol: 0.05, drift: 0.02 }; }
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -147,7 +150,7 @@ async function paywall(after) {
       <p>${esc(t('Segments 4–12: the Io flux tube, the airlock, the last logs, and the segment with your name in it. Two endings.'))}</p>
       ${app ? `<button class="btn primary wide" id="buy">${esc(t('UNLOCK THE FULL FILE'))}<span id="pris">${K.prisText() ? ' · ' + esc(K.prisText()) : ''}</span></button>
         <button class="btn wide" id="rest">${esc(t('RESTORE PURCHASE'))}</button>`
-      : `<p>${esc(t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${K.APPSTORE}" target="_blank" rel="noopener">${esc(t('GET THE APP'))}</a>`}
+      : `<p>${esc(LITE ? t('The full file is in the full version of the game.') : t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${K.APPSTORE}" target="_blank" rel="noopener">${esc(LITE ? t('GET THE FULL VERSION') : t('GET THE APP'))}</a>`}
       <p class="pz-msg" id="msg"></p>
       <button class="btn wide" id="later">${esc(t('NOT NOW'))}</button>
     </div>`;
@@ -211,7 +214,7 @@ function renderSettings() {
     <div class="set-row">${esc(t('Full file'))} ${K.ager() ? `<span style="color:var(--green)">${esc(t('UNLOCKED'))}</span>` : `<button class="btn primary" id="unl">🔒 ${esc(t('UNLOCK'))}</button>`}</div>
     ${app ? `<div class="set-row">${esc(t('Restore purchase'))} <button class="btn" id="rst">${esc(t('RESTORE'))}</button></div>` : ''}
     <div class="set-row">${esc(t('Erase all progress'))} <button class="btn danger" id="wipe">${esc(t('ERASE'))}</button></div>
-    <div class="credits">2011 JUPITER INCIDENT ${VERSION}${app ? ' (app)' : ''}<br>${esc(t('A game by 8bitcat.'))}<br>${esc(t('A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.'))}<br>${esc(t('Endings found: {0} / 2', Object.keys(S.endings).length))}</div>`;
+    <div class="credits">2011 JUPITER INCIDENT${LITE ? ' LITE' : ''} ${VERSION}${app ? ' (app)' : ''}<br>${esc(t('A game by 8bitcat.'))}<br>${esc(t('A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.'))}<br>${esc(t('Endings found: {0} / 2', Object.keys(S.endings).length))}</div>`;
   $('#lng').onclick = pickLang;
   $('#snd').onclick = () => { S.sound = !S.sound; A.setMuted(!S.sound); save(); renderSettings(); };
   $('#vo').onclick = () => { S.voices = !S.voices; save(); renderSettings(); };
