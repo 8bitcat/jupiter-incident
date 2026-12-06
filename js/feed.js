@@ -1,3 +1,4 @@
+import { t, LANG } from './i18n.js';
 // Bilden i inspelningen: ritas i låg upplösning (240×135) med enkla former, sedan dither, brus, sveplinjer och
 // störningar, och skalas upp utan utjämning. Scener: cabin, window, jupiter, cockpit, hall, airlock, face, black.
 //   feed.setScene({ s: 'cabin', crew: 3, light: 0.6, red: 1, who: 'MAYA' })   feed.fx('glitch', 1)
@@ -86,19 +87,19 @@ export class Feed {
       o.fillStyle = '#fff'; o.font = 'bold ' + f(8); o.fillText('LIVE', 18 * u, 7.5 * u);
       o.font = f(7.5); o.fillStyle = '#ddd'; o.fillText(fmt(this.views), 42 * u, 8 * u);
     } else if (this.kind === 'cctv') {
-      o.font = f(8); o.fillStyle = '#c8ffd0'; o.fillText('CAM 4  AIRLOCK CORR.', 6 * u, 6 * u);
+      o.font = f(8); o.fillStyle = '#c8ffd0'; o.fillText(t('CAM 4  AIRLOCK CORR.'), 6 * u, 6 * u);
       if (Math.floor(this.t * 2) % 2) { o.fillStyle = '#ff3030'; o.beginPath(); o.arc(cw - 30 * u, 10 * u, 3 * u, 0, 7); o.fill(); }
       o.fillStyle = '#c8ffd0'; o.fillText('REC', cw - 25 * u, 6 * u);
     } else if (this.kind === 'none') {
     } else if (this.kind === 'log') {
-      o.font = f(8); o.fillStyle = '#ffcf8a'; o.fillText('PRIVATE LOG · NOT STREAMED', 6 * u, 6 * u);
+      o.font = f(8); o.fillStyle = '#ffcf8a'; o.fillText(t('PRIVATE LOG · NOT STREAMED'), 6 * u, 6 * u);
     }
     if (this.met) { o.font = f(7); o.fillStyle = 'rgba(255,255,255,0.7)'; const w = o.measureText(this.met).width; o.fillText(this.met, cw - w - 6 * u, ch - 12 * u); }
     if (this.label) { o.font = f(7); o.fillStyle = 'rgba(255,255,255,0.7)'; o.fillText(this.label, 6 * u, ch - 12 * u); }
   }
 }
 
-export function fmt(n) { return (n || 0).toLocaleString('en-US') + (n === 1 ? ' viewer' : ' viewers'); }
+export function fmt(n) { return (n === 1 ? t('{0} viewer', '1') : t('{0} viewers', (n || 0).toLocaleString(LANG === 'ar' ? 'en-US' : LANG))); }
 
 // ---------- scener ----------
 function wall(g, light, hue = [24, 30, 40]) {

@@ -4,13 +4,14 @@
 //   spectro – vrid SKEW tills ordet syns i spektrogrammet, välj ordet
 //   key     – skriv nyckeln till sista segmentet
 import * as A from './audio.js';
+import { t } from './i18n.js';
 
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
 
 export function mountPuzzle(root, def, { onSolve, onFail, segId }) {
   root.innerHTML = '';
-  const head = el('div', 'pz-head', `<div class="pz-title">DECODE · SEG ${String(segId).padStart(2, '0')}</div><div class="pz-sub"></div>`);
+  const head = el('div', 'pz-head', `<div class="pz-title">${t('DECODE · SEG {0}', String(segId).padStart(2, '0'))}</div><div class="pz-sub"></div>`);
   root.append(head);
   const sub = head.querySelector('.pz-sub');
   const api = { stop() {}, solve: () => done() };
@@ -35,17 +36,17 @@ function slider(root, label, val) {
 
 // ---------- tune ----------
 function tune(root, def, sub, done, api) {
-  sub.textContent = def.tutorial ? 'Drag FREQ until the waves have the same rhythm. Then PHASE until they overlap. Hold it steady.' : 'Lock the carrier. Hold it steady.' + (def.drift ? ' The signal is drifting.' : '');
+  sub.textContent = def.tutorial ? t('Drag FREQ until the waves have the same rhythm. Then PHASE until they overlap. Hold it steady.') : t('Lock the carrier. Hold it steady.') + (def.drift ? ' ' + t('The signal is drifting.') : '');
   const { cv, ctx } = canvasBox(root, 0.48);
-  const meter = el('div', 'pz-meter', '<div></div><span>CARRIER LOCK</span>'); root.append(meter);
+  const meter = el('div', 'pz-meter', `<div></div><span>${t('CARRIER LOCK')}</span>`); root.append(meter);
   const r = rng(def.f * 1000);
   const sf = slider(root, 'FREQ', (def.f + 0.4 + r() * 0.2) % 1), sp = slider(root, 'PHASE', (def.p + 0.35 + r() * 0.3) % 1);
-  let lock = 0, run = true, t = 0, last = performance.now();
+  let lock = 0, run = true, tm = 0, last = performance.now();
   A.setTone(true, 300, 0);
   const cyc = (v) => 1.2 + v * 6;
   const loop = (now) => {
-    if (!run) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; t += dt;
-    const tf = def.drift ? (def.f + Math.sin(t * 0.7) * def.drift + 1) % 1 : def.f, tp = def.drift ? (def.p + t * def.drift * 0.6) % 1 : def.p;
+    if (!run) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; tm += dt;
+    const tf = def.drift ? (def.f + Math.sin(tm * 0.7) * def.drift + 1) % 1 : def.f, tp = def.drift ? (def.p + tm * def.drift * 0.6) % 1 : def.p;
     const df = Math.abs(sf.get() - tf), dpRaw = Math.abs(sp.get() - tp), dp = Math.min(dpRaw, 1 - dpRaw);
     const err = Math.min(1, Math.max(df * 2.2, df < def.tol * 1.5 ? dp * 1.6 : 1));
     const inTol = df < def.tol && dp < def.tol * 1.3;
@@ -73,7 +74,7 @@ function tune(root, def, sub, done, api) {
 
 // ---------- order ----------
 function order(root, def, sub, done, api) {
-  sub.textContent = 'Packets arrived out of order. Tap two packets to swap them until the signal runs unbroken.';
+  sub.textContent = t('Packets arrived out of order. Tap two packets to swap them until the signal runs unbroken.');
   const n = def.n, r = rng(def.seed);
   const comps = [[1 + r() * 2, r() * 6, 0.5], [3 + r() * 3, r() * 6, 0.25], [7 + r() * 4, r() * 6, 0.12]];
   const sig = (x) => comps.reduce((s, [f, p, a]) => s + Math.sin(x * Math.PI * 2 * f + p) * a, 0) * 0.42;
@@ -108,7 +109,7 @@ function order(root, def, sub, done, api) {
 
 // ---------- spectro ----------
 function spectro(root, def, sub, done, api, onFail) {
-  sub.textContent = 'There is something written in the noise. Turn SKEW until it lines up, then pick what it says.';
+  sub.textContent = t('There is something written in the noise. Turn SKEW until it lines up, then pick what it says.');
   const { cv, ctx } = canvasBox(root, 0.5);
   const target = 0.15 + ((def.word.charCodeAt(0) * 37) % 70) / 100;
   const sk = slider(root, 'SKEW', (target + 0.5) % 1);
@@ -119,16 +120,16 @@ function spectro(root, def, sub, done, api, onFail) {
   const opts = el('div', 'pz-opts'); root.append(opts);
   const shuffled = [...def.options].sort((a, b) => (a.charCodeAt(1) * 7 + b.length) % 3 - 1);
   shuffled.forEach((o) => { const b = el('button', 'btn', o); b.onclick = () => { if (o === def.word) { run = false; done(); } else { A.glitchSnd(1); b.classList.add('bad'); onFail && onFail(); } }; opts.append(b); });
-  let run = true, t = 0, last = performance.now();
+  let run = true, tm = 0, last = performance.now();
   const loop = (now) => {
-    if (!run) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; t += dt;
+    if (!run) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; tm += dt;
     const err = sk.get() - target, w = cv.width, h = cv.height, cols = 160, rows = 64, cwid = w / cols, rh = h / rows;
     const id = ctx.createImageData(cols, rows), d = id.data;
     for (let y = 0; y < rows; y++) {
       const shift = Math.round(err * (y - rows / 2) * 6);
       for (let x = 0; x < cols; x++) {
         let v = Math.random() * 0.35 * (1 - y / rows * 0.5);
-        v += Math.max(0, Math.sin((x + t * 30) * 0.08 + y * 0.3)) * 0.12;
+        v += Math.max(0, Math.sin((x + tm * 30) * 0.08 + y * 0.3)) * 0.12;
         const bx = Math.floor((x - 20 + shift) * tw / 120), by = Math.floor((y - 12) * th / 40);
         if (bx >= 0 && bx < tw && by >= 0 && by < th) v += bits[(by * tw + bx) * 4] / 255 * 0.55;
         const i = (y * cols + x) * 4; d[i] = Math.min(255, v * 300); d[i + 1] = Math.min(255, v * v * 260); d[i + 2] = Math.min(255, 60 + v * 120); d[i + 3] = 255;
@@ -145,14 +146,14 @@ function spectro(root, def, sub, done, api, onFail) {
 
 // ---------- key ----------
 function key(root, def, sub, done, api, onFail) {
-  sub.innerHTML = 'SEG 12 is encrypted.<br><i>"The key to the last file is the name of the first one we lost." – Cmdr. Okafor</i>';
-  const box = el('div', 'pz-key'); const inp = el('input'); inp.type = 'text'; inp.placeholder = 'DECRYPTION KEY'; inp.autocomplete = 'off'; inp.autocapitalize = 'characters'; inp.spellcheck = false;
-  const b = el('button', 'btn primary', 'DECRYPT'); const msg = el('div', 'pz-msg'); box.append(inp, b, msg); root.append(box);
+  sub.innerHTML = t('SEG 12 is encrypted.') + '<br><i>' + t('"The key to the last file is the name of the first one we lost." – Cmdr. Okafor') + '</i>';
+  const box = el('div', 'pz-key'); const inp = el('input'); inp.type = 'text'; inp.placeholder = t('DECRYPTION KEY'); inp.autocomplete = 'off'; inp.autocapitalize = 'characters'; inp.spellcheck = false;
+  const b = el('button', 'btn primary', t('DECRYPT')); const msg = el('div', 'pz-msg'); box.append(inp, b, msg); root.append(box);
   let wrong = 0;
   const go = () => {
     const v = inp.value.trim().toLowerCase().replace(/[^a-z]/g, '');
     if (['maya', 'mayatorres', 'mayamakes'].includes(v)) { done(); return; }
-    wrong++; A.glitchSnd(1); msg.textContent = 'KEY REJECTED' + (wrong >= 2 ? ' · Who walked to the airlock first? She always signed off with ":)"' : '');
+    wrong++; A.glitchSnd(1); msg.textContent = t('KEY REJECTED') + (wrong >= 2 ? ' · ' + t('Who walked to the airlock first? She always signed off with ":)"') : '');
     inp.value = ''; onFail && onFail();
   };
   b.onclick = go; inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };

@@ -1,0 +1,1262 @@
+[
+ {
+  "k": "This file has been going round for a week: HALCYON_FDR.bin, 4.1 GB. It claims to be the flight data recorder from Halcyon, the 2011 Jupiter flyby – the one that streamed the whole trip. Officially the ship was lost to a guidance failure. Nobody has opened all of it. Most segments are corrupted. Post what you decode.",
+  "ctx": "forum post by orbitalgrief, 2026, before segment 1"
+ },
+ {
+  "k": "I do audio restoration for a living. I put a tuner in the reader. Match the carrier wave and a segment unlocks. Have fun. Don't stay up too late.",
+  "ctx": "forum post by kat_static, 2026, before segment 1"
+ },
+ {
+  "k": "I watched the launch stream when I was 12. Nils was my favourite. Please be careful with this.",
+  "ctx": "forum post by NILZFAN_2011, 2026, before segment 1"
+ },
+ {
+  "k": "it's an ARG. 100% an ARG.",
+  "ctx": "forum post by lurker_77, 2026, before segment 1"
+ },
+ {
+  "k": "LAUNCH DAY",
+  "ctx": "title of recording segment 1"
+ },
+ {
+  "k": "Is it live? Chat, are we live?",
+  "ctx": "spoken line by NILZ in segment 1 \"LAUNCH DAY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "WE ARE LIVE",
+  "ctx": "live chat message by xXpixelkidXx in segment 1"
+ },
+ {
+  "k": "NILZ I RYMDEN",
+  "ctx": "live chat message by tobbe_gbg in segment 1"
+ },
+ {
+  "k": "hi from ohio",
+  "ctx": "live chat message by ohio_dave in segment 1"
+ },
+ {
+  "k": "LETS GOOOO",
+  "ctx": "live chat message by gg_no_re in segment 1"
+ },
+ {
+  "k": "Okay, hi everyone! We are officially the first livestream to leave Earth orbit.",
+  "ctx": "spoken line by MAYA in segment 1 \"LAUNCH DAY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "First one with a chat. Delay is two seconds right now. Enjoy it, it only gets worse.",
+  "ctx": "spoken line by JUN in segment 1 \"LAUNCH DAY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "maya ur hair is floating lol",
+  "ctx": "live chat message by mooncake22 in segment 1"
+ },
+ {
+  "k": "jun what category is space",
+  "ctx": "live chat message by speedrun_steve in segment 1"
+ },
+ {
+  "k": "Two hundred and eleven days to Jupiter. I brought a radio. Don't laugh.",
+  "ctx": "spoken line by THEO in segment 1 \"LAUNCH DAY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "deepskytheo the legend",
+  "ctx": "live chat message by astro_bex in segment 1"
+ },
+ {
+  "k": "Nobody touches the comms panel. That includes you, Theo.",
+  "ctx": "spoken line by RUTH in segment 1 \"LAUNCH DAY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "IS THAT THE REAL ASTRONAUT",
+  "ctx": "live chat message by ruth_stan in segment 1"
+ },
+ {
+  "k": "ruth is my mom now",
+  "ctx": "live chat message by lilmonk in segment 1"
+ },
+ {
+  "k": "Greetings to Mum in Gothenburg. Mum, turn off the computer and go to bed.",
+  "ctx": "subtitle (translation of a Swedish line spoken by NILZ) in segment 1"
+ },
+ {
+  "k": "hej nilz!!",
+  "ctx": "live chat message by hej_fran_malmo in segment 1"
+ },
+ {
+  "k": "what did he say",
+  "ctx": "live chat message by pancakez in segment 1"
+ },
+ {
+  "k": "Two hundred and eleven days. Who is staying with us?",
+  "ctx": "spoken line by MAYA in segment 1 \"LAUNCH DAY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "ALL OF US",
+  "ctx": "spam chat message in segment 1"
+ },
+ {
+  "k": "me",
+  "ctx": "spam chat message in segment 1"
+ },
+ {
+  "k": "ME",
+  "ctx": "spam chat message in segment 1"
+ },
+ {
+  "k": "every day",
+  "ctx": "spam chat message in segment 1"
+ },
+ {
+  "k": "staying",
+  "ctx": "spam chat message in segment 1"
+ },
+ {
+  "k": "not going anywhere",
+  "ctx": "spam chat message in segment 1"
+ },
+ {
+  "k": "listening",
+  "ctx": "live chat message by (blank username) in segment 1"
+ },
+ {
+  "k": "launch stream is real btw, there are clips on youtube. the rest of the file is obviously fake",
+  "ctx": "forum post by lurker_77, 2026, after segment 1"
+ },
+ {
+  "k": "He really did say that to his mum. Every stream. I'd forgotten.",
+  "ctx": "forum post by NILZFAN_2011, 2026, after segment 1"
+ },
+ {
+  "k": "Did anyone else see the last chat line? No username at all. That should be impossible on Livewire.",
+  "ctx": "forum post by kat_static, 2026, after segment 1"
+ },
+ {
+  "k": "CRUISE",
+  "ctx": "title of recording segment 2"
+ },
+ {
+  "k": "Day one hundred forty-seven. Viewer count is... still bigger than my school.",
+  "ctx": "spoken line by NILZ in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "first",
+  "ctx": "live chat message by nightowl_99 in segment 2"
+ },
+ {
+  "k": "how is the food",
+  "ctx": "live chat message by rainyday in segment 2"
+ },
+ {
+  "k": "Chat delay is twenty-seven minutes now. Everything you type, we read half an hour late.",
+  "ctx": "spoken line by JUN in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "So if you ask a question, the answer comes from the past. Spooky.",
+  "ctx": "spoken line by NILZ in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "nilz do a backflip",
+  "ctx": "live chat message by xXpixelkidXx in segment 2"
+ },
+ {
+  "k": "hi from 27 min ago",
+  "ctx": "live chat message by sk8rgrl2011 in segment 2"
+ },
+ {
+  "k": "Huh. There's a message here stamped before we went live today.",
+  "ctx": "spoken line by JUN in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Clock drift. Ruth will say clock drift.",
+  "ctx": "spoken line by NILZ in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Clock drift.",
+  "ctx": "spoken line by RUTH in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "we can hear you better now",
+  "ctx": "live chat message by hollow_hour in segment 2"
+ },
+ {
+  "k": "...who is hollow_hour?",
+  "ctx": "spoken line by JUN in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "A fan! Hi, hollow hour!",
+  "ctx": "spoken line by NILZ in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "hi nilz",
+  "ctx": "live chat message by hollow_hour in segment 2"
+ },
+ {
+  "k": "That came in three seconds after you said it.",
+  "ctx": "spoken line by JUN in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "The delay is twenty-seven minutes, Nils.",
+  "ctx": "spoken line by JUN in segment 2 \"CRUISE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Checked the packet timestamps in SEG02. hollow_hour replies 2.9 s after Nils speaks. At 27 light-minutes that's impossible. Either the file is faked, or that message didn't come from Earth.",
+  "ctx": "forum post by kat_static, 2026, after segment 2"
+ },
+ {
+  "k": "Or it came from somewhere closer to them than we were.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 2"
+ },
+ {
+  "k": "ARG. writers did their homework tho, ill give them that",
+  "ctx": "forum post by lurker_77, 2026, after segment 2"
+ },
+ {
+  "k": "THE RADIO",
+  "ctx": "title of recording segment 3"
+ },
+ {
+  "k": "Okay. Okay. Look at it. Chat, that's Jupiter out the window. That is not a render.",
+  "ctx": "spoken line by THEO in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "oh my god",
+  "ctx": "live chat message by astro_bex in segment 3"
+ },
+ {
+  "k": "its so BIG",
+  "ctx": "live chat message by mooncake22 in segment 3"
+ },
+ {
+  "k": "It's so much bigger than I thought it would be.",
+  "ctx": "spoken line by MAYA in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "And this... is what it sounds like.",
+  "ctx": "spoken line by THEO in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Jupiter is a radio storm. People on Earth have listened to it since the fifties. Twenty megahertz. Sounds like surf.",
+  "ctx": "spoken line by THEO in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "It sounds like breathing.",
+  "ctx": "spoken line by MAYA in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Those pops are S-bursts. They happen when Io drags through Jupiter's magnetic field. It's physics, Maya.",
+  "ctx": "spoken line by THEO in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "[static: \"...chat...\"]",
+  "ctx": "on-screen stage caption in segment 3"
+ },
+ {
+  "k": "Did it just say chat?",
+  "ctx": "spoken line by MAYA in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Pareidolia. Your brain finds voices in noise. Everybody hears them.",
+  "ctx": "spoken line by THEO in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "IT SAID CHAT",
+  "ctx": "spam chat message in segment 3"
+ },
+ {
+  "k": "i heard it",
+  "ctx": "spam chat message in segment 3"
+ },
+ {
+  "k": "CLIP IT",
+  "ctx": "spam chat message in segment 3"
+ },
+ {
+  "k": "it said chat",
+  "ctx": "spam chat message in segment 3"
+ },
+ {
+  "k": "turn it up",
+  "ctx": "spam chat message in segment 3"
+ },
+ {
+  "k": "hello chat",
+  "ctx": "live chat message by hollow_hour in segment 3"
+ },
+ {
+  "k": "Theo, turn that off. It's bleeding into the main feed.",
+  "ctx": "spoken line by RUTH in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "...I'm not on the main feed, Ruth.",
+  "ctx": "spoken line by THEO in segment 3 \"THE RADIO\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Ran SEG03's audio through a spectrogram. The bursts aren't random. They repeat. Same shape, every 13 seconds.",
+  "ctx": "forum post by kat_static, 2026, after segment 3"
+ },
+ {
+  "k": "you guys are cooked",
+  "ctx": "forum post by lurker_77, 2026, after segment 3"
+ },
+ {
+  "k": "also i keep hearing it in my PC fan now lol. thanks theo",
+  "ctx": "forum post by kat_static, 2026, after segment 3"
+ },
+ {
+  "k": "IO FLUX TUBE",
+  "ctx": "title of recording segment 4"
+ },
+ {
+  "k": "Crossing the Io flux tube in ten minutes. Expect noise. Everybody strap in.",
+  "ctx": "spoken line by RUTH in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Viewer count is acting up.",
+  "ctx": "spoken line by JUN in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Acting up how?",
+  "ctx": "spoken line by NILZ in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Six million.",
+  "ctx": "spoken line by JUN in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Twelve.",
+  "ctx": "spoken line by JUN in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Forty.",
+  "ctx": "spoken line by JUN in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "hello",
+  "ctx": "spam chat message in segment 4"
+ },
+ {
+  "k": "hi",
+  "ctx": "spam chat message in segment 4"
+ },
+ {
+  "k": "we hear you",
+  "ctx": "spam chat message in segment 4"
+ },
+ {
+  "k": "Livewire says our counter's broken. Their servers show eleven thousand people watching.",
+  "ctx": "spoken line by JUN in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Crossing. Now.",
+  "ctx": "spoken line by RUTH in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Seven billion.",
+  "ctx": "spoken line by JUN in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "That's... everyone. That's everyone on Earth.",
+  "ctx": "spoken line by NILZ in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Seven billion. Plus five.",
+  "ctx": "spoken line by JUN in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "There are five of us.",
+  "ctx": "spoken line by RUTH in segment 4 \"IO FLUX TUBE\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Oct 31, 2011. The UN called it the Day of Seven Billion – the day the world population passed seven billion.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 4"
+ },
+ {
+  "k": "plus five",
+  "ctx": "forum post by NILZFAN_2011, 2026, after segment 4"
+ },
+ {
+  "k": "And what's '+5' doing in a count of listeners. They counted the crew. Like the crew were watching too.",
+  "ctx": "forum post by kat_static, 2026, after segment 4"
+ },
+ {
+  "k": "COMMANDER'S LOG",
+  "ctx": "title of recording segment 5"
+ },
+ {
+  "k": "[PRIVATE CHANNEL – NOT STREAMED]",
+  "ctx": "on-screen stage caption in segment 5"
+ },
+ {
+  "k": "Commander's log. Private channel. Not for Livewire.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Since the crossing, Mission Control's replies arrive early. I asked about the pressure fault at 04:10. Their answer was stamped 03:22.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Forty-eight minutes of light delay, and they answered before I asked.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Halcyon, we read you. Pressure fault is a sensor. Keep listening.",
+  "ctx": "spoken line by MC in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Mission Control doesn't say 'keep listening'.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Jun thinks it's software. Theo hasn't slept. He keeps the receiver under his pillow.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Maya says she heard her mother in the static. Her mother died in 2008.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "I am logging this so someone on the ground knows. We are not alone on this channel.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "ruth",
+  "ctx": "live chat message by hollow_hour in segment 5"
+ },
+ {
+  "k": "you can be heard too",
+  "ctx": "live chat message by hollow_hour in segment 5"
+ },
+ {
+  "k": "...Who is typing on this channel? There's no chat on this channel.",
+  "ctx": "spoken line by RUTH in segment 5 \"COMMANDER'S LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "ok the mission control line gave me chills. \"keep listening\"",
+  "ctx": "forum post by lurker_77, 2026, after segment 5"
+ },
+ {
+  "k": "Couldn't sleep. The fan noise said my name last night. I know how that sounds. Taking a break from this.",
+  "ctx": "forum post by kat_static, 2026, after segment 5"
+ },
+ {
+  "k": "Take care of yourself, kat.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 5"
+ },
+ {
+  "k": "MAYA",
+  "ctx": "title of recording segment 6"
+ },
+ {
+  "k": "Hi chat. Can't sleep.",
+  "ctx": "spoken line by MAYA in segment 6 \"MAYA\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Everybody keeps telling me it's noise.",
+  "ctx": "spoken line by MAYA in segment 6 \"MAYA\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "But you hear her too, right? You wrote that you hear her.",
+  "ctx": "spoken line by MAYA in segment 6 \"MAYA\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "we hear her",
+  "ctx": "live chat message by hollow_hour in segment 6"
+ },
+ {
+  "k": "she's cold",
+  "ctx": "live chat message by hollow_hour in segment 6"
+ },
+ {
+  "k": "she's at the door, maya",
+  "ctx": "live chat message by hollow_hour in segment 6"
+ },
+ {
+  "k": "[knocking: three, then one]",
+  "ctx": "on-screen stage caption in segment 6"
+ },
+ {
+  "k": "Mom used to knock like that. Three, then one. So I knew it was her.",
+  "ctx": "spoken line by MAYA in segment 6 \"MAYA\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "go look",
+  "ctx": "spam chat message in segment 6"
+ },
+ {
+  "k": "Okay. Okay. I'm just going to look.",
+  "ctx": "spoken line by MAYA in segment 6 \"MAYA\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "I never saw this part. The stream cut out for everyone on Earth on day 211. Livewire said it was a solar storm. How is there footage?",
+  "ctx": "forum post by NILZFAN_2011, 2026, after segment 6"
+ },
+ {
+  "k": "Because it wasn't streamed to Earth.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 6"
+ },
+ {
+  "k": "three, then one",
+  "ctx": "forum post by kat_static, 2026, after segment 6"
+ },
+ {
+  "k": "kat?",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 6"
+ },
+ {
+  "k": "CAM 4 – AIRLOCK",
+  "ctx": "title of recording segment 7"
+ },
+ {
+  "k": "[CAMERA 4 – AIRLOCK CORRIDOR – NO AUDIO]",
+  "ctx": "on-screen stage caption in segment 7"
+ },
+ {
+  "k": "open it",
+  "ctx": "live chat message by hollow_hour in segment 7"
+ },
+ {
+  "k": "OPEN IT",
+  "ctx": "spam chat message in segment 7"
+ },
+ {
+  "k": "open it maya",
+  "ctx": "spam chat message in segment 7"
+ },
+ {
+  "k": "[inner hatch: OPEN]",
+  "ctx": "on-screen stage caption in segment 7"
+ },
+ {
+  "k": "Maya. Maya, step back from the hatch. That is an order.",
+  "ctx": "spoken line by RUTH in segment 7 \"CAM 4 – AIRLOCK\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "[outer hatch: CYCLING]",
+  "ctx": "on-screen stage caption in segment 7"
+ },
+ {
+  "k": "thank you maya",
+  "ctx": "live chat message by hollow_hour in segment 7"
+ },
+ {
+  "k": "one door",
+  "ctx": "live chat message by hollow_hour in segment 7"
+ },
+ {
+  "k": "[SIGNAL LOST]",
+  "ctx": "on-screen stage caption in segment 7"
+ },
+ {
+  "k": "how is there chat on a security camera",
+  "ctx": "forum post by lurker_77, 2026, after segment 7"
+ },
+ {
+  "k": "i went back to the spectrogram from seg03. it was never a pattern. it is a face.",
+  "ctx": "forum post by kat_static, 2026, after segment 7"
+ },
+ {
+  "k": "it's smiling",
+  "ctx": "forum post by kat_static, 2026, after segment 7"
+ },
+ {
+  "k": "kat, call me. Please.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 7"
+ },
+ {
+  "k": "WE TRIED TO TURN IT OFF",
+  "ctx": "title of recording segment 8"
+ },
+ {
+  "k": "Is this still live? Why is this still live?",
+  "ctx": "spoken line by NILZ in segment 8 \"WE TRIED TO TURN IT OFF\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "I pulled the uplink. I pulled the breaker. Livewire killed our channel an hour ago.",
+  "ctx": "spoken line by JUN in segment 8 \"WE TRIED TO TURN IT OFF\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Then who is watching?",
+  "ctx": "spoken line by NILZ in segment 8 \"WE TRIED TO TURN IT OFF\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "It went down by one.",
+  "ctx": "spoken line by JUN in segment 8 \"WE TRIED TO TURN IT OFF\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "It didn't go down. She stopped being a viewer. She's... on their side of it now.",
+  "ctx": "spoken line by THEO in segment 8 \"WE TRIED TO TURN IT OFF\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "hi chat :)",
+  "ctx": "live chat message by mayamakes in segment 8"
+ },
+ {
+  "k": "Don't. Don't read it. Jun, don't read it.",
+  "ctx": "spoken line by NILZ in segment 8 \"WE TRIED TO TURN IT OFF\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "It's her account. It's her face. She always did the little face.",
+  "ctx": "spoken line by JUN in segment 8 \"WE TRIED TO TURN IT OFF\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "it is so quiet out here :)",
+  "ctx": "live chat message by mayamakes in segment 8"
+ },
+ {
+  "k": "come and see",
+  "ctx": "live chat message by mayamakes in segment 8"
+ },
+ {
+  "k": "where is kat",
+  "ctx": "forum post by lurker_77, 2026, after segment 8"
+ },
+ {
+  "k": "kat_static's account was deleted two hours ago. Not by me.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 8"
+ },
+ {
+  "k": "I'm scared for real now. Is anyone else hearing a knock?",
+  "ctx": "forum post by NILZFAN_2011, 2026, after segment 8"
+ },
+ {
+  "k": "THEO'S THEORY",
+  "ctx": "title of recording segment 9"
+ },
+ {
+  "k": "Recording this in case it matters. They're not in the ship. They're in the signal.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "The radio storm. Something has been singing out here for four billion years, and nothing ever answered.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Then we came. With a live chat.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "They can't open doors. They need someone to open them for them.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Every listener is a door.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "That's why they want the stream. More eyes, more ears. More doors.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Ruth wants to point the dish away from Earth. I think she's right.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "theo",
+  "ctx": "live chat message by hollow_hour in segment 9"
+ },
+ {
+  "k": "you were the first to listen",
+  "ctx": "live chat message by hollow_hour in segment 9"
+ },
+ {
+  "k": "...I know.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "I'm sorry. I just wanted to hear what it sounded like.",
+  "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "That's not her. Locking replies to that account.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 9"
+ },
+ {
+  "k": "ok its not funny anymore",
+  "ctx": "forum post by lurker_77, 2026, after segment 9"
+ },
+ {
+  "k": "COMMANDER'S FINAL LOG",
+  "ctx": "title of recording segment 10"
+ },
+ {
+  "k": "Final log. Theo is gone. Jun went after him to the airlock. I have not heard from Jun in forty minutes.",
+  "ctx": "spoken line by RUTH in segment 10 \"COMMANDER'S FINAL LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Nils is with me. He's wearing his headphones with nothing plugged in. He says it's quieter.",
+  "ctx": "spoken line by RUTH in segment 10 \"COMMANDER'S FINAL LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "I'm turning the high-gain antenna to deep space and burning what's left in the tank. No more signal to Earth. No more doors.",
+  "ctx": "spoken line by RUTH in segment 10 \"COMMANDER'S FINAL LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "If anyone ever finds this recording: don't play it for anybody else.",
+  "ctx": "spoken line by RUTH in segment 10 \"COMMANDER'S FINAL LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "And if you have to open it all, the key to the last file is the name of the first one we lost.",
+  "ctx": "spoken line by RUTH in segment 10 \"COMMANDER'S FINAL LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "This is Commander Ruth Okafor, Halcyon. End of transmission.",
+  "ctx": "spoken line by RUTH in segment 10 \"COMMANDER'S FINAL LOG\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "we'll wait",
+  "ctx": "live chat message by hollow_hour in segment 10"
+ },
+ {
+  "k": "[main engine: BURN]",
+  "ctx": "on-screen stage caption in segment 10"
+ },
+ {
+  "k": "I'm going to repeat what Ruth said. Don't share this file. I'm taking down every mirror I can find.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 10"
+ },
+ {
+  "k": "too late man. its on tiktok. 40 million views. \"2011 jupiter incident\"",
+  "ctx": "forum post by lurker_77, 2026, after segment 10"
+ },
+ {
+  "k": "there is one more segment, and only one piece of it is still readable. the one with nils.",
+  "ctx": "forum post by NILZFAN_2011, 2026, after segment 10"
+ },
+ {
+  "k": "NILZ",
+  "ctx": "title of recording segment 11"
+ },
+ {
+  "k": "Hi, chat.",
+  "ctx": "subtitle (translation of a Swedish line spoken by NILZ) in segment 11"
+ },
+ {
+  "k": "Ruth's asleep. I think she's asleep.",
+  "ctx": "spoken line by NILZ in segment 11 \"NILZ\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "It's quiet in the headphones. That's what they hate. Quiet.",
+  "ctx": "spoken line by NILZ in segment 11 \"NILZ\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Mum, if you're watching this... turn it off. Please.",
+  "ctx": "subtitle (translation of a Swedish line spoken by NILZ) in segment 11"
+ },
+ {
+  "k": "nilz",
+  "ctx": "spam chat message in segment 11"
+ },
+ {
+  "k": "nilz?",
+  "ctx": "live chat message by {handle} in segment 11"
+ },
+ {
+  "k": "...{handle}?",
+  "ctx": "spoken line by NILZ in segment 11 \"NILZ\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Is that you? How are you in here?",
+  "ctx": "spoken line by NILZ in segment 11 \"NILZ\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "Don't listen to them, {handle}. Close it. Close it and don't —",
+  "ctx": "spoken line by NILZ in segment 11 \"NILZ\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "[END OF RECORDING]",
+  "ctx": "on-screen stage caption in segment 11"
+ },
+ {
+  "k": "He said your name. {handle}, he said YOUR name.",
+  "ctx": "forum post by NILZFAN_2011, 2026, after segment 11"
+ },
+ {
+  "k": "{handle}, I'm asking you as a friend. Don't open segment 12.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 11"
+ },
+ {
+  "k": "open it {handle}",
+  "ctx": "forum post by ▒▒▒▒▒, 2026, after segment 11"
+ },
+ {
+  "k": "UNDATED",
+  "ctx": "title of recording segment 12"
+ },
+ {
+  "k": "[TIMESTAMP: {today}]",
+  "ctx": "on-screen stage caption in segment 12"
+ },
+ {
+  "k": "the ship still listens",
+  "ctx": "spoken line by HALCYON in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "seven billion doors. only a few of them open",
+  "ctx": "spoken line by HALCYON in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "kat_static opened",
+  "ctx": "spoken line by HALCYON in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "NILZFAN_2011 is opening",
+  "ctx": "spoken line by HALCYON in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "{handle}. you listened to all of it",
+  "ctx": "spoken line by HALCYON in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "If you can hear this, you found the key. Good. Now listen to me, not to them.",
+  "ctx": "spoken line by RUTH in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "They can't stay where nobody is listening. Delete it. Don't send it to anyone.",
+  "ctx": "spoken line by RUTH in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "share us",
+  "ctx": "spoken line by HALCYON in segment 12 \"UNDATED\" (subtitle of a 2011 livestream/log)"
+ },
+ {
+  "k": "ENDING 1 / 2 — SILENCE",
+  "ctx": "ending title card"
+ },
+ {
+  "k": "Some signals should end with you.",
+  "ctx": "last line of an ending"
+ },
+ {
+  "k": "Thank you, {handle}.",
+  "ctx": "forum post by orbitalgrief after the ending"
+ },
+ {
+  "k": "the mirrors are still up tho. 2.4 million of them",
+  "ctx": "forum post by lurker_77 after the ending"
+ },
+ {
+  "k": "Then let them be quiet ones. You don't have to listen to everything that's sent to you.",
+  "ctx": "forum post by orbitalgrief after the ending"
+ },
+ {
+  "k": "ENDING 2 / 2 — CHORUS",
+  "ctx": "ending title card"
+ },
+ {
+  "k": "Thank you for sharing.",
+  "ctx": "last line of an ending"
+ },
+ {
+  "k": "thank you {handle}",
+  "ctx": "forum post by ▒▒▒▒▒ after the ending"
+ },
+ {
+  "k": "CAM 4  AIRLOCK CORR.",
+  "ctx": "user interface text in feed.js"
+ },
+ {
+  "k": "PRIVATE LOG · NOT STREAMED",
+  "ctx": "user interface text in feed.js"
+ },
+ {
+  "k": "{0} viewer",
+  "ctx": "user interface text in feed.js"
+ },
+ {
+  "k": "{0} viewers",
+  "ctx": "user interface text in feed.js"
+ },
+ {
+  "k": "19 kr",
+  "ctx": "user interface text in kop.js"
+ },
+ {
+  "k": "FILES",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "THREAD",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "A FOUND-FOOTAGE HORROR GAME",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "A work of fiction. Any resemblance to real missions or people is coincidental. Contains themes of death and psychological horror. Best with headphones.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "TAP TO CONNECT",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "11 of 12 segments CORRUPTED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "LANGUAGE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "The voices in the recording are in English. Subtitles follow your language.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "/deepsig/ is an anonymous board for people who chase strange signals. Choose a handle for the thread.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Letters, numbers and _ . Others on the board will see it.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "JOIN THE THREAD",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "{0}/12 RECOVERED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Flight data recorder",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Jovian flyby, 2011 · crew of 5 · status:",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "LOST",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "UNLOCK",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "REPLAY",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "PLAY",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "ENCRYPTED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "DECODE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "CORRUPTED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "START OVER (new run)",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "THE REST OF THE FILE IS LOCKED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Segments 4–12: the Io flux tube, the airlock, the last logs, and the segment with your name in it. Two endings.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "UNLOCK THE FULL FILE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "RESTORE PURCHASE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "The full file is in the iPhone app.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "GET THE APP",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "NOT NOW",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "The purchase is waiting for approval. It unlocks when it is done.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "No purchase to restore on this Apple ID.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "The purchase did not go through. Try again in a moment.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "decoding thread",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "posting as",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "{0}m ago",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "{0}h ago",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "{0} is typing",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "OPEN THE FILE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "CONTINUE: SEG {0}",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "SETTINGS",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Language",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Sound",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "ON",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "OFF",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Voices",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Text speed",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "FAST",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "NORMAL",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Board handle",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Full file",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "UNLOCKED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Restore purchase",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "RESTORE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Erase all progress",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "ERASE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "A game by 8bitcat.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Endings found: {0} / 2",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "NOTHING TO RESTORE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "TRY AGAIN",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Erase all progress and your handle?",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "LIVE CHAT · REPLAY",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "CHAT · (CAMERA HAS NO CHAT)",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "CHANNEL",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "TAP VIDEO TO SKIP",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "END OF SEGMENT",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "CONTINUE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "OPEN THREAD ({0} new)",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "OPEN THREAD",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "BACK TO FILES",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "All 12 segments recovered.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "2,417,330 people are waiting for your mirror.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "What do you do with the file?",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "PURGE FILE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "MIRROR FILE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "PURGING",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "MIRRORING",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "shredding",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "uploading",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Thanks.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "SHARE THE FILE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "START OVER",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "I decoded the Halcyon black box. Don't listen to the last segment.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "LINK COPIED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "DECODE · SEG {0}",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Drag FREQ until the waves have the same rhythm. Then PHASE until they overlap. Hold it steady.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Lock the carrier. Hold it steady.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "The signal is drifting.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "CARRIER LOCK",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Packets arrived out of order. Tap two packets to swap them until the signal runs unbroken.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "There is something written in the noise. Turn SKEW until it lines up, then pick what it says.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "SEG 12 is encrypted.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "\"The key to the last file is the name of the first one we lost.\" – Cmdr. Okafor",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "DECRYPTION KEY",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "DECRYPT",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "KEY REJECTED",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Who walked to the airlock first? She always signed off with \":)\"",
+  "ctx": "user interface text in puzzles.js"
+ }
+]

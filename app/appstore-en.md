@@ -1,4 +1,4 @@
-# 2011 Jupiter Incident – the App Store page (en-US, only language)
+# 2011 Jupiter Incident – the App Store page (en-US; the other languages are in app/store/sprak/<locale>.md)
 
 Read by `node app/tools/asc-app.mjs` (the code blocks under each bold heading).
 
@@ -37,9 +37,13 @@ After every segment the board reacts. Someone checks the timestamps. Someone sta
 ONE FILE, TWO ENDINGS
 When it's all decoded you choose: purge it, or mirror it for everyone who is waiting.
 
+FREE TO START
+The first three segments are free. One purchase unlocks the rest of the file – nine more segments and both endings. No subscription, no ads.
+
 – A short found-footage horror story, about 30–45 minutes per run
-– All sound made from radio noise – play with headphones
-– No accounts, no ads, no data collected. Works offline.
+– A fully voiced crew, with subtitles in 15 languages
+– All other sound made from radio noise – play with headphones
+– No accounts, no ads, no personal data collected
 
 A work of fiction. Halcyon, its crew and everyone on the board are invented.
 ```
@@ -69,7 +73,8 @@ https://8bitcat.github.io/jupiter-incident/
 1) Screen recording: attached, recorded on an iPhone from the TestFlight build. It starts with launching the app.
 2) Purpose and audience: a short narrative horror game for teens and adults (12+). The player decodes a fictional "black box" recording from an invented 2011 space mission and reads reactions on an invented message board. It is entirely fiction; no real people, companies or agencies appear.
 3) How to use: tap "Tap to connect", choose any handle (just a name stored on the device), open the file and solve the short puzzle that unlocks each segment (drag the two sliders until the waves match; tap packets to swap them; pick the word you see in the spectrogram). The key for the last segment is MAYA. No login, no account.
-4) External services: none. No network requests, no analytics, no ads, no in-app purchases. Progress is saved on the device only. The "Share" button at one ending opens the standard iOS share sheet with a link to the game's web page.
-5) Regional differences: none. English only.
-6) Regulated industry / third-party content: none. All text, graphics and sound were made by us; sounds are synthesised in code.
+4) In-app purchase: one non-consumable, "Full File" (io.eightbitcat.jupiterincident.fullfile). Segments 1–3 are free; tapping segment 4 opens the unlock screen with UNLOCK THE FULL FILE and RESTORE PURCHASE. Restore is also in Settings (gear icon). No subscriptions.
+5) External services: StoreKit for the purchase. The app also checks a small file on our own website (8bitcat.github.io) for content updates of the story text and fixes; no personal data is sent. No analytics, no ads, no accounts. Progress is saved on the device only. The "Share" button at one ending opens the standard iOS share sheet with a link to the game's web page.
+6) Regional differences: none. The interface and subtitles are in 15 languages (chosen from the device language, changeable in Settings); the spoken dialogue is in English.
+7) Regulated industry / third-party content: none. All text, graphics and sound were made by us. The character voices were generated from our own script with the open-source text-to-speech model Kokoro-82M (Apache 2.0); other sounds are synthesised in code.
 ```

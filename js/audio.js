@@ -153,3 +153,39 @@ export function setTone(on, freq = 440, purity = 0) {
   tone.o.frequency.setTargetAtTime(freq, now(), 0.03);
   tone.g.gain.setTargetAtTime(0.03 + purity * 0.08, now(), 0.05);
 }
+
+// ---------- inspelade röster (audio/v/*.mp3, gjorda med Kokoro – tools/rost/gor.py) ----------
+const buffers = new Map();
+let current = null;
+export async function loadVoice(url) {
+  if (!ctx) return null;
+  if (buffers.has(url)) return buffers.get(url);
+  const p = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => (b ? new Promise((res) => ctx.decodeAudioData(b, res, () => res(null))) : null)).catch(() => null);
+  buffers.set(url, p);
+  return p;
+}
+// spelar en röstfil; löser när den är klar eller stoppad. Bruset dras ned medan någon pratar.
+export async function playVoice(url) {
+  const buf = await loadVoice(url);
+  if (!buf || !ctx) return false;
+  stopVoice();
+  return new Promise((res) => {
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; g.gain.value = 1.05;
+    s.connect(g); g.connect(master);
+    if (bed) bed.g.gain.setTargetAtTime(bed.g.gain.value * 0.5, now(), 0.05);
+    current = { s, res }; s.onended = () => { if (current?.s === s) current = null; res(true); };
+    s.start();
+  });
+}
+export function stopVoice() { if (current) { const c = current; current = null; try { c.s.stop(); } catch { /* ok */ } c.res(false); } try { speechSynthesis.cancel(); } catch { /* ok */ } }
+// spelarens namn kan inte spelas in i förväg: telefonens egen röst säger det, lågt och långsamt
+export function sayName(name) {
+  return new Promise((res) => {
+    try {
+      if (muted || !window.speechSynthesis) return res();
+      const u = new SpeechSynthesisUtterance(name.replace(/_/g, ' ')); u.lang = 'en-US'; u.rate = 0.8; u.pitch = 0.55; u.volume = 0.9;
+      const done = () => res(); u.onend = done; u.onerror = done; setTimeout(done, 2600);
+      speechSynthesis.speak(u);
+    } catch { res(); }
+  });
+}

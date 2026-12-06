@@ -63,11 +63,11 @@ function lasTexter(fil) {
 }
 const SPRAK = { 'en-US': lasTexter('appstore-en.md') };
 // övriga språk (2026-12-02, samma språk som Pixelcity + arabiska): app/sprak/<telefon|konsol>/<locale>.md
-const SPRAKMAPP = path.join(APP, 'sprak', KONSOL ? 'konsol' : 'telefon');
-if (fs.existsSync(SPRAKMAPP)) for (const f of fs.readdirSync(SPRAKMAPP).filter((x) => x.endsWith('.md')).sort()) SPRAK[f.slice(0, -3)] = lasTexter(path.join('sprak', KONSOL ? 'konsol' : 'telefon', f));
+const SPRAKMAPP = path.join(APP, 'store', 'sprak');   // översättningarna 2026-12-06
+if (fs.existsSync(SPRAKMAPP)) for (const f of fs.readdirSync(SPRAKMAPP).filter((x) => x.endsWith('.md')).sort()) SPRAK[f.slice(0, -3)] = lasTexter(path.join('store', 'sprak', f));
 for (const T of Object.values(SPRAK)) { T.support ||= SPRAK['en-US'].support; T.marknad ||= SPRAK['en-US'].marknad; }
 // spelets språk (js/core/i18n.js) per App Store-språk: skärmbilderna i app/store/skarmbilder*/<spel>/ (svenskan i roten)
-const SPELSPRAK = { sv: '', 'en-US': 'en', da: 'da', 'de-DE': 'de', 'es-ES': 'es', 'fr-FR': 'fr', id: 'id', it: 'it', 'nl-NL': 'nl', no: 'nb', pl: 'pl', 'pt-BR': 'pt', 'pt-PT': 'pt', tr: 'tr', vi: 'vi', 'ar-SA': 'ar' };
+const SPELSPRAK = { sv: 'sv', 'en-US': 'en', da: 'da', 'de-DE': 'de', 'es-ES': 'es', 'fr-FR': 'fr', id: 'id', it: 'it', 'nl-NL': 'nl', no: 'nb', pl: 'pl', 'pt-BR': 'pt', 'pt-PT': 'pt', tr: 'tr', vi: 'vi', 'ar-SA': 'ar' };
 const TEXT = { integritet: 'https://8bitcat.github.io/jupiter-incident/privacy.html', copyright: SPRAK['en-US'].copyright || '2026 8bitcat Productions', noter: SPRAK['en-US'].noter };
 const granser = [['namn', 30], ['undertitel', 30], ['promo', 170], ['beskrivning', 4000], ['nyckelord', 100], ['noter', 4000], ['nytt', 4000]];
 for (const [loc, T] of Object.entries(SPRAK)) for (const [k, max] of granser) if (T[k] && T[k].length > max) throw new Error(`${loc} ${k} är ${T[k].length} tecken (högst ${max})`);
@@ -294,6 +294,33 @@ async function skicka() {
   console.log(`✓ inskickad till App Review: ${v.attributes.versionString} med bygge ${b.data.attributes.version}`);
 }
 
+//   node app/tools/asc-app.mjs film <fil.mov|mp4>
+async function film() {
+  const fil = args.find((a, i) => i > 0 && !a.startsWith('--') && a !== cmd);
+  if (!fil || !fs.existsSync(fil)) throw new Error('ange filen: node app/tools/asc-app.mjs film <fil.mov>');
+  const app = await appen(), v = await versionAv(app);
+  const rd = await tyst404(call('GET', `/v1/appStoreVersions/${v.id}/appStoreReviewDetail`));
+  if (!rd?.data) throw new Error('ingen App Review-information – kör granskning först');
+  for (const g of await alla(`/v1/appStoreReviewDetails/${rd.data.id}/appStoreReviewAttachments`)) {
+    await call('DELETE', `/v1/appStoreReviewAttachments/${g.id}`); console.log(`- gammal bilaga borttagen: ${g.attributes.fileName}`);
+  }
+  const buf = fs.readFileSync(fil), fileName = path.basename(fil);
+  const r = await call('POST', '/v1/appStoreReviewAttachments', { data: { type: 'appStoreReviewAttachments', attributes: { fileName, fileSize: buf.length }, relationships: { appStoreReviewDetail: rel('appStoreReviewDetails', rd.data.id) } } });
+  for (const op of r.data.attributes.uploadOperations) {
+    const h = {}; for (const x of op.requestHeaders) h[x.name] = x.value;
+    const u = await fetch(op.url, { method: op.method, headers: h, body: buf.subarray(op.offset, op.offset + op.length) });
+    if (!u.ok) throw new Error(`uppladdningen av ${fileName}: ${u.status} ${await u.text()}`);
+  }
+  await call('PATCH', `/v1/appStoreReviewAttachments/${r.data.id}`, { data: { type: 'appStoreReviewAttachments', id: r.data.id, attributes: { uploaded: true, sourceFileChecksum: crypto.createHash('md5').update(buf).digest('hex') } } });
+  for (let i = 0; i < 40; i++) {
+    await new Promise((res) => setTimeout(res, 3000));
+    const st = (await call('GET', `/v1/appStoreReviewAttachments/${r.data.id}`)).data.attributes.assetDeliveryState;
+    if (st?.state === 'COMPLETE') { console.log(`✓ film uppladdad: ${fileName} (${(buf.length / 1e6).toFixed(1)} MB)`); return; }
+    if (st?.state === 'FAILED') throw new Error(`filmen avvisades: ${JSON.stringify(st.errors)}`);
+  }
+  throw new Error('filmen blev inte klar inom två minuter – kör koll senare');
+}
+
 // ny App Store-version (t.ex. 1.1) när den förra är ute – texterna och bilderna fylls sedan med version/bilder
 async function nyversion() {
   const app = await appen(), vs = opt('version', '');
@@ -319,6 +346,6 @@ async function autoslapp() {
   console.log(`✓ ${app.attributes.name} ${v.attributes.versionString} släpps automatiskt när den är godkänd`);
 }
 
-const K = { koll, info, version, bilder, granskning, pris, bygge, skicka, slapp, autoslapp, nyversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Kvar för Carl i ASC: App Privacy → "No, we do not collect data" → Publish. Sedan: node app/tools/asc-app.mjs skicka'); } };
+const K = { koll, info, version, bilder, granskning, film, pris, bygge, skicka, slapp, autoslapp, nyversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Kvar före inskick: film från iPhone (node app/tools/asc-app.mjs film <fil>) och Carls ja (skicka).'); } };
 if (!K[cmd]) { console.log('okänt kommando', cmd); process.exit(1); }
 await K[cmd]();

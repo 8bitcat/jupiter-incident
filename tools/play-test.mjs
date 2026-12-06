@@ -9,13 +9,22 @@ const b = await chromium.launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 const ok = (c, m) => { if (!c) { console.log('✗ ' + m); process.exitCode = 1; } else console.log('✓ ' + m); };
-await p.goto('http://localhost:8941/');
+const LANG = process.argv[3] || 'en';
+await p.goto(`http://localhost:8941/?voices=${process.env.ROSTER ? 1 : 0}&lang=${LANG}`);
+if (LANG !== 'en') { console.log('(språk ' + LANG + ': bara start + pussel 1–3 + spärren)'); }
 await p.click('#go'); await p.waitForSelector('#h', { timeout: 10000 });
 await p.fill('#h', 'carl_test'); await p.click('#ok');
 await p.evaluate(() => { window.__jup.S.fast = true; });
 await p.waitForSelector('text=OPEN THE FILE', { timeout: 30000 }); ok(true, 'tråden: intro-inlägg + OPEN THE FILE');
 await p.click('text=OPEN THE FILE');
 for (let id = 1; id <= 12; id++) {
+  if (id === 4) { // spärren: segment 4–12 kostar 19 kr
+    ok(await p.isVisible('#segs .seg.paid'), 'SEG 4 visar 🔒');
+    await p.click('#segs .seg.paid'); await p.waitForSelector('.paywall', { timeout: 5000 });
+    await p.screenshot({ path: path.join(HERE, `../shots/play-paywall-${LANG}.png`) });
+    ok(true, 'spärren visas vid SEG 4'); await p.click('#later');
+    await p.evaluate(() => { window.__jup.opp = true; window.__jup.show('files'); });
+  }
   await p.click('#segs .seg.next');
   const def = await p.evaluate((i) => window.__jup.SEGMENTS[i - 1].puzzle, id);
   if (id === 1) { // riktigt: dra reglagen till målet

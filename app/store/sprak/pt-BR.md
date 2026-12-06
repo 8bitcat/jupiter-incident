@@ -1,0 +1,54 @@
+# 2011 Jupiter Incident – a página da App Store (pt-BR)
+
+Read by `node app/tools/asc-app.mjs` (the code blocks under each bold heading).
+
+**Name** (max 30)
+```
+2011 Jupiter Incident
+```
+
+**Subtitle** (max 30)
+```
+Decodifique a caixa-preta
+```
+
+**Promotional Text** (max 170)
+```
+Em 2011, a primeira live a sair da Terra chegou a Júpiter. Então o chat começou a responder antes de alguém digitar. Decodifique a caixa-preta. Não compartilhe.
+```
+
+**Description** (max 4,000)
+```
+Em 2011, cinco pessoas voaram até Júpiter a bordo da Halcyon: quatro streamers escolhidos pelos seus espectadores e uma piloto profissional. A viagem inteira foi transmitida ao vivo, com chat. No dia 211, a live caiu. Versão oficial: falha de navegação.
+
+Quinze anos depois, um arquivo começa a circular: HALCYON_FDR.bin. O gravador de dados de voo. Quase tudo está corrompido.
+
+Você entra num fórum anônimo de caçadores de sinais, escolhe um nick e começa a decodificar o arquivo, segmento por segmento.
+
+DECODIFIQUE A GRAVAÇÃO
+Trave a onda portadora, coloque os pacotes embaralhados de volta em ordem e encontre as palavras escondidas no ruído de um espectrograma. Cada enigma resolvido desbloqueia um pedaço da gravação.
+
+VEJA TUDO ACONTECER
+Doze segmentos: o dia do lançamento, o longo cruzeiro, a primeira vez que o Theo toca o rádio de Júpiter na live, a travessia do tubo de fluxo de Io – quando o contador de espectadores mostra sete bilhões… mais cinco. Lives, diários privados e uma câmera de segurança que, de algum jeito, tem chat.
+
+LEIA O TÓPICO
+Depois de cada segmento, o fórum reage. Alguém confere os horários. Alguém começa a ouvir batidas. Alguém para de postar.
+
+UM ARQUIVO, DOIS FINAIS
+Quando tudo estiver decodificado, você escolhe: apagar o arquivo para sempre ou espelhá-lo para todos que estão esperando.
+
+COMECE DE GRAÇA
+Os três primeiros segmentos são grátis. Uma única compra desbloqueia o resto do arquivo: mais nove segmentos e os dois finais. Sem assinatura, sem anúncios.
+
+– Uma história curta de terror found footage, com cerca de 30–45 minutos por partida
+– Tripulação totalmente dublada, com legendas em 15 idiomas
+– Todos os outros sons feitos com ruído de rádio: jogue com fones de ouvido
+– Sem contas, sem anúncios, nenhum dado pessoal coletado
+
+Uma obra de ficção. A Halcyon, a tripulação e todos do fórum são inventados.
+```
+
+**Keywords** (max 100, commas without spaces – words in the name and subtitle are indexed anyway)
+```
+terror,medo,mistério,espaço,alien,sinal,história,enigma,quebra-cabeça,rádio,suspense,narrativo
+```

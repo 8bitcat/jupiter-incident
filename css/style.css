@@ -133,3 +133,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .shake { animation: shake 0.3s; } @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
 .bootfeed { border: 1px solid var(--line); }
+.langbtn { margin-top: 0; color: var(--dim); }
+.langs .btn { margin-top: 8px; }
+.paywall { justify-content: flex-start; padding-top: 40px; }
+.paywall h2 { color: var(--red); }
+.paywall a.btn { text-decoration: none; color: var(--amber); }
+.seg.paid .s { color: var(--amber); }
+[dir=rtl] .chat .l.crew { border-left: 0; border-right: 2px solid currentColor; padding-left: 0; padding-right: 8px; }
