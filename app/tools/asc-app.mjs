@@ -30,8 +30,11 @@ const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i
 // --app konsol = Console Empire (texter app/appstore-konsol*.md, bilder app/store/skarmbilder-konsol/); standard = Smartphone Empire
 const APPV = opt('app', 'telefon');
 const KONSOL = APPV === 'konsol';
-const BUNDLE = opt('bundle', 'io.eightbitcat.jupiterincident');
-const cmd = args.find((a) => !a.startsWith('--') && a !== opt('bundle', '') && a !== opt('app', '')) || 'koll';
+// --variant lite = 2011 Jupiter Incident Lite (texter app/store-lite/, bilder app/store-lite/skarmbilder/)
+const LITEV = opt('variant', 'full') === 'lite';
+const MAPP = LITEV ? 'store-lite' : 'store';
+const BUNDLE = opt('bundle', LITEV ? 'io.eightbitcat.jupiterincident.lite' : 'io.eightbitcat.jupiterincident');
+const cmd = args.find((a) => !a.startsWith('--') && a !== opt('bundle', '') && a !== opt('app', '') && a !== opt('variant', '') && a !== opt('sprak', '')) || 'koll';
 
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
@@ -61,10 +64,10 @@ function lasTexter(fil) {
     support: block('Support URL', false), marknad: block('Marketing URL', false), noter: block('Notes', false), copyright: block('Copyright', false),
   };
 }
-const SPRAK = { 'en-US': lasTexter('appstore-en.md') };
+const SPRAK = { 'en-US': lasTexter(LITEV ? 'store-lite/appstore-en.md' : 'appstore-en.md') };
 // övriga språk (2026-12-02, samma språk som Pixelcity + arabiska): app/sprak/<telefon|konsol>/<locale>.md
-const SPRAKMAPP = path.join(APP, 'store', 'sprak');   // översättningarna 2026-12-06
-if (fs.existsSync(SPRAKMAPP)) for (const f of fs.readdirSync(SPRAKMAPP).filter((x) => x.endsWith('.md')).sort()) SPRAK[f.slice(0, -3)] = lasTexter(path.join('store', 'sprak', f));
+const SPRAKMAPP = path.join(APP, MAPP, 'sprak');   // översättningarna 2026-12-06
+if (fs.existsSync(SPRAKMAPP)) for (const f of fs.readdirSync(SPRAKMAPP).filter((x) => x.endsWith('.md')).sort()) SPRAK[f.slice(0, -3)] = lasTexter(path.join(MAPP, 'sprak', f));
 for (const T of Object.values(SPRAK)) { T.support ||= SPRAK['en-US'].support; T.marknad ||= SPRAK['en-US'].marknad; }
 // spelets språk (js/core/i18n.js) per App Store-språk: skärmbilderna i app/store/skarmbilder*/<spel>/ (svenskan i roten)
 const SPELSPRAK = { sv: 'sv', 'en-US': 'en', da: 'da', 'de-DE': 'de', 'es-ES': 'es', 'fr-FR': 'fr', id: 'id', it: 'it', 'nl-NL': 'nl', no: 'nb', pl: 'pl', 'pt-BR': 'pt', 'pt-PT': 'pt', tr: 'tr', vi: 'vi', 'ar-SA': 'ar' };
@@ -208,7 +211,7 @@ async function bilder() {
     const under = SPELSPRAK[loc] ?? 'en';
     const l = lokal(lok, loc);
     if (!l) { console.log(`✗ ingen lokalisering ${loc} – kör version först`); continue; }
-    const mapp = path.join(APP, 'store', 'skarmbilder', under);
+    const mapp = path.join(APP, MAPP, 'skarmbilder', under);
     if (!fs.existsSync(mapp)) { console.log(`✗ ${mapp} saknas – kör node app/tools/skarmbilder.mjs${under ? ' --lang ' + under : ''}`); continue; }
     console.log(`${loc}:`);
     await bilderFor(l, mapp);
