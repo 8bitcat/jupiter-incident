@@ -43,3 +43,8 @@ Tác phẩm hư cấu. Halcyon, phi hành đoàn và tất cả mọi người t
 ```
 kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín hiệu,câu đố,cốt truyện,radio
 ```
+
+**What's New** (max 4000)
+```
+Những khoảnh khắc rùng rợn mới giữa các phân đoạn: một thông báo bạn không ngờ tới, và nhật ký những gì đã gõ cửa khi bạn vắng mặt. Tyler giờ phát trực tiếp từ Dayton, Ohio. Ứng dụng giờ có thể tự cập nhật nội dung mới.
+```

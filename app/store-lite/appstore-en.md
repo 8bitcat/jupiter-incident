@@ -70,3 +70,8 @@ https://8bitcat.github.io/jupiter-incident/
 5) Regional differences: none. The interface and subtitles are in 15 languages (chosen from the device language, changeable in Settings); the spoken dialogue is in English.
 6) Regulated industry / third-party content: none. All text, graphics and sound were made by us. The character voices were generated from our own script with the open-source text-to-speech model Kokoro-82M (Apache 2.0); other sounds are synthesised in code.
 ```
+
+**What's New** (max 4000)
+```
+New scares between the segments: a notification you didn't expect, and a log of what knocked while you were away. Tyler now streams from Dayton, Ohio. The app can now update itself with new content.
+```

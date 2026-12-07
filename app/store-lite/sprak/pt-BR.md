@@ -43,3 +43,8 @@ Uma obra de ficção. A Halcyon, a tripulação e todos do fórum são inventado
 ```
 terror,medo,mistério,espaço,alien,sinal,história,enigma,quebra-cabeça,rádio,suspense,narrativo
 ```
+
+**What's New** (max 4000)
+```
+Novos sustos entre os segmentos: uma notificação que você não esperava e um registro do que bateu enquanto você estava fora. Tyler agora transmite de Dayton, Ohio. O app agora pode se atualizar sozinho com conteúdo novo.
+```

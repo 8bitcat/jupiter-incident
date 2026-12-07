@@ -43,3 +43,8 @@ Bir kurgu eseridir. Halcyon, ekibi ve forumdaki herkes hayal ürünüdür.
 ```
 korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmaca,analog,radyo,kayıp
 ```
+
+**What's New** (max 4000)
+```
+Segmentler arasında yeni korkular: beklemediğin bir bildirim ve sen yokken neyin kapıyı çaldığının kaydı. Tyler artık Dayton, Ohio'dan yayın yapıyor. Uygulama artık yeni içerikle kendini güncelleyebiliyor.
+```

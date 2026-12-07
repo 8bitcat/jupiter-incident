@@ -43,3 +43,8 @@ Ett fiktivt verk. Halcyon, besättningen och alla på forumet är påhittade.
 ```
 skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berättelse,pussel,radio
 ```
+
+**What's New** (max 4000)
+```
+Nya skrämslar mellan segmenten: en notis du inte väntade dig, och en logg över vad som knackade medan du var borta. Tyler streamar nu från Dayton, Ohio. Appen kan nu uppdatera sig själv med nytt innehåll.
+```

@@ -43,3 +43,8 @@ Un'opera di fantasia. Halcyon, il suo equipaggio e tutti gli utenti della board 
 ```
 horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquietante,giove,analogico
 ```
+
+**What's New** (max 4000)
+```
+Nuovi spaventi tra i segmenti: una notifica che non ti aspettavi e un registro di ciò che ha bussato mentre eri via. Tyler ora trasmette da Dayton, in Ohio. L'app ora può aggiornarsi da sola con nuovi contenuti.
+```

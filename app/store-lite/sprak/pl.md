@@ -43,3 +43,8 @@ Fikcja. Halcyon, jego załoga i wszyscy użytkownicy forum są zmyśleni.
 ```
 horror,straszne,strach,tajemnica,kosmos,obcy,sygnał,historia,zagadki,radio,thriller,jowisz,mroczna
 ```
+
+**What's New** (max 4000)
+```
+Nowe straszne momenty między segmentami: powiadomienie, którego się nie spodziewasz, i dziennik tego, co pukało, kiedy cię nie było. Tyler nadaje teraz z Dayton w Ohio. Aplikacja może teraz sama się aktualizować o nowe treści.
+```

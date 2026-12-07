@@ -43,3 +43,8 @@ Fictie. De Halcyon, de bemanning en iedereen op het forum zijn verzonnen.
 ```
 horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,radio,thriller
 ```
+
+**What's New** (max 4000)
+```
+Nieuwe schrikmomenten tussen de segmenten: een melding die je niet verwachtte, en een log van wat er klopte terwijl je weg was. Tyler streamt nu vanuit Dayton, Ohio. De app kan zichzelf nu bijwerken met nieuwe inhoud.
+```

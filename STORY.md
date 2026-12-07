@@ -77,6 +77,11 @@ No gore is ever shown. People walk to the airlock because the chat tells them to
   Some end with knocking or the phone saying your name.
 - Scares between segments (`SKRAMSEL` in js/main.js), once per run: knocking + someone typing in the thread, the
   clock showing 03:14, 911 calling *you*, your name whispered, and `<handle>.bin · LISTENING` in the files.
+- 0.5.0 adds (max one scare per 45 s): a phone notification from TYZ (also in Lite), breathing in your left ear,
+  a notification from "Mom" (someone at the door says you invited them), the file `CAM_0 · <handle>_room · LIVE`
+  (your bedroom at 03:14: knock, the door opens, a hand, a face, SIGNAL LOST), the blackout with a pale face for a
+  quarter second, a red line that types itself when you re-read a document, and "while you were away: N knocks
+  logged · door: OPEN" on the start screen after 20+ minutes away (the last two also in Lite).
 - Inspired by the beats of the viral trend (black box, crew lost one by one, a call to the police, a "survivor",
   memorial posts) – all with our own characters. Never the trend's monsters, names or real streamers.
 

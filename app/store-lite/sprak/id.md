@@ -43,3 +43,8 @@ Karya fiksi. Halcyon, krunya, dan semua orang di forum adalah rekaan.
 ```
 horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,thriller,hantu,gratis
 ```
+
+**What's New** (max 4000)
+```
+Kejutan seram baru di antara segmen: notifikasi yang tak kamu duga, dan catatan apa yang mengetuk saat kamu pergi. Tyler kini siaran dari Dayton, Ohio. Aplikasi kini bisa memperbarui dirinya sendiri dengan konten baru.
+```

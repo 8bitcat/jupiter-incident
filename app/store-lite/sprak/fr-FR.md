@@ -43,3 +43,8 @@ Le jeu complet, 2011 Jupiter Incident, contient les douze segments, onze mini-je
 ```
 horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigme,radio,thriller
 ```
+
+**What's New** (max 4000)
+```
+De nouvelles frayeurs entre les segments : une notification inattendue, et un journal de ce qui a frappé pendant ton absence. Tyler diffuse désormais depuis Dayton, dans l'Ohio. L'app peut maintenant se mettre à jour toute seule avec du nouveau contenu.
+```

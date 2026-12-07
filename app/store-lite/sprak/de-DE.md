@@ -43,3 +43,8 @@ Ein fiktives Werk. Die Halcyon, ihre Crew und alle Mitglieder des Boards sind er
 ```
 horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel,funk,thriller,gratis
 ```
+
+**What's New** (max 4000)
+```
+Neue Schockmomente zwischen den Segmenten: eine Mitteilung, mit der du nicht gerechnet hast, und ein Protokoll dessen, was geklopft hat, während du weg warst. Tyler streamt jetzt aus Dayton, Ohio. Die App kann sich jetzt selbst mit neuen Inhalten aktualisieren.
+```

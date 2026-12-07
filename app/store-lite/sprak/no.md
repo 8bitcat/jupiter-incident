@@ -43,3 +43,8 @@ Et fiktivt verk. Halcyon, mannskapet og alle på forumet er oppdiktet.
 ```
 skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,puslespill,radio
 ```
+
+**What's New** (max 4000)
+```
+Nye skremmøyeblikk mellom segmentene: et varsel du ikke ventet, og en logg over hva som banket mens du var borte. Tyler strømmer nå fra Dayton, Ohio. Appen kan nå oppdatere seg selv med nytt innhold.
+```

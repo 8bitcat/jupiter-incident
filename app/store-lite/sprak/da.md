@@ -43,3 +43,8 @@ Fiktion. Halcyon, besætningen og alle på forummet er opdigtede.
 ```
 gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,gåde,radio,thriller
 ```
+
+**What's New** (max 4000)
+```
+Nye skræmmeøjeblikke mellem segmenterne: en notifikation, du ikke ventede, og en log over, hvad der bankede, mens du var væk. Tyler streamer nu fra Dayton, Ohio. Appen kan nu opdatere sig selv med nyt indhold.
+```

@@ -43,3 +43,8 @@ Obra de ficción. Halcyon, su tripulación y todos los usuarios del foro son inv
 ```
 terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspenso,found footage
 ```
+
+**What's New** (max 4000)
+```
+Nuevos sustos entre los segmentos: una notificación que no esperabas y un registro de lo que llamó a la puerta mientras no estabas. Tyler ahora transmite desde Dayton, Ohio. La app ya puede actualizarse sola con contenido nuevo.
+```
