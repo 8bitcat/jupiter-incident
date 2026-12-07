@@ -24,12 +24,29 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && ct
 
 export function audioReady() { return !!ctx; }
 
+// Låsskärmen/«spelas nu» på iPhone: utan uppgifter visar iOS sidans adress («localhost») och en tom ruta (Carl 2026-12-07).
+// nuSpelas('SEG 03 · THE DELAY') sätter titel, rad två och appikonen; knapparna pausar/startar ljudet.
+let nuTitel = '2011 Jupiter Incident', nuBild = 'css/ikon-512.png';
+export function nuSpelasApp(titel, bild) { nuTitel = titel; nuBild = bild; }
+export function nuSpelas(rad = '') {
+  const ms = navigator.mediaSession; if (!ms || typeof MediaMetadata === 'undefined') return;
+  try {
+    const src = new URL(nuBild, location.href).href;
+    ms.metadata = new MediaMetadata({ title: rad || nuTitel, artist: rad ? nuTitel : 'The Halcyon tapes', album: '2011 Jupiter Incident', artwork: [{ src, sizes: '512x512', type: 'image/png' }] });
+    ms.setActionHandler('play', () => { initAudio(); ms.playbackState = 'playing'; });
+    ms.setActionHandler('pause', () => { ctx?.suspend().catch(() => {}); ms.playbackState = 'paused'; });
+    for (const a of ['seekbackward', 'seekforward', 'previoustrack', 'nexttrack']) try { ms.setActionHandler(a, null); } catch { /* ok */ }
+    ms.playbackState = 'playing';
+  } catch { /* äldre webbläsare */ }
+}
+
 export function initAudio() {
   ljudlage();
   if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => {}); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   ctx = new AC();
   if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  if (!navigator.mediaSession?.metadata) nuSpelas();
   master = ctx.createGain(); master.gain.value = muted ? 0 : 0.9; master.connect(ctx.destination);
   topp = ctx.createAnalyser(); topp.fftSize = 2048; master.connect(topp);
   setTimeout(() => { if (musOnskad > 0) setMusic(musOnskad); }, 0);

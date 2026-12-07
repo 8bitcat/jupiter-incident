@@ -11,6 +11,7 @@ import { voiceParts, ROSTER } from './rost.js';
 import { startaAppuppdatering, appinfo, vidAppinfo } from './appuppdatering.js';
 import { LITE } from './variant.js';
 // Lite-appen: segment 1–3 och bara det första minispelet (bärvågen) – segment 2 och 3 får bärvågspussel
+if (LITE) A.nuSpelasApp('2011 Jupiter Incident Lite', 'css/ikon-lite-512.png');
 if (LITE) { SEGMENTS[1].puzzle = { type: 'tune', f: 0.61, p: 0.22, tol: 0.06 }; SEGMENTS[2].puzzle = { type: 'tune', f: 0.74, p: 0.81, tol: 0.05, drift: 0.02 }; }
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -432,7 +433,7 @@ function openPuzzle(s) {
   });
   $('.x', ov).onclick = () => { pz.stop(); closeOv(); };
 }
-function closeOv() { A.stopVoice(); ov.hidden = true; ov.innerHTML = ''; A.setStatic(0); A.setTone(false); A.setDrone(0.25); show(tab); }
+function closeOv() { A.nuSpelas(); A.stopVoice(); ov.hidden = true; ov.innerHTML = ''; A.setStatic(0); A.setTone(false); A.setDrone(0.25); show(tab); }
 
 // ---------- spelaren ----------
 let feed = null, runId = 0, skipNow = null;
@@ -469,7 +470,7 @@ async function play(s) {
   const cv = $('canvas', ov), cap = $('.caption', ov), chat = $('.chat', ov);
   feed?.stop(); feed = new Feed(cv); feed.kind = s.kind; feed.met = sub(s.met); feed.views = s.views;
   feed.label = s.kind === 'stream' ? 'livewire.tv/halcyon' : '';
-  feed.setScene(s.scene); feed.resize(); feed.start();
+  feed.setScene(s.scene); feed.resize(); feed.start(); A.nuSpelas(`SEG ${pad(pos(s))} · ${t(s.title)}`);
   const onR = () => feed && feed.resize(); window.addEventListener('resize', onR);
   $('.feedwrap', ov).onclick = () => { A.initAudio(); skipNow && skipNow(); };
   $('.x', ov).onclick = () => { runId++; A.stopVoice(); feed.stop(); window.removeEventListener('resize', onR); closeOv(); };
