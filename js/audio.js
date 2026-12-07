@@ -87,8 +87,17 @@ export function sburst(strength = 1) {
 
 // En "röst" i bruset: brus genom formantfilter, ett par stavelser
 const VOWELS = { a: [730, 1090], e: [530, 1840], i: [300, 2200], o: [570, 840], u: [440, 1020] };
+// 0.5.1 (Carl: «tydligare så man hör att det sägs»): det inspelade ordet (tools/rost/brus.py → audio/vr/fx-<ord>.mp3)
+// spelas ovanpå det gamla bruset. Finns ingen fil hörs bara bruset som förut.
+export const voiceFx = (word) => `audio/vr/fx-${word}.mp3`;
+const FX_ORD = new Set(['chat', 'hello', 'ruth']);   // orden i FX('voice', …) i story.js – samma lista som brus.py spelar in
 export function voice(word = 'chat') {
   if (!ctx) return;
+  if (FX_ORD.has(word) && !muted) loadVoice(voiceFx(word)).then((buf) => {
+    if (!buf || !ctx) return;
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; g.gain.value = 2;
+    s.connect(g); g.connect(master); s.start(now() + 0.12);
+  });
   const t0 = now() + 0.05, sy = word.replace(/[^aeiou]/g, '') || 'a';
   [...sy].forEach((v, i) => {
     const [f1, f2] = VOWELS[v] || VOWELS.a, t = t0 + i * 0.32;

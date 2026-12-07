@@ -482,6 +482,7 @@ async function play(s) {
   // förladda segmentets röster medan bilden startar
   let sayIdx = 0;
   if (S.voices) s.ev.forEach((e) => { if (e.k === 'say') voiceParts(s.id, sayIdx++, e.text).forEach((u) => u && A.loadVoice(u)); });
+  s.ev.forEach((e) => { if (e.k === 'fx' && e.name === 'voice') A.loadVoice(A.voiceFx(e.arg)); });
   sayIdx = 0;
 
   await sleep(700);
