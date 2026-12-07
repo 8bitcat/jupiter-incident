@@ -17,7 +17,7 @@ export const SCENER = {
     w: 1280, h: 736,
   },
   hullcam: {
-    bild: `${STIL}. Green night-vision security camera view of the outside hull of a spacecraft in deep space, metal plates and rivets in the foreground, black space with stars, the glowing edge of Jupiter at the top, far away on the hull a thin pale humanoid figure crouching on all fours`,
+    bild: `${STIL}. Monochrome green night-vision security camera footage, fisheye lens, the view looking along the curved metal outer hull of a spacecraft, rows of rivets and panels leading into the distance, black space with stars above, the edge of Jupiter glowing on the horizon, far down the hull a very thin pale long-limbed humanoid figure crouching on all fours, its head turned toward the viewer, the camera itself is not visible, green tint over everything`,
     rorelse: 'the thin pale figure slowly crawls along the hull toward the camera with jerky unnatural movements, the camera is fixed and does not move, faint flicker',
     w: 1280, h: 736,
   },
@@ -27,7 +27,7 @@ export const SCENER = {
     w: 1280, h: 736,
   },
   rum: {
-    bild: `${STIL}. A dark teenager's bedroom at night seen from a high corner security camera, wide angle, a person asleep under a blanket in the bed, a smartphone glowing blue on the nightstand, posters on the wall, the bedroom door slightly open with a pitch black gap`,
+    bild: `${STIL}. A dark teenager's bedroom at night seen from a high corner security camera, wide angle, a person asleep under a blanket in the bed, a smartphone glowing blue on the nightstand, plain walls with a window and curtains, the bedroom door is almost closed with only a narrow pitch black gap at its edge`,
     rorelse: 'the bedroom door slowly swings open by itself, a long pale hand with thin fingers curls around the edge of the door, the sleeping person does not move, the camera is fixed',
     w: 1280, h: 736,
   },
@@ -50,7 +50,7 @@ const hamta = async (im) => Buffer.from(await (await fetch(`${HOST}/view?filenam
 
 async function bild(namn, s, seed) {
   const g = {
-    1: { class_type: 'UNETLoader', inputs: { unet_name: 'z_image_turbo_bf16.safetensors', weight_dtype: 'default' } },
+    1: { class_type: 'UNETLoader', inputs: { unet_name: 'z_image_turbo_bf16.safetensors', weight_dtype: 'fp8_e4m3fn' } },
     3: { class_type: 'ModelSamplingAuraFlow', inputs: { model: ['1', 0], shift: 3 } },
     4: { class_type: 'CLIPLoader', inputs: { clip_name: 'qwen_3_4b.safetensors', type: 'lumina2', device: 'default' } },
     5: { class_type: 'VAELoader', inputs: { vae_name: 'ae.safetensors' } },
@@ -67,7 +67,7 @@ async function bild(namn, s, seed) {
 
 async function video(namn, s, seed) {
   const g = {
-    1: { class_type: 'UNETLoader', inputs: { unet_name: 'wan2.2_ti2v_5B_fp16.safetensors', weight_dtype: 'default' } },
+    1: { class_type: 'UNETLoader', inputs: { unet_name: 'wan2.2_ti2v_5B_fp16.safetensors', weight_dtype: 'fp8_e4m3fn' } },
     2: { class_type: 'ModelSamplingSD3', inputs: { model: ['1', 0], shift: 8 } },
     3: { class_type: 'CLIPLoader', inputs: { clip_name: 'umt5_xxl_fp8_e4m3fn_scaled.safetensors', type: 'wan', device: 'default' } },
     4: { class_type: 'VAELoader', inputs: { vae_name: 'wan2.2_vae.safetensors' } },
@@ -75,7 +75,7 @@ async function video(namn, s, seed) {
     6: { class_type: 'CLIPTextEncode', inputs: { clip: ['3', 0], text: NEG } },
     7: { class_type: 'LoadImage', inputs: { image: 'jupiter-' + namn + '.png' } },
     8: { class_type: 'Wan22ImageToVideoLatent', inputs: { vae: ['4', 0], width: 960, height: 544, length: 73, batch_size: 1, start_image: ['7', 0] } },
-    9: { class_type: 'KSampler', inputs: { model: ['2', 0], positive: ['5', 0], negative: ['6', 0], latent_image: ['8', 0], seed, steps: 24, cfg: 5, sampler_name: 'uni_pc', scheduler: 'simple', denoise: 1 } },
+    9: { class_type: 'KSampler', inputs: { model: ['2', 0], positive: ['5', 0], negative: ['6', 0], latent_image: ['8', 0], seed, steps: 20, cfg: 5, sampler_name: 'uni_pc', scheduler: 'simple', denoise: 1 } },
     10: { class_type: 'VAEDecode', inputs: { samples: ['9', 0], vae: ['4', 0] } },
     11: { class_type: 'SaveImage', inputs: { images: ['10', 0], filename_prefix: 'jupiter/' + namn + '-v' } },
   };

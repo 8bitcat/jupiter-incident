@@ -20,7 +20,18 @@ def hors(wav, sr):
     seg, _ = _wh.transcribe(a, language="en", beam_size=1, vad_filter=False)
     return " ".join(s.text for s in seg).strip()
 
-def _ord(s): return re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("-", " ")).split()
+_EN = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TI = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+def _tal(n):   # 27 → "twenty seven" (Whisper skriver siffror, manuset ord)
+    if n < 20: return _EN[n]
+    if n < 100: return _TI[n // 10] + ("" if n % 10 == 0 else " " + _EN[n % 10])
+    if n < 1000: return _EN[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + _tal(n % 100))
+    if n < 10000: return _tal(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _tal(n % 1000))
+    return str(n)
+def _ord(s):
+    s = re.sub(r"(\d),(\d)", r"\1\2", s.lower())
+    s = re.sub(r"\d+", lambda m: " " + _tal(int(m.group(0))) + " ", s)
+    return re.sub(r"[^a-z' ]", " ", s.replace("-", " ")).split()
 def ordfel(ref, hyp):
     r, h = _ord(ref), _ord(hyp)
     if not r: return 0.0

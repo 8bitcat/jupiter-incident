@@ -30,14 +30,14 @@ for (const namn of process.argv.slice(2).length ? process.argv.slice(2) : Object
     `rgbashift=rh=3:bh=-3:edge=wrap`,
     `noise=alls=16:allf=t+u`, `noise=alls=90:allf=t:enable='${glitch}'`,
     `drawbox=x=0:y='mod(t*180,ih)':w=iw:h=6:color=white@0.06:t=fill`,
-    'vignette=PI/4.5',
+    'vignette=PI/4.5', 'format=gbrp',
     `drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='gte(t,${(dur - 0.3).toFixed(2)})'`,
   ];
-  const scan = `[s]format=gray,geq=lum='if(mod(Y\\,3)\\,255\\,175)',format=rgb24[sl];[v][sl]blend=all_mode=multiply`;
+  const scan = `[s]format=gray,geq=lum='if(mod(Y\\,3)\\,255\\,175)',format=gbrp[sl];[v]format=gbrp[vg];[vg][sl]blend=all_mode=multiply`;
   const varianter = {
     A: `[0:v]${gemensamt.join(',')}[v];color=c=gray:s=960x540:r=24,trim=duration=${dur}[s];${scan},${[...hud, slut].join(',')},format=yuv420p[ut]`,
     // B: grovt som spelets canvas-bild – liten upplösning, få färgnivåer, förstorad med skarpa pixlar
-    B: `[0:v]${gemensamt.join(',')},scale=320:180:flags=area,lutrgb=r='floor(val/40)*40':g='floor(val/40)*40':b='floor(val/40)*40',noise=alls=10:allf=t,scale=960:540:flags=neighbor[v];color=c=gray:s=960x540:r=24,trim=duration=${dur}[s];${scan},${[...hud, slut].join(',')},format=yuv420p[ut]`,
+    B: `[0:v]${gemensamt.join(',')},scale=320:180:flags=area,format=rgb24,lutrgb=r='floor(val/24)*24':g='floor(val/24)*24':b='floor(val/24)*24',noise=alls=10:allf=t,scale=960:540:flags=neighbor,format=gbrp[v];color=c=gray:s=960x540:r=24,trim=duration=${dur}[s];${scan},${[...hud, slut].join(',')},format=yuv420p[ut]`,
   };
   for (const [v, fg] of Object.entries(varianter)) {
     const ut = path.join(UT, `${namn}-${v}.mp4`);

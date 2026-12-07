@@ -31,7 +31,7 @@ KANSLA = {
     "glad": (1.0, 0.35, 0.85, ""), "lugn": (0.45, 0.5, 0.7, ""), "saker": (0.7, 0.5, 0.75, ""),
     "orolig": (1.15, 0.3, 0.88, UPP(1.03) + "tremolo=f=5.5:d=0.12,"),
     "radd": (1.35, 0.25, 0.9, UPP(1.05) + "vibrato=f=6.5:d=0.15,tremolo=f=6:d=0.2,"),
-    "panik": (1.6, 0.22, 0.95, UPP(1.07) + "atempo=1.06,vibrato=f=7.5:d=0.22,tremolo=f=7:d=0.25,"),
+    "panik": (1.4, 0.28, 0.92, UPP(1.07) + "atempo=1.06,vibrato=f=7.5:d=0.22,tremolo=f=7:d=0.25,"),
     "viskar": (0.9, 0.3, 0.8, "volume=0.8,"), "sorg": (1.0, 0.3, 0.85, "atempo=0.95,"), "kall": (0.3, 0.7, 0.6, "atempo=0.97,"),
 }
 # paus efter varje mening (sekunder) per känsla
@@ -69,14 +69,17 @@ for f in fraser:
     # robot») – längre för orolig/sorg/viskar, kort i panik; «...» ger en extra lång paus
     bitar, delar, matt = [m.group(0).strip() for m in re.finditer(r"[^.?!…]+(?:\.\.\.|[.?!…]+)?", text) if m.group(0).strip(" .")], [], []
     ref = os.path.join(ROT, "tools", "out", "ref", f"{f['who']}-{FAMILJ.get(tag, '')}.wav")
-    if not os.path.exists(ref): ref = os.path.join(ROT, "tools", "out", "ref", f["who"] + ".wav")
+    bas = os.path.join(ROT, "tools", "out", "ref", f["who"] + ".wav")
+    if not os.path.exists(ref): ref = bas
     for i, mening in enumerate(bitar):
         if not re.search(r"[A-Za-z]", mening): continue
         tagningar = []
-        for forsok in range(4):
+        for forsok in range(5):
             torch.manual_seed((zlib.crc32(f["fil"].encode()) + 7919 * i + 104729 * forsok) % 1000000)
             e = ex if forsok < 2 else max(0.4, ex - 0.25 * (forsok - 1))   # babblar den: lite mindre överdrift
-            v = trimma(model.generate(mening, audio_prompt_path=ref, exaggeration=e, cfg_weight=cfg, temperature=temp))
+            # sista utvägen: den lugna grundreferensen, nästan ingen överdrift – hellre begriplig än känslosam
+            r, c = (bas, 0.5) if forsok == 4 else (ref, cfg)
+            v = trimma(model.generate(mening, audio_prompt_path=r, exaggeration=0.6 if forsok == 4 else e, cfg_weight=c, temperature=temp))
             w = v[0].numpy(); fel = ordfel(mening, hors(w, model.sr)); u = uttryck(w, model.sr)
             # ett ord för mycket/för lite i en kort mening är ofta bara Whisper; men babbel (för lång) syns i längden
             lang_ok = v.shape[-1] / model.sr < 1.2 + 0.55 * len(mening.split())
