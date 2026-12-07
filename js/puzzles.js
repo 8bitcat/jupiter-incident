@@ -350,7 +350,7 @@ function breakers(root, def, sub, done, api) {
 // ---------- stamps: meddelanden som skickades innan någon skrev dem ----------
 function stamps(root, def, sub, done, api, onFail) {
   sub.textContent = t('Some of these messages were sent before anyone started typing them. Tap every one.');
-  const r = rng(def.seed || 9), seg = SEGMENTS[(def.from || 9) - 1];
+  const r = rng(def.seed || 9), seg = SEGMENTS.find((x) => x.id === (def.from || 9));
   // unika chattrader: först segmentets egna, sedan de närmaste segmentens
   const ordning = [seg, ...SEGMENTS.filter((x) => x !== seg).sort((a, b) => Math.abs(a.id - seg.id) - Math.abs(b.id - seg.id))];
   const sett = new Set(), rader = [];

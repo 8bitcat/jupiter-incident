@@ -47,21 +47,38 @@ four billion years, and nothing ever answered – until a spaceship arrived *wit
 
 No gore is ever shown. People walk to the airlock because the chat tells them to.
 
-## The recording – 12 segments
+## The recording – 18 segments (play order; id in brackets – ids never change)
 
-1. **Launch day** – the hype stream. A blank username types "listening".
-2. **Cruise, day 147** – 27-minute chat delay; *hollow_hour* answers Nils three seconds after he speaks.
-3. **The radio** – Theo plays Jupiter's radio on stream. Something in the static says "chat".
-4. **Io flux tube** – the viewer counter reads 7,000,000,005: everyone on Earth, plus five.
-5. **Commander's log (not streamed)** – Mission Control's answers arrive before Ruth asks. Someone types on a private channel.
-6. **Maya** – she hears her dead mother knock: three, then one. Chat says "go look".
-7. **Cam 4** – silent CCTV of the airlock corridor. Chat appears on a camera that has no chat.
-8. **We tried to turn it off** – the uplink is cut, the stream continues. The count drops by one. Maya's account says "hi chat :)".
-9. **Theo's theory** – "every listener is a door". He was the first to listen.
-10. **Commander's final log** – Ruth turns the dish to deep space and burns the engine. The last file's key is "the name of the first one we lost".
-11. **NILZ** – Nils whispers in the dark. The chat says *your handle*. He answers you by name and tells you to close it.
-12. **Undated / today** – unlocked with **MAYA**. The ship is still listening, and it lists the board users who "opened". Ruth's
-    hidden message: delete it.
+1. **Launch day** [1] – the hype stream. A blank username types "listening", then "all of us".
+2. **Cruise, day 147** [2] – 27-minute chat delay; *hollow_hour* answers Nils three seconds after he speaks.
+3. **The radio** [3] – Theo plays Jupiter's radio. The static says "chat", then "ruth". The radio is off.
+4. **The knocking** [13] – night shift. Something knocks on the hull from outside, answers Nils's knocks and follows him. Ends on three, then one at Maya's bunk.
+5. **Io flux tube** [4] – the viewer counter reads 7,000,000,005. "five more". Five knocks.
+6. **Commander's log** [5] – Mission Control answers early. hollow_hour knows Ruth's past.
+7. **The call** [14] – Nils calls 911 from Jupiter. A dispatcher answers with no delay, then speaks with his mother's voice: open the door.
+8. **Maya** [6] – her mother's knock code: three means it's me, one means you're safe. Chat: go look.
+9. **Cam 4** [7] – Maya opens the airlock. The blank username is back.
+10. **Hull cam 2** [15] – Maya on the hull without a suit, waving. Then fourteen figures. A palm on the lens.
+11. **We tried to turn it off** [8] – the stream runs without power. Maya's account: "let me in :)".
+12. **Theo's theory** [9] – every listener is a door; the bursts count listeners. "Maybe I should."
+13. **Jun's packets** [16] – packets stamped 2026 from the board, including *your handle*. Jun says your name. Theo is in the airlock.
+14. **Commander's final log** [10] – Ruth turns the dish to deep space, burns, apologises to the people in 2026.
+15. **Europa** [17] – lights in Europa's ice: everything that ever listened. Ruth keeps the log so Nils can have the quiet.
+16. **NILZ** [11] – Nils whispers in the dark. The chat says *your handle*. He answers you by name.
+17. **Kestrel ground** [18] – 24 Dec 2011: Halcyon's beacon in Earth orbit. "Seven billion, and five." Knocking on the ground station door.
+18. **Undated / today** [12] – unlocked with **MAYA**. The ship lists the board users who opened. Ruth: delete it.
+
+## Recovered documents and scares
+
+- 18 documents under FILES (`DOCS` in js/story.js), each unlocked by a segment: press release, seat vote, Nils's email to
+  his mum, Theo's notebook, hull sensor log, Livewire mod log, Kestrel memo, 911 call record, Maya's drafts, CAM 4
+  frame index, kat's last DMs, power bus log, Theo's receiver tag, packet hex with your handle, board minutes, Europa
+  light count (= 2,417,330 waiting for a mirror), Nils's mum's letter, ground station incident (reel 14 = 4.1 GB).
+  Some end with knocking or the phone saying your name.
+- Scares between segments (`SKRAMSEL` in js/main.js), once per run: knocking + someone typing in the thread, the
+  clock showing 03:14, 911 calling *you*, your name whispered, and `<handle>.bin · LISTENING` in the files.
+- Inspired by the beats of the viral trend (black box, crew lost one by one, a call to the police, a "survivor",
+  memorial posts) – all with our own characters. Never the trend's monsters, names or real streamers.
 
 ## The board (2026)
 

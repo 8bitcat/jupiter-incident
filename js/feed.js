@@ -87,7 +87,7 @@ export class Feed {
       o.fillStyle = '#fff'; o.font = 'bold ' + f(8); o.fillText('LIVE', 18 * u, 7.5 * u);
       o.font = f(7.5); o.fillStyle = '#ddd'; o.fillText(fmt(this.views), 42 * u, 8 * u);
     } else if (this.kind === 'cctv') {
-      o.font = f(8); o.fillStyle = '#c8ffd0'; o.fillText(t('CAM 4  AIRLOCK CORR.'), 6 * u, 6 * u);
+      o.font = f(8); o.fillStyle = '#c8ffd0'; o.fillText(this.scene.s === 'hullcam' ? t('CAM 2  HULL EXT.') : t('CAM 4  AIRLOCK CORR.'), 6 * u, 6 * u);
       if (Math.floor(this.t * 2) % 2) { o.fillStyle = '#ff3030'; o.beginPath(); o.arc(cw - 30 * u, 10 * u, 3 * u, 0, 7); o.fill(); }
       o.fillStyle = '#c8ffd0'; o.fillText('REC', cw - 25 * u, 6 * u);
     } else if (this.kind === 'none') {
@@ -245,6 +245,51 @@ const SCENES = {
     gl.addColorStop(0, `rgba(80,140,200,${0.55 + 0.1 * Math.sin(t * 7)})`); gl.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = gl; g.fillRect(0, 0, W, H);
     person(g, W / 2, 52, 2.2, t * 0.3, '#020203', 'rgba(110,190,255,0.6)', true);
+  },
+
+  // skrovkameran utanför: skrovet snett nerifrån, Jupiter bakom, bleka gestalter utan dräkt på skrovet (figs), close = något framför linsen
+  hullcam(g, s, t, f) {
+    starfield(g, f, t, 0.7);
+    jupiterDisc(g, W - 30, 10, 85, t, 0.75);
+    g.fillStyle = '#2a2e33'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 92); g.lineTo(W, 70); g.lineTo(W, H); g.fill();
+    g.strokeStyle = '#1a1d21'; g.lineWidth = 1;
+    for (let i = 0; i < 9; i++) { const x = i * 30; g.beginPath(); g.moveTo(x, 92 - x * 0.09); g.lineTo(x - 18, H); g.stroke(); }
+    for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(0, 104 + k * 12); g.lineTo(W, 82 + k * 14); g.stroke(); }
+    g.fillStyle = '#3a3f46'; g.beginPath(); g.ellipse(64, 96, 18, 7, -0.09, 0, 7); g.fill();
+    g.fillStyle = '#101214'; g.beginPath(); g.ellipse(64, 96, 12, 4.5, -0.09, 0, 7); g.fill();
+    const n = s.figs || 0;
+    for (let i = 0; i < n; i++) {
+      const x = 40 + ((i * 47) % 180), d = 0.22 + ((i * 29) % 10) / 32, y = 88 - x * 0.09 - 24 * d;
+      person(g, x + Math.sin(t * 0.4 + i) * 1.5, y, d, t * 0.2 + i, `rgba(205,214,220,${0.55 + 0.25 * Math.sin(t * 2 + i * 1.7)})`);
+    }
+    if (s.close) { g.fillStyle = 'rgba(215,220,224,0.92)'; g.beginPath(); g.ellipse(W / 2, H / 2 + 8, 95, 80, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(150,156,160,0.5)'; for (let k = 0; k < 4; k++) g.fillRect(W / 2 - 60 + k * 32, 0, 18, H / 2); }
+  },
+
+  // Europa: isklotet med sina sprickor; lights > 0 = ljus i sprickorna, fler ju längre man tittar
+  europa(g, s, t, f) {
+    starfield(g, f, t);
+    const cx = W / 2, cy = 72, r = 64;
+    g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip();
+    const gr = g.createRadialGradient(cx - 20, cy - 20, 8, cx, cy, r); gr.addColorStop(0, '#e9e6df'); gr.addColorStop(1, '#9b958a');
+    g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    g.strokeStyle = 'rgba(120,70,45,0.75)'; g.lineWidth = 1.2;
+    const sprickor = [];
+    for (let i = 0; i < 11; i++) {
+      const a = i * 2.39, x0 = cx + Math.cos(a) * r * 1.1, y0 = cy + Math.sin(a) * r * 0.9, x1 = cx - Math.cos(a * 1.3) * r, y1 = cy - Math.sin(a * 0.7) * r;
+      const mx = (x0 + x1) / 2 + Math.sin(i) * 20, my = (y0 + y1) / 2 + Math.cos(i * 2) * 16;
+      g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mx, my, x1, y1); g.stroke(); sprickor.push([x0, y0, mx, my, x1, y1]);
+    }
+    if (s.lights) {
+      const antal = Math.min(400, Math.floor(30 + t * 40));
+      for (let k = 0; k < antal; k++) {
+        const [x0, y0, mx, my, x1, y1] = sprickor[k % sprickor.length], u = ((k * 0.618) % 1);
+        const x = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * mx + u * u * x1, y = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * my + u * u * y1;
+        g.fillStyle = `rgba(255,250,215,${0.5 + 0.5 * Math.sin(t * 3 + k)})`; g.fillRect(x, y, 1, 1);
+      }
+    }
+    const sh = g.createRadialGradient(cx - r * 0.4, cy - r * 0.3, r * 0.3, cx, cy, r * 1.1); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.8)');
+    g.fillStyle = sh; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    g.restore();
   },
 };
 function rim(i, L) { return L > 0.4 ? ['#6fd3ff', '#ff8fb4', '#8ff0a4', '#c3a2ff', '#f0a04b'][i % 5] : null; }

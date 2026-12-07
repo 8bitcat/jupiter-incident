@@ -3,7 +3,7 @@
 //   node tools/i18n-nycklar.mjs --saknas sv     visar nycklar som saknas i js/i18n/sv.js
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { SEGMENTS, INTRO_POSTS, ENDINGS } = await import(pathToFileURL(path.join(ROOT, 'js', 'story.js')).href);
+const { SEGMENTS, INTRO_POSTS, ENDINGS, DOCS } = await import(pathToFileURL(path.join(ROOT, 'js', 'story.js')).href);
 const out = new Map();
 const add = (k, ctx) => { if (!k || !/[A-Za-z]/.test(k)) return; if (!out.has(k)) out.set(k, ctx); };
 INTRO_POSTS.forEach(([u, b]) => add(b, `forum post by ${u}, 2026, before segment 1`));
@@ -19,6 +19,7 @@ for (const s of SEGMENTS) {
 }
 for (const E of Object.values(ENDINGS)) { add(E.title, 'ending title card'); add(E.last, 'last line of an ending'); E.posts.forEach(([u, b]) => add(b, `forum post by ${u} after the ending`)); }
 add('hello chat', 'chat message');
+for (const d of DOCS) if (!d.raw) d.lines.forEach((l) => add(l, `line in a recovered document "${d.name}" (keep log/CSV layout, numbers, handles and file names as they are)`));
 for (const f of fs.readdirSync(path.join(ROOT, 'js')).filter((x) => x.endsWith('.js'))) {
   const src = fs.readFileSync(path.join(ROOT, 'js', f), 'utf8');
   for (const m of src.matchAll(/\bt\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) {

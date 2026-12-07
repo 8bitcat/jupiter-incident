@@ -176,3 +176,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pz-mrow.hit { border-color: var(--green); }
 .pz-mrow.hit small { color: var(--green); }
 .pz-mrow.bad { border-color: var(--red); }
+
+/* 0.4.0: dokumenten, spökfilen, samtalet och skrämseln */
+.docs-h { margin-top: 22px; }
+.docs-h b { color: var(--amber); font-weight: normal; }
+.docs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.doc { display: flex; gap: 10px; align-items: center; text-align: left; padding: 11px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--dim); font-size: 12px; }
+.doc .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc.ny { color: var(--text); border-color: #2c3642; }
+.doc.ny .ik { color: var(--amber); }
+.docbody { padding: 16px 14px 30px; overflow-y: auto; flex: 1; font-size: 13px; line-height: 1.65; }
+.docline { white-space: pre-wrap; margin-bottom: 8px; color: var(--text); }
+.docbody .btn { margin-top: 18px; }
+.seg.spok { border-color: #5a2020; animation: spokpuls 2.4s ease-in-out infinite; }
+.seg.spok .t div { color: #e8e2d0; }
+.seg.spok .s { color: var(--red); }
+@keyframes spokpuls { 50% { border-color: #2a0f0f; } }
+#clock.spok { color: var(--red); }
+body.dimma #app { filter: brightness(0.35); transition: filter 0.4s; }
+body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
+@keyframes flimmer { 50% { filter: brightness(1.6) contrast(1.4); transform: translateX(1px); } }
+.typing.hollow { color: #e8e2d0; }
+.call { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(circle at 50% 35%, #1a1f26, #000 70%); text-align: center; padding: 20px; }
+.call .c-top { font-size: 12px; letter-spacing: 3px; color: var(--dim); }
+.call .c-nr { font-size: 54px; letter-spacing: 4px; }
+.call .c-sub { font-size: 13px; color: var(--amber); min-height: 3em; max-width: 280px; line-height: 1.5; }
+.call .c-knapp { display: flex; gap: 18px; margin-top: 30px; }
+.call .c-knapp .btn { padding: 16px 22px; min-width: 120px; }

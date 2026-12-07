@@ -2,7 +2,7 @@
 // All text går genom t() (js/i18n.js); rösterna är inspelade på engelska (audio/v/), texten visas på spelarens språk.
 import { VERSION, SHARE_URL, SAVE_KEY } from './config.js';
 import { t, LANG, LANGS, setLang } from './i18n.js';
-import { SEGMENTS, INTRO_POSTS, ENDINGS, CREW, FANS } from './story.js';
+import { SEGMENTS, INTRO_POSTS, ENDINGS, CREW, FANS, DOCS } from './story.js';
 import { Feed, fmt } from './feed.js';
 import { mountPuzzle } from './puzzles.js';
 import * as A from './audio.js';
@@ -19,9 +19,12 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const view = $('#view'), ov = $('#overlay'), tabs = $('#tabs');
 const Q = new URLSearchParams(location.search);
 const pad = (n) => String(n).padStart(2, '0');
+// numret som visas = platsen i spelordningen (id:n ändras aldrig, se story.js)
+const pos = (s) => SEGMENTS.indexOf(s) + 1;
+const NSEG = SEGMENTS.length;
 
 // ---------- sparfil ----------
-const fresh = () => ({ v: 1, handle: '', decoded: {}, played: {}, seen: 0, ending: null, endings: {}, sound: true, voices: true, fast: false, runs: 0 });
+const fresh = () => ({ v: 1, handle: '', decoded: {}, played: {}, read: {}, scares: {}, seen: 0, ending: null, endings: {}, sound: true, voices: true, fast: false, runs: 0 });
 let S;
 try { S = { ...fresh(), ...JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') }; } catch { S = fresh(); }
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} };
@@ -36,7 +39,8 @@ $('#tabs [data-tab=files]').firstChild.textContent = t('FILES');
 $('#tabs [data-tab=thread]').firstChild.textContent = t('THREAD') + ' ';
 
 // ---------- klocka ----------
-setInterval(() => { $('#clock').textContent = new Date().toTimeString().slice(0, 5); }, 1000);
+let klockSpok = 0;   // skrämseln «03:14» låser klockan en stund
+setInterval(() => { if (Date.now() > klockSpok) { $('#clock').textContent = new Date().toTimeString().slice(0, 5); $('#clock').classList.remove('spok'); } }, 1000);
 $('#clock').textContent = new Date().toTimeString().slice(0, 5);
 
 // ---------- trådens inlägg ----------
@@ -57,6 +61,7 @@ function show(name) {
   view.scrollTop = 0;
   ({ files: renderFiles, thread: renderThread, settings: renderSettings })[name]();
   updateBadge();
+  skramsel(name);
 }
 
 // ---------- start ----------
@@ -77,7 +82,7 @@ function boot() {
   $('#go').onclick = async () => {
     A.initAudio(); feed.fx('glitch', 1.5); A.setDrone(0.5); A.setStatic(0.15);
     $('#go').hidden = true; $('#lang').hidden = true;
-    const lines = ['> connecting to /deepsig/ ...', '> tor circuit ok', '> mirror 41 of 2,417 ... ok', '> HALCYON_FDR.bin  4.1 GB  sha1 mismatch', '> ' + t('11 of 12 segments CORRUPTED')];
+    const lines = ['> connecting to /deepsig/ ...', '> tor circuit ok', '> mirror 41 of 2,417 ... ok', '> HALCYON_FDR.bin  4.1 GB  sha1 mismatch', '> ' + t('{0} of {1} segments CORRUPTED', NSEG - 1, NSEG)];
     for (const l of lines) { $('#bootlog').textContent += l + '\n'; A.blip(1400, 0.02, 0.03); await sleep(380); }
     await sleep(500); A.setStatic(0.04);
     feed.stop();
@@ -128,20 +133,20 @@ function askHandle() {
 function segState(s) {
   if (S.played[s.id]) return 'done';
   if (S.decoded[s.id]) return 'ready';
-  const prev = SEGMENTS.find((x) => x.id === s.id - 1);
+  const prev = SEGMENTS[SEGMENTS.indexOf(s) - 1];
   if (!prev || S.played[prev.id]) return 'next';
   return 'locked';
 }
 function renderFiles() {
   const nDone = SEGMENTS.filter((s) => S.played[s.id]).length;
-  view.innerHTML = `<div class="sec-h">HALCYON_FDR.bin · ${esc(t('{0}/12 RECOVERED', nDone))}</div>
+  view.innerHTML = `<div class="sec-h">HALCYON_FDR.bin · ${esc(t('{0}/{1} RECOVERED', nDone, NSEG))}</div>
     <div class="fileinfo">${esc(t('Flight data recorder'))} · <b>Halcyon</b> · Kestrel Aerospace / Livewire<br>${esc(t('Jovian flyby, 2011 · crew of 5 · status:'))} <b>${esc(t('LOST'))}</b></div>
     <div id="segs"></div>`;
   const box = $('#segs');
   for (const s of SEGMENTS) {
     const st = segState(s), hide = s.id === 12 && !S.decoded[12], paid = K.last(s.id) && st !== 'done';
     const label = paid && st !== 'locked' ? '🔒 ' + t('UNLOCK') : { done: '▶ ' + t('REPLAY'), ready: '▶ ' + t('PLAY'), next: s.puzzle.type === 'key' ? t('ENCRYPTED') : t('DECODE'), locked: t('CORRUPTED') }[st];
-    const b = el('button', 'seg ' + st + (paid && st !== 'locked' ? ' paid' : ''), `<div class="n">${pad(s.id)}</div>
+    const b = el('button', 'seg ' + st + (paid && st !== 'locked' ? ' paid' : ''), `<div class="n">${pad(pos(s))}</div>
       <div class="t"><div>${hide ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</div><small>${hide ? '▒▒▒ ▒▒▒▒' : esc(sub(s.met) + ' · ' + sub(s.date))}</small></div>
       <div class="s">${esc(label)}</div>`);
     b.onclick = () => {
@@ -152,7 +157,105 @@ function renderFiles() {
     };
     box.append(b);
   }
-  if (S.ending) { const b = el('button', 'btn wide', esc(t('START OVER (new run)'))); b.onclick = restart; box.append(b); }
+  if (S.played[18]) spokfil(box);
+  renderDocs();
+  if (S.ending) { const b = el('button', 'btn wide', esc(t('START OVER (new run)'))); b.onclick = restart; view.append(b); }
+}
+
+// ---------- dokumenten (filer som hittats runt inspelningen) ----------
+function renderDocs() {
+  const docs = DOCS.filter((d) => S.played[d.after]);
+  if (!docs.length) return;
+  const nya = docs.filter((d) => !S.read[d.id]).length;
+  view.append(el('div', 'sec-h docs-h', `${esc(t('RECOVERED DOCUMENTS'))} · ${docs.length}/${DOCS.length}${nya ? ` · <b>${esc(t('{0} NEW', nya))}</b>` : ''}`));
+  const box = el('div', 'docs'); view.append(box);
+  for (const d of docs) {
+    const b = el('button', 'doc' + (S.read[d.id] ? '' : ' ny'), `<span class="ik">${S.read[d.id] ? '▤' : '●'}</span><span class="nm">${esc(sub(d.name))}</span>`);
+    b.onclick = () => { A.initAudio(); A.blip(700, 0.03, 0.04); openDoc(d); };
+    box.append(b);
+  }
+}
+
+async function openDoc(d) {
+  const my = ++runId; A.setMusic(0.35);
+  ov.hidden = false;
+  ov.innerHTML = `<div class="ov-top"><span>${esc(sub(d.name))}</span><button class="x">✕</button></div><div class="docbody"></div>`;
+  const body = $('.docbody', ov);
+  const stang = () => { runId++; ov.hidden = true; ov.innerHTML = ''; show('files'); };
+  $('.x', ov).onclick = stang;
+  let snabb = false; body.onclick = () => { snabb = true; };
+  for (const rad of d.lines) {
+    if (my !== runId) return;
+    const txt = d.raw ? sub(rad) : tt(rad);
+    const r = el('div', 'docline'); body.append(r);
+    for (let i = 0; i < txt.length; i += 3) { if (my !== runId) return; r.textContent = txt.slice(0, i + 3); if (!snabb) await sleep0(14); }
+    if (!snabb) { A.blip(2400, 0.01, 0.01); await sleep0(220); }
+  }
+  if (my !== runId) return;
+  S.read[d.id] = true; save();
+  if (d.scare === 'knock') { await sleep0(900); if (my !== runId) return; A.knock([3, 1]); ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 400); }
+  if (d.scare === 'name') { await sleep0(900); if (my !== runId) return; document.body.classList.add('flimmer'); await A.sayName(S.handle || 'anon'); document.body.classList.remove('flimmer'); }
+  const b = el('button', 'btn wide', esc(t('BACK TO FILES'))); b.onclick = stang; body.append(b);
+}
+
+// filen med spelarens namn som dyker upp efter KESTREL GROUND
+function spokfil(box) {
+  const b = el('button', 'seg spok', `<div class="n">▒▒</div><div class="t"><div>${esc(S.handle || 'anon')}.bin</div><small>${esc(t('0 KB · LISTENING'))}</small></div><div class="s">●</div>`);
+  b.onclick = async () => { A.initAudio(); A.knock([3, 1]); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); await sleep0(1600); A.sayName(S.handle || 'anon'); };
+  box.prepend(b);
+}
+
+// ---------- skrämsel mellan segmenten: händer en gång, när man kommer till en flik efter ett visst segment ----------
+const SKRAMSEL = [
+  { id: 'knack', after: 13, tab: 'thread', kind: 'knock' },
+  { id: 'klocka', after: 7, tab: 'files', kind: 'clock' },
+  { id: 'samtal', after: 14, tab: 'files', kind: 'call' },
+  { id: 'namn', after: 16, tab: 'thread', kind: 'whisper' },
+  { id: 'knack2', after: 11, tab: 'files', kind: 'knock' },
+];
+let skramTimer = 0;
+function skramsel(tabb) {
+  clearTimeout(skramTimer);
+  const x = SKRAMSEL.find((k) => S.played[k.after] && !S.scares[k.id] && k.tab === tabb);
+  if (!x || S.ending || Q.get('skram') === '0') return;
+  skramTimer = setTimeout(async () => {
+    if (tab !== tabb || !ov.hidden) return;
+    S.scares[x.id] = true; save(); A.initAudio();
+    if (x.kind === 'knock') {
+      document.body.classList.add('dimma'); A.knock([3, 1]);
+      const box = $('#posts') || $('#segs');
+      const ty = box && el('div', 'typing hollow', `${esc(t('{0} is typing', '▒▒▒▒▒'))}<span class="blink">…</span>`);
+      if (ty) { box.append(ty); view.scrollTop = view.scrollHeight; }
+      await sleep0(3200); document.body.classList.remove('dimma'); await sleep0(1500); ty?.remove();
+    } else if (x.kind === 'clock') {
+      klockSpok = Date.now() + 9000; $('#clock').textContent = '03:14'; $('#clock').classList.add('spok'); A.glitchSnd(0.6);
+    } else if (x.kind === 'whisper') {
+      document.body.classList.add('flimmer'); A.glitchSnd(0.4); await A.sayName(S.handle || 'anon'); await sleep0(300); document.body.classList.remove('flimmer');
+    } else if (x.kind === 'call') samtal();
+  }, 2600 + Math.random() * 2500);
+}
+
+// «911» ringer upp spelaren
+function samtal() {
+  ov.hidden = false;
+  ov.innerHTML = `<div class="call"><div class="c-top">${esc(t('INCOMING CALL'))}</div><div class="c-nr">911</div><div class="c-sub">${esc(t('Halcyon · delay 0 s'))}</div>
+    <div class="c-knapp"><button class="btn danger" id="nej">${esc(t('DECLINE'))}</button><button class="btn primary" id="ja">${esc(t('ANSWER'))}</button></div></div>`;
+  let ringer = true;
+  const ring = async () => { while (ringer) { A.blip(950, 0.4, 0.05); await sleep0(60); A.blip(1200, 0.4, 0.04); await sleep0(1500); } };
+  ring();
+  const stang = (ms) => setTimeout(() => { ov.hidden = true; ov.innerHTML = ''; show(tab); }, ms);
+  const missat = () => { ringer = false; $('.call', ov).innerHTML = `<div class="c-top">${esc(t('MISSED CALL'))}</div><div class="c-nr">911</div><div class="c-sub">${esc(t('They will call again.'))}</div>`; stang(2400); };
+  const auto = setTimeout(missat, 14000);
+  $('#nej').onclick = () => { clearTimeout(auto); missat(); };
+  $('#ja').onclick = async () => {
+    clearTimeout(auto); ringer = false; A.setStatic(0.18);
+    $('.call', ov).innerHTML = `<div class="c-top">911 · 00:00</div><div class="c-nr">…</div><div class="c-sub" id="csub"></div>`;
+    await A.quindar(); await sleep0(900);
+    await A.sayName(S.handle || 'anon');
+    $('#csub').textContent = sub(t('Officers are on the way, {handle}. They are right outside.'));
+    await sleep0(1800); A.knock([3, 1]); await sleep0(2600);
+    A.setStatic(0); A.quindar(true); stang(600);
+  };
 }
 
 // ---------- köpet ----------
@@ -163,7 +266,7 @@ async function paywall(after) {
     <div class="end paywall">
       <div class="counter">🔒</div>
       <h2>${esc(t('THE REST OF THE FILE IS LOCKED'))}</h2>
-      <p>${esc(t('Segments 4–12: the Io flux tube, the airlock, the last logs, and the segment with your name in it. Two endings.'))}</p>
+      <p>${esc(t('Segments 4–{0}: the knocking, the Io flux tube, the call, the airlock, the hull camera, the last logs, and the segment with your name in it. Two endings.', NSEG))}</p>
       ${app ? `<button class="btn primary wide" id="buy">${esc(t('UNLOCK THE FULL FILE'))}<span id="pris">${K.prisText() ? ' · ' + esc(K.prisText()) : ''}</span></button>
         <button class="btn wide" id="rest">${esc(t('RESTORE PURCHASE'))}</button>`
       : `<p>${esc(LITE ? t('The full file is in the full version of the game.') : t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${K.APPSTORE}" target="_blank" rel="noopener">${esc(LITE ? t('GET THE FULL VERSION') : t('GET THE APP'))}</a>`}
@@ -188,8 +291,8 @@ async function renderThread() {
   const my = ++threadAnim;
   view.innerHTML = `<div class="th-h"><b>/deepsig/</b> › HALCYON_FDR.bin – ${esc(t('decoding thread'))}<br>${esc(t('posting as'))} <b style="color:var(--amber)">${esc(S.handle)}</b></div><div id="posts"></div>`;
   const box = $('#posts'), posts = allPosts();
-  const addPost = ({ p: [u, b] }, i) => {
-    const creepy = u.startsWith('▒') || /hi chat :\)/.test(b) || b === 'three, then one' || b === "it's smiling";
+  const addPost = ({ p: [u0, b] }, i) => {
+    const u = sub(u0), creepy = u0 === '{handle}' || u.startsWith('▒') || /hi chat :\)/.test(b) || b === 'three, then one' || b === "it's smiling";
     const ago = Math.max(1, (posts.length - i) * 7 + (u.length % 5));
     const d = el('div', 'post' + (creepy ? ' creepy' : ''), `<div class="u" style="color:${userCol(u)}">${esc(u)}<small>${esc(ago < 60 ? t('{0}m ago', ago) : t('{0}h ago', Math.floor(ago / 60)))}</small></div><div class="b">${esc(tt(b))}</div>`);
     box.append(d);
@@ -198,7 +301,7 @@ async function renderThread() {
   posts.slice(0, S.seen).forEach(addPost);
   for (let i = S.seen; i < posts.length; i++) {
     if (my !== threadAnim || tab !== 'thread') return;
-    const ty = el('div', 'typing', `${esc(t('{0} is typing', posts[i].p[0]))}<span class="blink">…</span>`); box.append(ty);
+    const ty = el('div', 'typing', `${esc(t('{0} is typing', sub(posts[i].p[0])))}<span class="blink">…</span>`); box.append(ty);
     view.scrollTop = view.scrollHeight;
     await sleep(Math.min(2200, 600 + posts[i].p[1].length * 14) * (S.fast ? 0.4 : 1));
     if (my !== threadAnim) return;
@@ -207,7 +310,7 @@ async function renderThread() {
   }
   if (my !== threadAnim) return;
   const next = SEGMENTS.find((s) => segState(s) === 'next' || segState(s) === 'ready');
-  if (next && !S.ending) { const b = el('button', 'btn primary wide', esc(next.id === 1 ? t('OPEN THE FILE') : t('CONTINUE: SEG {0}', pad(next.id)))); b.onclick = () => show('files'); box.append(b); }
+  if (next && !S.ending) { const b = el('button', 'btn primary wide', esc(next.id === 1 ? t('OPEN THE FILE') : t('CONTINUE: SEG {0}', pad(pos(next))))); b.onclick = () => show('files'); box.append(b); }
   view.scrollTop = view.scrollHeight;
 }
 
@@ -243,10 +346,10 @@ function renderSettings() {
 // ---------- pussel ----------
 let curPz = null;
 function openPuzzle(s) {
-  A.setMusic(0); ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(s.id)} · ${s.id === 12 ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</span><button class="x">✕</button></div><div class="pz"></div>`;
+  A.setMusic(0); ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(pos(s))} · ${s.id === 12 ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</span><button class="x">✕</button></div><div class="pz"></div>`;
   A.setDrone(0.3);
   const pz = curPz = mountPuzzle($('.pz', ov), s.puzzle, {
-    segId: s.id,
+    segId: pos(s),
     onSolve: () => { S.decoded[s.id] = true; save(); setTimeout(() => play(s), 500); },
     onFail: () => { ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 300); },
   });
@@ -283,7 +386,7 @@ async function speak(s, idx, e) {
 async function play(s) {
   const my = ++runId; A.setMusic(0);
   ov.hidden = false;
-  ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(s.id)} · ${esc(t(s.title))}</span><button class="x">✕</button></div>
+  ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(pos(s))} · ${esc(t(s.title))}</span><button class="x">✕</button></div>
     <div class="feedwrap"><canvas></canvas><div class="caption"></div></div>
     <div class="chat-h">${esc(s.kind === 'stream' ? t('LIVE CHAT · REPLAY') : s.kind === 'cctv' ? t('CHAT · (CAMERA HAS NO CHAT)') : t('CHANNEL'))}<span class="skiphint">${esc(t('TAP VIDEO TO SKIP'))} ›</span></div><div class="chat"></div>`;
   const cv = $('canvas', ov), cap = $('.caption', ov), chat = $('.chat', ov);
@@ -374,7 +477,7 @@ function choice() {
   A.setMusic(0); ov.hidden = false;
   ov.innerHTML = `<div class="end">
     <h2>HALCYON_FDR.bin</h2>
-    <p>${esc(t('All 12 segments recovered.'))}<br>${esc(t('2,417,330 people are waiting for your mirror.'))}</p>
+    <p>${esc(t('All {0} segments recovered.', NSEG))}<br>${esc(t('2,417,330 people are waiting for your mirror.'))}</p>
     <p class="big">${esc(t('What do you do with the file?'))}</p>
     <button class="btn danger wide" id="purge">${esc(t('PURGE FILE'))}</button>
     <button class="btn primary wide" id="mirror">${esc(t('MIRROR FILE'))}</button>
@@ -388,13 +491,13 @@ async function ending(kind) {
   const E = ENDINGS[kind];
   ov.innerHTML = `<div class="end"><h2>${esc(kind === 'purge' ? t('PURGING') : t('MIRRORING'))}</h2><div class="bar"><div></div></div><p id="st"></p><div class="counter" id="cnt" ${kind === 'purge' ? 'hidden' : ''}></div></div>`;
   const bar = $('.bar div', ov), st = $('#st'), cnt = $('#cnt');
-  for (let i = 1; i <= 12; i++) {
-    bar.style.width = (i / 12 * 100) + '%';
+  for (let i = 1; i <= NSEG; i++) {
+    bar.style.width = (i / NSEG * 100) + '%';
     st.textContent = (kind === 'purge' ? t('shredding') : t('uploading')) + ` SEG ${pad(i)}`;
-    if (kind === 'mirror') { const v = Math.floor(Math.pow(i, 4.2) * 3); cnt.textContent = fmt(v); A.chatTick(); $('#top').classList.add('mirror'); $('#topfile').textContent = '● LIVE · ' + fmt(v); }
-    else A.setStatic(0.1 * (12 - i) / 12);
+    if (kind === 'mirror') { const v = Math.floor(Math.pow(i * 12 / NSEG, 4.2) * 3); cnt.textContent = fmt(v); A.chatTick(); $('#top').classList.add('mirror'); $('#topfile').textContent = '● LIVE · ' + fmt(v); }
+    else A.setStatic(0.1 * (NSEG - i) / NSEG);
     A.blip(kind === 'purge' ? 300 - i * 10 : 600 + i * 40, 0.05, 0.04);
-    await sleep(380);
+    await sleep(260);
   }
   S.ending = kind; S.endings[kind] = true; save();
   if (kind === 'purge') {
@@ -432,7 +535,7 @@ async function share() {
 }
 
 function restart() {
-  S.decoded = {}; S.played = {}; S.seen = 0; S.ending = null; S.runs++; save();
+  S.decoded = {}; S.played = {}; S.scares = {}; S.seen = 0; S.ending = null; S.runs++; save();
   $('#top').classList.remove('mirror'); $('#topfile').textContent = 'HALCYON_FDR.bin';
   ov.hidden = true; ov.innerHTML = ''; show('thread');
 }
