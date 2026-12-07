@@ -8,7 +8,7 @@ import { mountPuzzle } from './puzzles.js';
 import * as A from './audio.js';
 import * as K from './kop.js';
 import { voiceParts, ROSTER } from './rost.js';
-import { startaAppuppdatering } from './appuppdatering.js';
+import { startaAppuppdatering, appinfo, vidAppinfo } from './appuppdatering.js';
 import { LITE } from './variant.js';
 // Lite-appen: segment 1–3 och bara det första minispelet (bärvågen) – segment 2 och 3 får bärvågspussel
 if (LITE) { SEGMENTS[1].puzzle = { type: 'tune', f: 0.61, p: 0.22, tol: 0.06 }; SEGMENTS[2].puzzle = { type: 'tune', f: 0.74, p: 0.81, tol: 0.05, drift: 0.02 }; }
@@ -69,7 +69,9 @@ function boot() {
     <div class="log" id="bootlog"></div>
     <button class="btn primary wide" id="go">${esc(t('TAP TO CONNECT'))}</button>
     <button class="btn wide langbtn" id="lang">🌐 ${esc(LANGS.find((l) => l[0] === LANG)[1])}</button>
+    <div class="sysver" id="sysver"></div>
   </div>`;
+  visaVersion();
   feed?.stop(); feed = new Feed($('#bootcv')); feed.kind = 'none'; feed.staticBase = 0.12; feed.setScene({ s: 'jupiter', ship: 1 }); feed.resize(); feed.start();
   $('#lang').onclick = pickLang;
   $('#go').onclick = async () => {
@@ -82,6 +84,20 @@ function boot() {
     if (!S.handle) askHandle(); else show('files');
   };
 }
+
+// Versionsraden: «SYS game 0.3.0 · app 1.0 · ota 0.3.0» – så man ser att appen kör rätt paket.
+async function visaVersion() {
+  const box = $('#sysver'); if (!box) return;
+  const i = await appinfo();
+  if (!box.isConnected) return;
+  const delar = [`game <b>${esc(i.spel)}</b>`];
+  if (i.app) delar.push(`app <b>${esc(i.app)}</b>`, `ota <b>${esc(i.paket === 'builtin' ? 'builtin' : i.paket || '?')}</b>`);
+  else delar.push('<b>web</b>');
+  if (LITE) delar.push('<b>lite</b>');
+  box.innerHTML = `<div><i></i>SYS ${delar.join(' <u>·</u> ')}</div>`
+    + (i.vantar ? `<div class="upd">&gt; ${esc(i.vantar)} downloaded · restart app to apply_</div>` : '');
+}
+vidAppinfo(visaVersion);
 
 function pickLang() {
   ov.hidden = false;

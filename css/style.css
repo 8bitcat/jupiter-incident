@@ -38,6 +38,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .boot h1 small { display: block; font-size: 13px; color: var(--amber); letter-spacing: 3px; margin-bottom: 8px; }
 .boot p { color: var(--dim); font-size: 13px; line-height: 1.55; margin: 0; }
 .boot .warn { border-left: 2px solid var(--red); padding-left: 10px; }
+.boot:has(.sysver) > :first-child { margin-top: auto; }
+.sysver { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 10px; letter-spacing: 1px; color: var(--dim); line-height: 1.7; text-transform: uppercase; }
+.sysver b { color: var(--green); font-weight: normal; }
+.sysver u { text-decoration: none; color: var(--line); }
+.sysver i { display: inline-block; width: 6px; height: 6px; background: var(--green); margin-right: 8px; vertical-align: 1px; animation: sysblink 1.2s steps(1) infinite; }
+.sysver .upd { color: var(--amber); }
+@keyframes sysblink { 50% { opacity: 0; } }
 .boot .log { font-size: 12px; color: var(--green); white-space: pre-line; min-height: 7em; }
 .blink { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
 .handle-in { width: 100%; padding: 14px; background: #000; border: 1px solid var(--amber); color: var(--amber); font: 18px var(--mono); letter-spacing: 1px; border-radius: 3px; -webkit-user-select: text; user-select: text; }

@@ -14,6 +14,18 @@ const WEBB = 'https://8bitcat.github.io/jupiter-incident/version.json';
 const ZIPNAMN = (v) => `jupiter-incident-${v}.zip`;
 const nyare = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 
+// Versionsraden längst ner på startskärmen: spelversion, appens version och vilket paket som körs.
+let vantar = null;
+const lyssnare = new Set();
+const meddela = () => lyssnare.forEach((f) => { try { f(); } catch { /* ok */ } });
+export function vidAppinfo(f) { lyssnare.add(f); return () => lyssnare.delete(f); }
+export async function appinfo() {
+  const info = { spel: VERSION, app: null, paket: null, vantar };
+  if (!UPD) return info;
+  try { const c = await UPD.current(); info.app = c?.native || null; info.paket = c?.bundle?.id === 'builtin' ? 'builtin' : c?.bundle?.version || null; } catch { /* ok */ }
+  return info;
+}
+
 async function kontrollsumma(v) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/v${v}`, { cache: 'no-store' });
   if (!r.ok) return null;
@@ -35,7 +47,7 @@ async function leta() {
       if (!checksum) return;
       paket = await UPD.download({ url: `https://github.com/${REPO}/releases/download/v${v}/${ZIPNAMN(v)}`, version: v, checksum });
     }
-    if (paket?.id) await UPD.next({ id: paket.id });
+    if (paket?.id) { await UPD.next({ id: paket.id }); vantar = v; meddela(); }
   } catch (e) { console.warn('appuppdatering:', e?.message || e); }
 }
 
