@@ -51,6 +51,9 @@ fraser = json.load(open(os.path.join(ROT, "tools", "out", "rost-fraser.json"), e
 kansla = json.load(open(os.path.join(HAR, "kansla.json"), encoding="utf-8"))
 bara = sys.argv[sys.argv.index("--bara") + 1] if "--bara" in sys.argv else ""
 prov = sys.argv[sys.argv.index("--prov") + 1].split(",") if "--prov" in sys.argv else None
+# --om a,b: spela in just de filerna igen (till audio/v); --salt N ger andra tagningar än förra gången
+om = sys.argv[sys.argv.index("--om") + 1].split(",") if "--om" in sys.argv else None
+salt = int(sys.argv[sys.argv.index("--salt") + 1]) if "--salt" in sys.argv else 0
 ut = os.path.join(ROT, "tools", "out", "prov", "v") if prov else os.path.join(ROT, "audio", "v")
 tmp = os.path.join(ROT, "tools", "out", "kansla-tmp"); os.makedirs(tmp, exist_ok=True); os.makedirs(ut, exist_ok=True)
 INSP = os.path.join(HAR, "inspelat.json")
@@ -60,6 +63,7 @@ n = 0
 for f in fraser:
     if f["who"] == "HALCYON": continue
     if prov and f["fil"] not in prov: continue
+    if om and f["fil"] not in om: continue
     if bara and not f["fil"].startswith(bara): continue
     tag, styrka = kansla.get(f["fil"], ["lugn", 2])
     ex, cfg, temp, extra = KANSLA.get(tag, KANSLA["lugn"])
@@ -75,7 +79,7 @@ for f in fraser:
         if not re.search(r"[A-Za-z]", mening): continue
         tagningar = []
         for forsok in range(5):
-            torch.manual_seed((zlib.crc32(f["fil"].encode()) + 7919 * i + 104729 * forsok) % 1000000)
+            torch.manual_seed((zlib.crc32(f["fil"].encode()) + 7919 * i + 104729 * forsok + 15485863 * salt) % 1000000)
             e = ex if forsok < 2 else max(0.4, ex - 0.25 * (forsok - 1))   # babblar den: lite mindre överdrift
             # sista utvägen: den lugna grundreferensen, nästan ingen överdrift – hellre begriplig än känslosam
             r, c = (bas, 0.5) if forsok == 4 else (ref, cfg)
