@@ -693,5 +693,15 @@ export default {
   "Tyler's mom gave one interview, in 2012, to a local paper. She said her phone rang that night. Nobody on the line. Just knocking.": "Tyler'ın annesi 2012'de yerel bir gazeteye tek bir röportaj verdi. O gece telefonunun çaldığını söyledi. Hatta kimse yoktu. Sadece vuruşlar.",
   "From: tyler · To: mom · Day 140": "Kimden: tyler · Kime: anne · Gün 140",
   "Hi Mom. The food is bad but the view is good. Tell Dad the sock thing is not my fault.": "Selam anne. Yemekler kötü ama manzara güzel. Babama söyle, çorap meselesi benim suçum değil.",
-  "– Linda": "– Linda"
+  "– Linda": "– Linda",
+  "CAM 0  YOUR ROOM": "KAM 0  ODAN",
+  "while you were away: {0} knocks logged": "sen yokken: {0} vuruş kaydedildi",
+  "last knock 03:14 · door: OPEN": "son vuruş 03:14 · kapı: AÇIK",
+  "you already read this, {handle}. we watched you read it.": "bunu zaten okudun, {handle}. okurken seni izledik.",
+  "0 KB · LIVE": "0 KB · CANLI",
+  "SIGNAL LOST": "SİNYAL KAYBOLDU",
+  "are you still up, {handle}? someone is knocking on your door too.": "hâlâ uyanık mısın, {handle}? biri senin kapını da çalıyor.",
+  "Mom": "Anne",
+  "are you awake? someone is at the door. they say you invited them.": "uyanık mısın? kapıda biri var. onları senin davet ettiğini söylüyorlar.",
+  "now": "şimdi"
 };

@@ -11,7 +11,8 @@ import { LITE } from './variant.js';
 const UPD = (() => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.CapacitorUpdater || null : null; } catch { return null; } })();
 const REPO = '8bitcat/jupiter-incident';
 const WEBB = 'https://8bitcat.github.io/jupiter-incident/version.json';
-const ZIPNAMN = (v) => `jupiter-incident-${v}.zip`;
+// Lite hämtar sitt eget paket (byggt med LITE = true), annars skulle en uppdatering göra den till fullversionen
+const ZIPNAMN = (v) => (LITE ? `jupiter-incident-lite-${v}.zip` : `jupiter-incident-${v}.zip`);
 const nyare = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 
 // Versionsraden längst ner på startskärmen: spelversion, appens version och vilket paket som körs.
@@ -52,7 +53,7 @@ async function leta() {
 }
 
 export function startaAppuppdatering() {
-  if (!UPD || LITE) return;
+  if (!UPD) return;
   try { UPD.notifyAppReady(); } catch { /* ok */ }
   setTimeout(leta, 3000);
   // kolla igen när appen kommer tillbaka från bakgrunden

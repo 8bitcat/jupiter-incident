@@ -87,7 +87,8 @@ export class Feed {
       o.fillStyle = '#fff'; o.font = 'bold ' + f(8); o.fillText('LIVE', 18 * u, 7.5 * u);
       o.font = f(7.5); o.fillStyle = '#ddd'; o.fillText(fmt(this.views), 42 * u, 8 * u);
     } else if (this.kind === 'cctv') {
-      o.font = f(8); o.fillStyle = '#c8ffd0'; o.fillText(this.scene.s === 'hullcam' ? t('CAM 2  HULL EXT.') : t('CAM 4  AIRLOCK CORR.'), 6 * u, 6 * u);
+      const cam = { hullcam: () => t('CAM 2  HULL EXT.'), rum: () => t('CAM 0  YOUR ROOM') }[this.scene.cam || this.scene.s];
+      o.font = f(8); o.fillStyle = '#c8ffd0'; o.fillText(cam ? cam() : t('CAM 4  AIRLOCK CORR.'), 6 * u, 6 * u);
       if (Math.floor(this.t * 2) % 2) { o.fillStyle = '#ff3030'; o.beginPath(); o.arc(cw - 30 * u, 10 * u, 3 * u, 0, 7); o.fill(); }
       o.fillStyle = '#c8ffd0'; o.fillText('REC', cw - 25 * u, 6 * u);
     } else if (this.kind === 'none') {
@@ -290,6 +291,51 @@ const SCENES = {
     const sh = g.createRadialGradient(cx - r * 0.4, cy - r * 0.3, r * 0.3, cx, cy, r * 1.1); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.8)');
     g.fillStyle = sh; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
     g.restore();
+  },
+
+  // 0.5.0 «CAM 0 · ditt rum»: övervakningsbild uppifrån i ett hörn av spelarens sovrum, natt. Sängen med någon i,
+  // telefonen som lyser, dörren till höger. openAt = när dörren börjar glida upp; hand/face = det som syns i springan.
+  rum(g, s, t, f) {
+    g.fillStyle = '#15181a'; g.fillRect(0, 0, W, H);
+    // golv och väggar i perspektiv
+    g.fillStyle = '#1d2124'; g.beginPath(); g.moveTo(0, H); g.lineTo(34, 70); g.lineTo(206, 70); g.lineTo(W, H); g.fill();
+    g.fillStyle = '#191c1f'; g.fillRect(34, 8, 172, 62);
+    g.strokeStyle = '#0c0e0f'; g.beginPath(); g.moveTo(34, 8); g.lineTo(34, 70); g.lineTo(0, H); g.moveTo(206, 8); g.lineTo(206, 70); g.lineTo(W, H); g.stroke();
+    // fönster med månljus och ljusstrimman på golvet
+    g.fillStyle = '#3a4248'; g.fillRect(52, 16, 34, 26); g.fillStyle = '#5d6a70'; g.fillRect(54, 18, 14, 22); g.fillRect(70, 18, 14, 22);
+    g.fillStyle = 'rgba(120,135,140,0.10)'; g.beginPath(); g.moveTo(54, 42); g.lineTo(84, 42); g.lineTo(110, 120); g.lineTo(46, 120); g.fill();
+    // sängen med någon som sover, telefonen lyser på täcket
+    g.fillStyle = '#2b3135'; g.fillRect(18, 86, 92, 36); g.fillStyle = '#3a4146'; g.fillRect(18, 82, 22, 12);
+    g.fillStyle = '#353c41'; g.beginPath(); g.ellipse(70, 92, 34, 9 + Math.sin(t * 1.1) * 0.6, 0, Math.PI, 0); g.fill();
+    g.fillStyle = '#4a5358'; g.beginPath(); g.arc(30, 84, 5, 0, 7); g.fill();
+    g.fillStyle = `rgba(150,200,255,${0.55 + 0.15 * Math.sin(t * 9)})`; g.fillRect(56, 90, 6, 3);
+    // dörren: karmen, springan som växer och dörrbladet
+    const d = s.openAt != null ? Math.min(0.42, Math.max(0, (t - s.openAt) / 14)) : 0, x0 = 166, x1 = 198, y0 = 22, y1 = 76;
+    g.fillStyle = '#0e1011'; g.fillRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 3);
+    const glipa = (x1 - x0) * d;
+    g.fillStyle = '#000'; g.fillRect(x0, y0, glipa, y1 - y0);
+    g.fillStyle = '#2c3236'; g.fillRect(x0 + glipa, y0, x1 - x0 - glipa, y1 - y0);
+    g.fillStyle = '#596166'; g.fillRect(x0 + glipa + 3, y0 + 28, 2, 2);
+    if (s.face && glipa > 6) {
+      g.fillStyle = 'rgba(205,212,214,0.9)'; g.beginPath(); g.ellipse(x0 + glipa - 3, y0 + 14, 4, 6, 0, 0, 7); g.fill();
+      g.fillStyle = '#000'; g.fillRect(x0 + glipa - 5, y0 + 12, 2, 2);
+    }
+    if (s.hand && glipa > 3) {
+      g.fillStyle = 'rgba(210,216,218,0.95)';
+      for (let k = 0; k < 4; k++) g.fillRect(x0 + glipa - 1 + (k % 2), y0 + 24 + k * 3, 3, 2);
+    }
+    void f;
+  },
+
+  // ansiktet som blinkar förbi när signalen går: blekt, stora svarta ögonhålor, öppen mun
+  ansikte(g, s, t) {
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    const j = Math.sin(t * 60) * 1.5, cx = W / 2 + j, cy = 70;
+    g.fillStyle = '#c9cfd1'; g.beginPath(); g.ellipse(cx, cy, 48, 66, 0, 0, 7); g.fill();
+    g.fillStyle = '#9aa1a4'; g.beginPath(); g.ellipse(cx, cy + 20, 40, 40, 0, 0, Math.PI); g.fill();
+    g.fillStyle = '#000'; g.beginPath(); g.ellipse(cx - 18, cy - 12, 11, 14, 0.15, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx + 18, cy - 12, 11, 14, -0.15, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(cx, cy + 34, 9, 20 + Math.sin(t * 20) * 2, 0, 0, 7); g.fill();
+    void s;
   },
 };
 function rim(i, L) { return L > 0.4 ? ['#6fd3ff', '#ff8fb4', '#8ff0a4', '#c3a2ff', '#f0a04b'][i % 5] : null; }

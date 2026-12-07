@@ -1,4 +1,5 @@
-// Spelpaketet till appen: bygger app/www (build.mjs), packar det till app/out/jupiter-incident-<version>.zip och
+// Spelpaketen till apparna: bygger app/www (build.mjs) två gånger och packar app/out/jupiter-incident-<version>.zip
+// (fullversionen) och jupiter-incident-lite-<version>.zip (Lite, LITE = true), och
 // lägger upp det på GitHub-releasen v<version>. Appen (js/appuppdatering.js) ser versionen i version.json på webben,
 // hämtar paketet i bakgrunden och byter vid nästa start – inget nytt App Store-bygge behövs.
 // Körs av tools/slapp.mjs efter att commit och tagg v<version> är pushade.
@@ -43,22 +44,29 @@ function zip(files) {
   slut.writeUInt32LE(cd.length, 12); slut.writeUInt32LE(off, 16);
   return Buffer.concat([...delar, cd, slut]);
 }
-const WWW = path.join(APP, 'www'), OUT = path.join(APP, 'out'), namn = `jupiter-incident-${V}.zip`;
+const WWW = path.join(APP, 'www'), OUT = path.join(APP, 'out');
 fs.mkdirSync(OUT, { recursive: true });
 const gh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-execFileSync(process.execPath, [path.join(APP, 'build.mjs')], { stdio: 'inherit' });
-const alla = [];
-(function gå(dir) { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) gå(p); else alla.push(p); } })(WWW);
-alla.sort();
-const files = alla.map((p) => ({ name: path.relative(WWW, p).split(path.sep).join('/'), data: fs.readFileSync(p) }));
-if (!files.some((f) => f.name === 'index.html')) throw new Error('index.html saknas i app/www');
-const ZIP = path.join(OUT, namn);
-fs.writeFileSync(ZIP, zip(files));
-console.log(`paket: ${path.relative(ROOT, ZIP)} – ${files.length} filer, ${(fs.statSync(ZIP).size / 1e3).toFixed(0)} kB`);
+// två paket: Lite (LITE = true i js/variant.js) och fullversionen. Fullversionen byggs sist så att app/www är den.
+const zippar = [];
+for (const [variant, namn] of [['lite', `jupiter-incident-lite-${V}.zip`], ['full', `jupiter-incident-${V}.zip`]]) {
+  const env = { ...process.env }; if (variant === 'lite') env.APPVARIANT = 'lite'; else delete env.APPVARIANT;
+  execFileSync(process.execPath, [path.join(APP, 'build.mjs')], { stdio: 'inherit', env });
+  const alla = [];
+  (function gå(dir) { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) gå(p); else alla.push(p); } })(WWW);
+  alla.sort();
+  const files = alla.map((p) => ({ name: path.relative(WWW, p).split(path.sep).join('/'), data: fs.readFileSync(p) }));
+  if (!files.some((f) => f.name === 'index.html')) throw new Error('index.html saknas i app/www');
+  const lite = files.find((f) => f.name === 'js/variant.js')?.data.toString().includes('export const LITE = true');
+  if (!!lite !== (variant === 'lite')) throw new Error(`variant.js stämmer inte för ${variant}`);
+  const ZIP = path.join(OUT, namn);
+  fs.writeFileSync(ZIP, zip(files)); zippar.push(ZIP);
+  console.log(`paket (${variant}): ${path.relative(ROOT, ZIP)} – ${files.length} filer, ${(fs.statSync(ZIP).size / 1e3).toFixed(0)} kB`);
+}
 if (!process.argv.includes('--bara-zip')) {
   let finns = true;
   try { gh(['release', 'view', `v${V}`, '--repo', REPO, '--json', 'tagName']); } catch { finns = false; }
-  if (finns) gh(['release', 'upload', `v${V}`, ZIP, '--repo', REPO, '--clobber']);
-  else gh(['release', 'create', `v${V}`, ZIP, '--repo', REPO, '--verify-tag', '--title', `v${V} – ${ver.title || '2011 Jupiter Incident'}`, '--notes', 'Spelpaketet till iPhone-appen. Appen hämtar det själv – se js/appuppdatering.js.']);
-  console.log(`uppladdat: https://github.com/${REPO}/releases/download/v${V}/${namn}`);
+  if (finns) gh(['release', 'upload', `v${V}`, ...zippar, '--repo', REPO, '--clobber']);
+  else gh(['release', 'create', `v${V}`, ...zippar, '--repo', REPO, '--verify-tag', '--title', `v${V} – ${ver.title || '2011 Jupiter Incident'}`, '--notes', 'Spelpaketen till iPhone-apparna (full + lite). Apparna hämtar dem själva – se js/appuppdatering.js.']);
+  for (const z of zippar) console.log(`uppladdat: https://github.com/${REPO}/releases/download/v${V}/${path.basename(z)}`);
 }

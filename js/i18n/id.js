@@ -693,5 +693,15 @@ export default {
   "Tyler's mom gave one interview, in 2012, to a local paper. She said her phone rang that night. Nobody on the line. Just knocking.": "Mama Tyler pernah sekali diwawancara, tahun 2012, oleh koran lokal. Katanya malam itu teleponnya berdering. Gak ada suara. Cuma ketukan.",
   "From: tyler · To: mom · Day 140": "Dari: tyler · Untuk: mama · Hari 140",
   "Hi Mom. The food is bad but the view is good. Tell Dad the sock thing is not my fault.": "Hai Ma. Makanannya gak enak tapi pemandangannya bagus. Bilang ke Papa urusan kaus kaki itu bukan salahku.",
-  "– Linda": "– Linda"
+  "– Linda": "– Linda",
+  "CAM 0  YOUR ROOM": "KAM 0  KAMARMU",
+  "while you were away: {0} knocks logged": "selama kamu pergi: {0} ketukan tercatat",
+  "last knock 03:14 · door: OPEN": "ketukan terakhir 03:14 · pintu: TERBUKA",
+  "you already read this, {handle}. we watched you read it.": "kamu sudah baca ini, {handle}. kami lihat kamu membacanya.",
+  "0 KB · LIVE": "0 KB · LIVE",
+  "SIGNAL LOST": "SINYAL HILANG",
+  "are you still up, {handle}? someone is knocking on your door too.": "masih bangun, {handle}? ada yang mengetuk pintumu juga.",
+  "Mom": "Mama",
+  "are you awake? someone is at the door. they say you invited them.": "kamu bangun? ada orang di pintu. katanya kamu yang mengundang mereka.",
+  "now": "sekarang"
 };

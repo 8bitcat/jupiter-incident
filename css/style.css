@@ -203,3 +203,13 @@ body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 .call .c-sub { font-size: 13px; color: var(--amber); min-height: 3em; max-width: 280px; line-height: 1.5; }
 .call .c-knapp { display: flex; gap: 18px; margin-top: 30px; }
 .call .c-knapp .btn { padding: 16px 22px; min-width: 120px; }
+
+/* 0.5.0: notisen, mörkret, kameran i ditt rum, raden som skriver sig själv */
+.notis { position: absolute; left: 10px; right: 10px; top: calc(var(--st, 0px) + 8px); z-index: 40; background: rgba(38, 42, 48, 0.94); border-radius: 16px; padding: 11px 14px 12px; font-size: 13px; line-height: 1.4; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6); transform: translateY(-140%); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1); font-family: -apple-system, system-ui, sans-serif; color: #f2f2f2; }
+.notis.in { transform: translateY(0); }
+.notis .n-top { display: flex; justify-content: space-between; font-size: 12px; color: #a9b0b8; margin-bottom: 3px; }
+.notis .n-top b { color: #f2f2f2; font-weight: 600; letter-spacing: 0.5px; }
+.morker { height: 100%; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.morker .m-txt { color: var(--red); letter-spacing: 6px; font-size: 16px; animation: flimmer 0.5s steps(2) infinite; }
+.rumtxt { padding: 22px 14px; text-align: center; color: var(--red); letter-spacing: 6px; font-size: 15px; }
+.docline.spoklinje { color: var(--red); }

@@ -2204,6 +2204,10 @@
   "ctx": "user interface text in feed.js"
  },
  {
+  "k": "CAM 0  YOUR ROOM",
+  "ctx": "user interface text in feed.js"
+ },
+ {
   "k": "CAM 4  AIRLOCK CORR.",
   "ctx": "user interface text in feed.js"
  },
@@ -2241,6 +2245,14 @@
  },
  {
   "k": "{0} of {1} segments CORRUPTED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "while you were away: {0} knocks logged",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "last knock 03:14 · door: OPEN",
   "ctx": "user interface text in main.js"
  },
  {
@@ -2316,6 +2328,10 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "you already read this, {handle}. we watched you read it.",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "BACK TO FILES",
   "ctx": "user interface text in main.js"
  },
@@ -2324,7 +2340,31 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "0 KB · LIVE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "SIGNAL LOST",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "are you still up, {handle}? someone is knocking on your door too.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Mom",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "are you awake? someone is at the door. they say you invited them.",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "{0} is typing",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "now",
   "ctx": "user interface text in main.js"
  },
  {

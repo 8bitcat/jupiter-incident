@@ -693,5 +693,15 @@ export default {
   "Tyler's mom gave one interview, in 2012, to a local paper. She said her phone rang that night. Nobody on the line. Just knocking.": "De moeder van Tyler heeft één interview gegeven, in 2012, aan een lokale krant. Ze zei dat haar telefoon die nacht ging. Niemand aan de lijn. Alleen geklop.",
   "From: tyler · To: mom · Day 140": "Van: tyler · Aan: mam · Dag 140",
   "Hi Mom. The food is bad but the view is good. Tell Dad the sock thing is not my fault.": "Hoi mam. Het eten is slecht maar het uitzicht is goed. Zeg tegen papa dat dat met die sok niet mijn schuld is.",
-  "– Linda": "– Linda"
+  "– Linda": "– Linda",
+  "CAM 0  YOUR ROOM": "CAM 0  JOUW KAMER",
+  "while you were away: {0} knocks logged": "terwijl je weg was: {0} klopjes gelogd",
+  "last knock 03:14 · door: OPEN": "laatste klop 03:14 · deur: OPEN",
+  "you already read this, {handle}. we watched you read it.": "dit heb je al gelezen, {handle}. we zagen je het lezen.",
+  "0 KB · LIVE": "0 KB · LIVE",
+  "SIGNAL LOST": "SIGNAAL VERLOREN",
+  "are you still up, {handle}? someone is knocking on your door too.": "ben je nog wakker, {handle}? er klopt ook iemand op jouw deur.",
+  "Mom": "Mam",
+  "are you awake? someone is at the door. they say you invited them.": "ben je wakker? er staat iemand aan de deur. ze zeggen dat jij ze hebt uitgenodigd.",
+  "now": "nu"
 };

@@ -693,5 +693,15 @@ export default {
   "Tyler's mom gave one interview, in 2012, to a local paper. She said her phone rang that night. Nobody on the line. Just knocking.": "Tylers mamma gav en enda intervju, 2012, till en lokaltidning. Hon sa att telefonen ringde den natten. Ingen i luren. Bara knackningar.",
   "From: tyler · To: mom · Day 140": "Från: tyler · Till: mamma · Dag 140",
   "Hi Mom. The food is bad but the view is good. Tell Dad the sock thing is not my fault.": "Hej mamma. Maten är dålig men utsikten är fin. Säg till pappa att det där med strumpan inte är mitt fel.",
-  "– Linda": "– Linda"
+  "– Linda": "– Linda",
+  "CAM 0  YOUR ROOM": "KAM 0  DITT RUM",
+  "while you were away: {0} knocks logged": "medan du var borta: {0} knackningar loggade",
+  "last knock 03:14 · door: OPEN": "senaste knackning 03:14 · dörr: ÖPPEN",
+  "you already read this, {handle}. we watched you read it.": "du har redan läst det här, {handle}. vi såg dig läsa det.",
+  "0 KB · LIVE": "0 KB · LIVE",
+  "SIGNAL LOST": "SIGNAL FÖRLORAD",
+  "are you still up, {handle}? someone is knocking on your door too.": "är du fortfarande vaken, {handle}? någon knackar på din dörr också.",
+  "Mom": "Mamma",
+  "are you awake? someone is at the door. they say you invited them.": "är du vaken? det står någon vid dörren. de säger att du bjöd in dem.",
+  "now": "nu"
 };

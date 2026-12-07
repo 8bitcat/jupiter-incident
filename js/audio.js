@@ -157,6 +157,55 @@ export function glitchSnd(amount = 1) {
   }
 }
 
+// 0.5.0: notisplinget, andning i ena örat, en dörr som knarrar och skriket när ansiktet syns
+export function ding() {
+  if (!ctx) return;
+  const t0 = now();
+  [[1568, 0], [2093, 0.11]].forEach(([f, d]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.09, t0 + d + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.5);
+    o.connect(g); g.connect(master); o.start(t0 + d); o.stop(t0 + d + 0.55);
+  });
+}
+// andetag nära örat: brus genom ett bandpassfilter som andas in och ut; pan -1 = vänster öra
+export function breathe(sec = 7, pan = -0.85) {
+  if (!ctx) return;
+  const t0 = now() + 0.05, n = noise(true), bp = ctx.createBiquadFilter(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  bp.type = 'bandpass'; bp.Q.value = 1.4; g.gain.setValueAtTime(0, t0);
+  let t = t0;
+  while (t < t0 + sec - 1) {
+    const inn = 1.3 + Math.random() * 0.4, ut = 1.7 + Math.random() * 0.5;
+    bp.frequency.setValueAtTime(700, t); bp.frequency.linearRampToValueAtTime(1300, t + inn);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.22, t + inn * 0.8); g.gain.linearRampToValueAtTime(0.03, t + inn);
+    bp.frequency.linearRampToValueAtTime(480, t + inn + ut); g.gain.linearRampToValueAtTime(0.3, t + inn + 0.25); g.gain.linearRampToValueAtTime(0.0001, t + inn + ut);
+    t += inn + ut + 0.35;
+  }
+  n.connect(bp); bp.connect(g);
+  if (p) { p.pan.value = pan; g.connect(p); p.connect(master); } else g.connect(master);
+  n.start(t0); n.stop(t + 0.1);
+}
+// gångjärnet: en låg sågtand som hackar fram och tillbaka genom ett smalt filter
+export function creak(sec = 5) {
+  if (!ctx) return;
+  const t0 = now() + 0.05, o = ctx.createOscillator(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.type = 'sawtooth'; bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 6;
+  for (let t = 0; t < sec; t += 0.07) o.frequency.setValueAtTime(38 + Math.random() * 26 + Math.sin(t * 1.3) * 18, t0 + t);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.5, t0 + 0.4); g.gain.setValueAtTime(0.5, t0 + sec - 0.6); g.gain.linearRampToValueAtTime(0, t0 + sec);
+  o.connect(bp); bp.connect(g); g.connect(master); o.start(t0); o.stop(t0 + sec + 0.05);
+}
+export function stinger(styrka = 1) {
+  if (!ctx) return;
+  const t0 = now();
+  [233, 247, 262, 370].forEach((f, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = i % 2 ? 'square' : 'sawtooth';
+    o.frequency.setValueAtTime(f * 1.5, t0); o.frequency.exponentialRampToValueAtTime(f * 0.6, t0 + 1.2);
+    g.gain.setValueAtTime(0.13 * styrka, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.3);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 1.35);
+  });
+  const n = noise(), g = ctx.createGain(); g.gain.setValueAtTime(0.5 * styrka, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.6);
+  n.connect(g); g.connect(master); n.start(t0); n.stop(t0 + 0.65);
+}
+
 export function blip(f = 1200, len = 0.04, vol = 0.06) {
   if (!ctx) return;
   const t = now(), o = ctx.createOscillator(), g = ctx.createGain();

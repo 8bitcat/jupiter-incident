@@ -693,5 +693,15 @@ export default {
   "Tyler's mom gave one interview, in 2012, to a local paper. She said her phone rang that night. Nobody on the line. Just knocking.": "Mẹ của Tyler chỉ trả lời phỏng vấn một lần, năm 2012, cho một tờ báo địa phương. Bà nói đêm đó điện thoại nhà bà reo. Không ai ở đầu dây. Chỉ có tiếng gõ.",
   "From: tyler · To: mom · Day 140": "Từ: tyler · Đến: mẹ · Ngày 140",
   "Hi Mom. The food is bad but the view is good. Tell Dad the sock thing is not my fault.": "Chào mẹ. Đồ ăn dở nhưng cảnh đẹp. Mẹ nói với bố là vụ chiếc tất không phải lỗi của con.",
-  "– Linda": "– Linda"
+  "– Linda": "– Linda",
+  "CAM 0  YOUR ROOM": "CAM 0  PHÒNG CỦA BẠN",
+  "while you were away: {0} knocks logged": "khi bạn vắng mặt: ghi nhận {0} tiếng gõ",
+  "last knock 03:14 · door: OPEN": "tiếng gõ cuối 03:14 · cửa: MỞ",
+  "you already read this, {handle}. we watched you read it.": "bạn đọc cái này rồi, {handle}. tụi tôi đã nhìn bạn đọc.",
+  "0 KB · LIVE": "0 KB · TRỰC TIẾP",
+  "SIGNAL LOST": "MẤT TÍN HIỆU",
+  "are you still up, {handle}? someone is knocking on your door too.": "bạn vẫn còn thức à, {handle}? cũng có ai đó đang gõ cửa phòng bạn.",
+  "Mom": "Mẹ",
+  "are you awake? someone is at the door. they say you invited them.": "con còn thức không? có ai đó ở cửa. họ nói con đã mời họ vào.",
+  "now": "bây giờ"
 };

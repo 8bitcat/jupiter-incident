@@ -693,5 +693,15 @@ export default {
   "Tyler's mom gave one interview, in 2012, to a local paper. She said her phone rang that night. Nobody on the line. Just knocking.": "A mãe do Tyler deu uma única entrevista, em 2012, para um jornal local. Ela disse que o telefone dela tocou naquela noite. Ninguém na linha. Só batidas.",
   "From: tyler · To: mom · Day 140": "De: tyler · Para: mãe · Dia 140",
   "Hi Mom. The food is bad but the view is good. Tell Dad the sock thing is not my fault.": "Oi mãe. A comida é ruim mas a vista é boa. Fala pro pai que a história da meia não é culpa minha.",
-  "– Linda": "– Linda"
+  "– Linda": "– Linda",
+  "CAM 0  YOUR ROOM": "CÂM 0  SEU QUARTO",
+  "while you were away: {0} knocks logged": "enquanto você estava fora: {0} batidas registradas",
+  "last knock 03:14 · door: OPEN": "última batida 03:14 · porta: ABERTA",
+  "you already read this, {handle}. we watched you read it.": "você já leu isso, {handle}. a gente viu você ler.",
+  "0 KB · LIVE": "0 KB · AO VIVO",
+  "SIGNAL LOST": "SINAL PERDIDO",
+  "are you still up, {handle}? someone is knocking on your door too.": "ainda acordado, {handle}? tem alguém batendo na sua porta também.",
+  "Mom": "Mãe",
+  "are you awake? someone is at the door. they say you invited them.": "você tá acordado? tem alguém na porta. eles dizem que você convidou.",
+  "now": "agora"
 };

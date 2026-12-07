@@ -693,5 +693,15 @@ export default {
   "Tyler's mom gave one interview, in 2012, to a local paper. She said her phone rang that night. Nobody on the line. Just knocking.": "أم تايلر أعطت مقابلة واحدة، عام 2012، لصحيفة محلية. قالت إن هاتفها رنّ تلك الليلة. لا أحد على الخط. فقط طَرق.",
   "From: tyler · To: mom · Day 140": "من: tyler · إلى: أمي · اليوم 140",
   "Hi Mom. The food is bad but the view is good. Tell Dad the sock thing is not my fault.": "مرحبًا أمي. الطعام سيئ لكن المنظر جميل. قولي لبابا إن قصة الجورب ليست ذنبي.",
-  "– Linda": "– ليندا"
+  "– Linda": "– ليندا",
+  "CAM 0  YOUR ROOM": "الكاميرا 0  غرفتك",
+  "while you were away: {0} knocks logged": "أثناء غيابك: سُجّلت {0} طرقات",
+  "last knock 03:14 · door: OPEN": "آخر طرقة 03:14 · الباب: مفتوح",
+  "you already read this, {handle}. we watched you read it.": "لقد قرأت هذا من قبل يا {handle}. رأيناك وأنت تقرؤه.",
+  "0 KB · LIVE": "0 KB · مباشر",
+  "SIGNAL LOST": "انقطعت الإشارة",
+  "are you still up, {handle}? someone is knocking on your door too.": "هل ما زلت مستيقظًا يا {handle}؟ أحدهم يطرق بابك أيضًا.",
+  "Mom": "أمي",
+  "are you awake? someone is at the door. they say you invited them.": "هل أنت مستيقظ؟ هناك أحد عند الباب. يقولون إنك دعوتهم.",
+  "now": "الآن"
 };

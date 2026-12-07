@@ -27,7 +27,9 @@ const NSEG = SEGMENTS.length;
 const fresh = () => ({ v: 1, handle: '', decoded: {}, played: {}, read: {}, scares: {}, seen: 0, ending: null, endings: {}, sound: true, voices: true, fast: false, runs: 0 });
 let S;
 try { S = { ...fresh(), ...JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') }; } catch { S = fresh(); }
-const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} };
+const save = () => { S.sedd = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} };
+const forraBesoket = S.sedd || 0;   // «medan du var borta» på startskärmen
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.handle) save(); });
 A.setMuted(!S.sound);
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -83,7 +85,11 @@ function boot() {
     A.initAudio(); feed.fx('glitch', 1.5); A.setDrone(0.5); A.setStatic(0.15);
     $('#go').hidden = true; $('#lang').hidden = true;
     const lines = ['> connecting to /deepsig/ ...', '> tor circuit ok', '> mirror 41 of 2,417 ... ok', '> HALCYON_FDR.bin  4.1 GB  sha1 mismatch', '> ' + t('{0} of {1} segments CORRUPTED', NSEG - 1, NSEG)];
+    // 0.5.0: har man varit borta en stund har något knackat under tiden
+    const borta = (Date.now() - forraBesoket) / 60000;
+    if (S.played[3] && forraBesoket && borta > 20 && Q.get('skram') !== '0') lines.push('> ' + t('while you were away: {0} knocks logged', String(4 + Math.floor(borta) % 9 * 4)), '> ' + t('last knock 03:14 · door: OPEN'));
     for (const l of lines) { $('#bootlog').textContent += l + '\n'; A.blip(1400, 0.02, 0.03); await sleep(380); }
+    if (lines.length > 5) { A.knock([3, 1]); await sleep(3200); }   // låt «medan du var borta» stå kvar en stund
     await sleep(500); A.setStatic(0.04);
     feed.stop();
     if (!S.handle) askHandle(); else show('files');
@@ -157,6 +163,7 @@ function renderFiles() {
     };
     box.append(b);
   }
+  if (S.played[15]) rumfil(box);
   if (S.played[18]) spokfil(box);
   renderDocs();
   if (S.ending) { const b = el('button', 'btn wide', esc(t('START OVER (new run)'))); b.onclick = restart; view.append(b); }
@@ -178,6 +185,7 @@ function renderDocs() {
 
 async function openDoc(d) {
   const my = ++runId; A.setMusic(0.35);
+  const igen = S.read[d.id] && S.played[3] && !S.scares.omlast && Q.get('skram') !== '0';   // läser man om ett dokument skriver någon en rad till
   ov.hidden = false;
   ov.innerHTML = `<div class="ov-top"><span>${esc(sub(d.name))}</span><button class="x">✕</button></div><div class="docbody"></div>`;
   const body = $('.docbody', ov);
@@ -195,6 +203,13 @@ async function openDoc(d) {
   S.read[d.id] = true; save();
   if (d.scare === 'knock') { await sleep0(900); if (my !== runId) return; A.knock([3, 1]); ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 400); }
   if (d.scare === 'name') { await sleep0(900); if (my !== runId) return; document.body.classList.add('flimmer'); await A.sayName(S.handle || 'anon'); document.body.classList.remove('flimmer'); }
+  if (igen) {
+    await sleep0(1400); if (my !== runId) return;
+    S.scares.omlast = true; save(); A.glitchSnd(0.5);
+    const txt = sub(t('you already read this, {handle}. we watched you read it.')), r = el('div', 'docline spoklinje'); body.append(r);
+    for (let i = 0; i <= txt.length; i++) { if (my !== runId) return; r.textContent = txt.slice(0, i); A.blip(300 + Math.random() * 80, 0.02, 0.02); await sleep0(70); }
+    await sleep0(500); if (my !== runId) return; A.knock([1]);
+  }
   const b = el('button', 'btn wide', esc(t('BACK TO FILES'))); b.onclick = stang; body.append(b);
 }
 
@@ -205,22 +220,63 @@ function spokfil(box) {
   box.prepend(b);
 }
 
+// 0.5.0: filen «CAM_0» – en övervakningskamera i spelarens eget rum, efter HULL CAM 2
+function rumfil(box) {
+  const b = el('button', 'seg spok', `<div class="n">00</div><div class="t"><div>CAM_0 · ${esc(S.handle || 'anon')}_room</div><small>${esc(t('0 KB · LIVE'))}</small></div><div class="s">●</div>`);
+  b.onclick = () => { A.initAudio(); openRum(); };
+  box.prepend(b);
+}
+async function openRum() {
+  const my = ++runId; A.setMusic(0);
+  ov.hidden = false;
+  ov.innerHTML = `<div class="ov-top"><span>CAM_0 · ${esc(S.handle || 'anon')}_room</span><button class="x">✕</button></div><div class="feedwrap"><canvas id="rumcv"></canvas></div><div class="rumtxt" id="rumtxt"></div>`;
+  const f = new Feed($('#rumcv')); f.kind = 'cctv'; f.met = '03:14:00'; f.staticBase = 0.14; f.setScene({ s: 'rum' }); f.resize(); f.start();
+  const tid = setInterval(() => { const s = Math.floor(f.t); f.met = `03:14:${pad(s % 60)}`; }, 500);
+  const stang = () => { runId++; clearInterval(tid); f.stop(); closeOv(); };
+  $('.x', ov).onclick = stang;
+  A.setStatic(0.06);
+  const vanta = async (ms) => { await sleep0(ms); return my === runId; };
+  if (!await vanta(3000)) return;
+  A.knock([3, 1]); f.fx('glitch', 0.4);
+  if (!await vanta(3600)) return;
+  f.scene.openAt = f.t; A.creak(6);
+  if (!await vanta(6500)) return;
+  f.scene.hand = 1; A.breathe(5, 0.7);
+  if (!await vanta(3500)) return;
+  f.scene.face = 1;
+  if (!await vanta(2200)) return;
+  f.fx('glitch', 2); A.glitchSnd(1.2); f.setScene({ s: 'black', cam: 'rum' }); A.setStatic(0.3);
+  $('#rumtxt').textContent = t('SIGNAL LOST');
+  S.scares.rum = true; save();
+  if (!await vanta(2500)) return;
+  A.setStatic(0);
+}
+
 // ---------- skrämsel mellan segmenten: händer en gång, när man kommer till en flik efter ett visst segment ----------
+// (ordningen i listan = vilken som kommer först om flera väntar; högst en per 45 s)
 const SKRAMSEL = [
+  { id: 'notis', after: 2, tab: 'thread', kind: 'notis' },     // finns i Lite också
+  { id: 'andning', after: 4, tab: 'files', kind: 'breath' },
   { id: 'knack', after: 13, tab: 'thread', kind: 'knock' },
   { id: 'klocka', after: 7, tab: 'files', kind: 'clock' },
   { id: 'samtal', after: 14, tab: 'files', kind: 'call' },
   { id: 'namn', after: 16, tab: 'thread', kind: 'whisper' },
+  { id: 'mamma', after: 10, tab: 'files', kind: 'notis2' },
   { id: 'knack2', after: 11, tab: 'files', kind: 'knock' },
+  { id: 'morker', after: 17, tab: 'thread', kind: 'blackout' },
 ];
-let skramTimer = 0;
+let skramTimer = 0, sistaSkram = 0;
 function skramsel(tabb) {
   clearTimeout(skramTimer);
   const x = SKRAMSEL.find((k) => S.played[k.after] && !S.scares[k.id] && k.tab === tabb);
-  if (!x || S.ending || Q.get('skram') === '0') return;
+  if (!x || S.ending || Q.get('skram') === '0' || Date.now() - sistaSkram < 45000) return;
   skramTimer = setTimeout(async () => {
     if (tab !== tabb || !ov.hidden) return;
-    S.scares[x.id] = true; save(); A.initAudio();
+    S.scares[x.id] = true; save(); A.initAudio(); sistaSkram = Date.now();
+    if (x.kind === 'notis') { notis('TYZ', sub(t('are you still up, {handle}? someone is knocking on your door too.'))); await sleep0(2600); A.knock([3, 1]); return; }
+    if (x.kind === 'notis2') { notis(t('Mom'), t('are you awake? someone is at the door. they say you invited them.')); return; }
+    if (x.kind === 'breath') { document.body.classList.add('dimma'); A.breathe(7); await sleep0(7300); A.knock([1]); document.body.classList.remove('dimma'); return; }
+    if (x.kind === 'blackout') { morker(); return; }
     if (x.kind === 'knock') {
       document.body.classList.add('dimma'); A.knock([3, 1]);
       const box = $('#posts') || $('#segs');
@@ -233,6 +289,27 @@ function skramsel(tabb) {
       document.body.classList.add('flimmer'); A.glitchSnd(0.4); await A.sayName(S.handle || 'anon'); await sleep0(300); document.body.classList.remove('flimmer');
     } else if (x.kind === 'call') samtal();
   }, 2600 + Math.random() * 2500);
+}
+
+// en notis som glider ner överst, som från telefonen själv
+function notis(fran, text) {
+  const n = el('div', 'notis', `<div class="n-top"><b>${esc(fran)}</b><span>${esc(t('now'))}</span></div><div class="n-txt">${esc(text)}</div>`);
+  ($('#app') || document.body).append(n); A.ding();
+  requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('in')));
+  const bort = () => { n.classList.remove('in'); setTimeout(() => n.remove(), 500); };
+  n.onclick = () => { A.glitchSnd(0.3); bort(); };
+  setTimeout(bort, 7000);
+}
+// signalen går: svart, SIGNAL LOST, och ett ansikte i en bråkdel av en sekund
+async function morker() {
+  ov.hidden = false;
+  ov.innerHTML = `<div class="morker"><div class="feedwrap"><canvas id="mcv"></canvas></div><div class="m-txt">${esc(t('SIGNAL LOST'))}</div></div>`;
+  A.setMusic(0); A.setStatic(0.45); A.glitchSnd(1);
+  await sleep0(2400);
+  const f = new Feed($('#mcv')); f.kind = 'none'; f.staticBase = 0.25; f.setScene({ s: 'ansikte' }); f.resize(); f.start(); f.fx('glitch', 1);
+  $('.m-txt', ov).hidden = true; A.stinger();
+  await sleep0(240); f.stop(); $('#mcv').getContext('2d').clearRect(0, 0, 9999, 9999); $('.m-txt', ov).hidden = false; A.setStatic(0.2);
+  await sleep0(1400); A.setStatic(0); ov.hidden = true; ov.innerHTML = ''; show(tab);
 }
 
 // «911» ringer upp spelaren
