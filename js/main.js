@@ -412,7 +412,7 @@ async function play(s) {
     if (my !== runId) return;
     if (e.k === 'say') {
       const who = CREW[e.who] || { name: e.who, col: '#fff' }, idx = sayIdx++;
-      // Nils svenska repliker: på svenska behövs ingen undertext, annars visas översättningen
+      // repliker på ett annat språk (e.sub): på svenska behövs ingen undertext, annars visas översättningen
       const swedish = !!e.sub, txt = swedish && LANG !== 'sv' ? sub(e.text) : tt(e.text), under = swedish && LANG !== 'sv' ? tt(e.sub) : '';
       cap.innerHTML = `<b style="color:${who.col}">${esc(who.name)}</b>${esc(txt)}${under ? `<i>${esc(under)}</i>` : ''}`;
       line('crew', `<span class="u">${esc(who.name)}</span>${esc(txt)}${under ? `<br><i style="color:var(--dim)">${esc(under)}</i>` : ''}`, who.col);
@@ -504,7 +504,7 @@ async function ending(kind) {
     A.setDrone(0); A.setStatic(0);
     ov.innerHTML = `<div class="end" style="background:#000"></div>`;
     await sleep(2600);
-    $('.end', ov).innerHTML = `<p style="color:#6fd3ff">NILZ: Tack.</p>${LANG === 'sv' ? '' : `<p style="font-size:12px">(${esc(t('Thanks.'))})</p>`}`;
+    $('.end', ov).innerHTML = `<p style="color:#6fd3ff">TYZ: ${esc(t('Thanks.'))}</p>`;
     if (S.voices) A.playVoice(`${ROSTER}/end-tack.mp3`);
     await sleep(3200);
   } else {

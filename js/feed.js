@@ -165,7 +165,7 @@ const SCENES = {
     const fl = s.red ? 0.6 : (Math.random() < 0.01 ? 0.3 : 1);
     g.fillStyle = `rgba(255,240,210,${0.5 * L * fl})`; g.fillRect(90, 4, 60, 3);
     const n = s.crew ?? 0, xs = n === 1 ? [W / 2] : Array.from({ length: n }, (_, i) => 40 + i * ((W - 80) / Math.max(1, n - 1)));
-    const rims = { MAYA: '#ff8fb4', THEO: '#c3a2ff', NILZ: '#6fd3ff', JUN: '#8ff0a4' };
+    const rims = { MAYA: '#ff8fb4', THEO: '#c3a2ff', TYZ: '#6fd3ff', JUN: '#8ff0a4' };
     xs.forEach((x, i) => person(g, x, 70 + (i % 2) * 6, n === 1 ? 1.2 : 0.9, t, '#0b0d10', s.who ? rims[s.who] : rim(i, L)));
     if (s.red) { g.fillStyle = `rgba(255,0,0,${0.25 + 0.2 * Math.sin(t * 6)})`; g.fillRect(0, 0, W, H); }
     void f;

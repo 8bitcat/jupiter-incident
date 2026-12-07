@@ -12,7 +12,7 @@ from kokoro_onnx import Kokoro
 HAR = os.path.dirname(os.path.abspath(__file__)); ROT = os.path.abspath(os.path.join(HAR, "..", ".."))
 MOD = r"D:\StrengthStretching\tools\rost"
 ROSTER = {  # röst, tempo
-    "RUTH": ("bf_emma", 0.95), "MAYA": ("af_bella", 1.0), "NILZ": ("am_puck", 1.02), "JUN": ("am_michael", 1.0),
+    "RUTH": ("bf_emma", 0.95), "MAYA": ("af_bella", 1.0), "TYZ": ("am_puck", 1.02), "JUN": ("am_michael", 1.0),
     "THEO": ("am_fenrir", 0.97), "MC": ("bm_george", 1.0), "DISPATCH": ("af_jessica", 0.92), "KESTREL": ("am_adam", 0.98),
 }
 FILTER = {

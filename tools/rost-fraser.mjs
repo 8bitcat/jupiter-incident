@@ -6,7 +6,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { SEGMENTS } = await import(pathToFileURL(path.join(ROOT, 'js', 'story.js')).href);
 const { voiceParts } = await import(pathToFileURL(path.join(ROOT, 'js', 'rost.js')).href);
 // uttal: det som står i texten men inte ska läsas som det står
-const UTTAL = [[/NILZFAN_2011/g, 'Nils fan twenty eleven'], [/kat_static/g, 'Kat Static'], [/NILZ/g, 'Nils'], [/_/g, ' '], [/—|–/g, ', ']];
+const UTTAL = [[/TYZFAN_2011/g, 'Ty fan twenty eleven'], [/kat_static/g, 'Kat Static'], [/TYZ/g, 'Ty'], [/_/g, ' '], [/—|–/g, ', ']];
 const say = (s) => UTTAL.reduce((a, [r, b]) => a.replace(r, b), s).replace(/[,\s]+$/, '').trim();
 const out = [];
 for (const s of SEGMENTS) {
@@ -18,7 +18,7 @@ for (const s of SEGMENTS) {
     idx++;
   }
 }
-out.push({ fil: 'end-tack', text: 'Tack.', who: 'NILZ', kind: 'stream', lang: 'sv' });
+out.push({ fil: 'end-tack', text: 'Thanks.', who: 'TYZ', kind: 'stream', lang: 'en' });
 fs.mkdirSync(path.join(ROOT, 'tools', 'out'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'tools', 'out', 'rost-fraser.json'), JSON.stringify(out, null, 1));
 console.log(out.length, 'repliker →', 'tools/out/rost-fraser.json');

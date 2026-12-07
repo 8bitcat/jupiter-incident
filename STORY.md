@@ -28,7 +28,7 @@ the dying crew member answers you by name.
 | | Who | Voice |
 |---|---|---|
 | **Cmdr. Ruth Okafor** (51) | Ex-air force test pilot, the only professional on board. | Dry, calm, protective. "Clock drift." |
-| **Nils "NILZ" Berg** (24) | Builder/gaming streamer from Gothenburg, Sweden. Talks to his mum on stream. | Funny, homesick; slips into Swedish when scared. |
+| **Tyler "TYZ" Mercer** (24) | Builder/gaming streamer from Dayton, Ohio. Talks to his mom on stream. | Funny, homesick; talks to his mom when scared. |
 | **Maya Torres** – *mayamakes* (27) | DIY vlogger. Lost her mother in 2008. | Warm, the heart of the crew; signs off with ":)". |
 | **Jun Park** – *junframes* (22) | Speedrunner, numbers person, runs the uplink. | Precise, the first to notice the impossible. |
 | **Theo Walsh** – *deepskytheo* (34) | Amateur radio astronomer. Brought a 20 MHz receiver to listen to Jupiter. | Enthusiastic, then guilty. The first one who listened. |
@@ -50,12 +50,12 @@ No gore is ever shown. People walk to the airlock because the chat tells them to
 ## The recording – 18 segments (play order; id in brackets – ids never change)
 
 1. **Launch day** [1] – the hype stream. A blank username types "listening", then "all of us".
-2. **Cruise, day 147** [2] – 27-minute chat delay; *hollow_hour* answers Nils three seconds after he speaks.
+2. **Cruise, day 147** [2] – 27-minute chat delay; *hollow_hour* answers Tyler three seconds after he speaks.
 3. **The radio** [3] – Theo plays Jupiter's radio. The static says "chat", then "ruth". The radio is off.
-4. **The knocking** [13] – night shift. Something knocks on the hull from outside, answers Nils's knocks and follows him. Ends on three, then one at Maya's bunk.
+4. **The knocking** [13] – night shift. Something knocks on the hull from outside, answers Tyler's knocks and follows him. Ends on three, then one at Maya's bunk.
 5. **Io flux tube** [4] – the viewer counter reads 7,000,000,005. "five more". Five knocks.
 6. **Commander's log** [5] – Mission Control answers early. hollow_hour knows Ruth's past.
-7. **The call** [14] – Nils calls 911 from Jupiter. A dispatcher answers with no delay, then speaks with his mother's voice: open the door.
+7. **The call** [14] – Tyler calls 911 from Jupiter. A dispatcher answers with no delay, then speaks with his mother's voice: open the door.
 8. **Maya** [6] – her mother's knock code: three means it's me, one means you're safe. Chat: go look.
 9. **Cam 4** [7] – Maya opens the airlock. The blank username is back.
 10. **Hull cam 2** [15] – Maya on the hull without a suit, waving. Then fourteen figures. A palm on the lens.
@@ -63,17 +63,17 @@ No gore is ever shown. People walk to the airlock because the chat tells them to
 12. **Theo's theory** [9] – every listener is a door; the bursts count listeners. "Maybe I should."
 13. **Jun's packets** [16] – packets stamped 2026 from the board, including *your handle*. Jun says your name. Theo is in the airlock.
 14. **Commander's final log** [10] – Ruth turns the dish to deep space, burns, apologises to the people in 2026.
-15. **Europa** [17] – lights in Europa's ice: everything that ever listened. Ruth keeps the log so Nils can have the quiet.
-16. **NILZ** [11] – Nils whispers in the dark. The chat says *your handle*. He answers you by name.
+15. **Europa** [17] – lights in Europa's ice: everything that ever listened. Ruth keeps the log so Tyler can have the quiet.
+16. **TYZ** [11] – Tyler whispers in the dark. The chat says *your handle*. He answers you by name.
 17. **Kestrel ground** [18] – 24 Dec 2011: Halcyon's beacon in Earth orbit. "Seven billion, and five." Knocking on the ground station door.
 18. **Undated / today** [12] – unlocked with **MAYA**. The ship lists the board users who opened. Ruth: delete it.
 
 ## Recovered documents and scares
 
-- 18 documents under FILES (`DOCS` in js/story.js), each unlocked by a segment: press release, seat vote, Nils's email to
-  his mum, Theo's notebook, hull sensor log, Livewire mod log, Kestrel memo, 911 call record, Maya's drafts, CAM 4
+- 18 documents under FILES (`DOCS` in js/story.js), each unlocked by a segment: press release, seat vote, Tyler's email to
+  his mom, Theo's notebook, hull sensor log, Livewire mod log, Kestrel memo, 911 call record, Maya's drafts, CAM 4
   frame index, kat's last DMs, power bus log, Theo's receiver tag, packet hex with your handle, board minutes, Europa
-  light count (= 2,417,330 waiting for a mirror), Nils's mum's letter, ground station incident (reel 14 = 4.1 GB).
+  light count (= 2,417,330 waiting for a mirror), Tyler's mom's letter, ground station incident (reel 14 = 4.1 GB).
   Some end with knocking or the phone saying your name.
 - Scares between segments (`SKRAMSEL` in js/main.js), once per run: knocking + someone typing in the thread, the
   clock showing 03:14, 911 calling *you*, your name whispered, and `<handle>.bin · LISTENING` in the files.
@@ -85,11 +85,11 @@ No gore is ever shown. People walk to the airlock because the chat tells them to
 - **orbitalgrief** – moderator, archivist, steady to the end.
 - **kat_static** – audio restoration engineer; gives you the tools; hears her name in her PC fan; disappears after
   segment 7 and comes back as "hi chat :)".
-- **NILZFAN_2011** – watched the launch stream at 12; Nils was their favourite.
+- **TYZFAN_2011** – watched the launch stream at 12; Tyler was their favourite.
 - **lurker_77** – "it's an ARG". Brings the news that it's all over TikTok.
 
 ## Endings
 
-- **PURGE – "Silence"**: you delete the file. The board goes quiet. Very faintly, Nils: "Tack." *Some signals should end with you.*
+- **PURGE – "Silence"**: you delete the file. The board goes quiet. Very faintly, Tyler: "Thanks." *Some signals should end with you.*
 - **MIRROR – "Chorus"**: you share it. The counter on your own screen starts climbing, and on the next playthrough your
   handle is in the launch-day chat. The game offers the real share sheet – in-fiction the virality *is* the infection.
