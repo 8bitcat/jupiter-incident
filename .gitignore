@@ -5,3 +5,4 @@ app/www/
 app/node_modules/
 app/out/
 tools/out/
+__pycache__/
