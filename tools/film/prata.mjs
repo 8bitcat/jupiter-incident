@@ -9,14 +9,14 @@ import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const UT = path.join(ROOT, 'tools', 'out', 'prata'); fs.mkdirSync(UT, { recursive: true });
 const HOST = 'http://127.0.0.1:8188', INPUT = 'D:/Egen AI/ComfyUi Resources/input';
-const STIL = 'anime style, 2000s TV anime screenshot, cel shading, clean ink lines, flat shadows, detailed background art, muted colors, cinematic';
+export const STIL = 'anime style, 2000s TV anime screenshot, cel shading, clean ink lines, flat shadows, detailed background art, muted colors, cinematic';
 // Besättningen – egna figurer. Samma text i varje scen, så att personen ser likadan ut överallt.
 export const FIGURER = {
   TYZ: 'Tyler, a 24 year old American man with short messy dark-blond hair, light stubble, freckles, friendly round face, a grey hoodie with the sleeves pushed up and a black gaming headset with a boom microphone',
   JUN: 'Jun, a 22 year old Korean-American young man with straight black hair in a bowl cut, thin black rectangular glasses, a plain navy blue zip-up flight jacket with a small round orange mission patch reading HALCYON over a white t-shirt, serious focused face',
   THEO: 'Theo, a 34 year old Irish-American man with curly ginger hair, a short ginger beard, round wire glasses, a mustard yellow knitted sweater, large over-ear headphones around his neck',
   MAYA: 'Maya, a 27 year old Latina woman with long dark wavy hair tied in a loose ponytail, warm brown eyes, small gold hoop earrings, an oversized olive green cardigan',
-  RUTH: 'Commander Ruth, a 51 year old Black British woman with very short grey-black natural hair, calm stern face, a dark blue mission flight suit with a commander patch',
+  RUTH: 'Commander Ruth, a 51 year old Black British woman with very short close-cropped grey-black natural curly hair, almost shaved at the sides, calm stern face, a dark blue mission flight suit with a commander patch',
 };
 // Klipp: vem, repliken (fil i audio/v), miljön, hur den sägs
 export const KLIPP = {
@@ -36,10 +36,10 @@ export const KLIPP = {
     satt: 'he is terrified and in disbelief, eyes wide, staring past the camera at a screen, turns to the side to call to someone, his voice shaking',
   },
 };
-const W = 1024, H = 576; // slutstorlek; steg 1 körs i halva (512×288), allt delbart med 32
-const NEG = 'blurry, low quality, still frame, frozen face, watermark, overlay, titles, subtitles, text, logo, deformed face, extra fingers, morphing, realistic photo, 3d render';
+export const W = 1024, H = 576; // slutstorlek; steg 1 körs i halva (512×288), allt delbart med 32
+export const NEG = 'blurry, low quality, still frame, frozen face, watermark, overlay, titles, subtitles, text, logo, deformed face, extra fingers, morphing, realistic photo, 3d render';
 
-async function kor(g, prefix) {
+export async function kor(g, prefix) {
   const r = await fetch(HOST + '/prompt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: g, client_id: 'jupiter' }) });
   const j = await r.json(); if (!j.prompt_id) throw new Error('ComfyUI: ' + JSON.stringify(j).slice(0, 2500));
   for (let i = 0; i < 7200; i++) {
@@ -51,11 +51,14 @@ async function kor(g, prefix) {
   }
   throw new Error('timeout ' + prefix);
 }
-const hamta = async (im) => Buffer.from(await (await fetch(`${HOST}/view?filename=${encodeURIComponent(im.filename)}&subfolder=${encodeURIComponent(im.subfolder || '')}&type=${im.type}`)).arrayBuffer());
-const langd = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }));
+export const hamta = async (im) => Buffer.from(await (await fetch(`${HOST}/view?filename=${encodeURIComponent(im.filename)}&subfolder=${encodeURIComponent(im.subfolder || '')}&type=${im.type}`)).arrayBuffer());
+export const langd = (f) => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }));
 
 async function bild(namn, k, seed) {
-  const text = `${STIL}. ${FIGURER[k.vem]}, ${k.plats}. Head and shoulders, facing the camera, mouth closed, eyes open`;
+  return ritaBild(namn, `${STIL}. ${FIGURER[k.vem]}, ${k.plats}. Head and shoulders, facing the camera, mouth closed, eyes open`, seed);
+}
+// Z-Image: en bild ur en färdig text → tools/out/prata/<namn>.png + ComfyUI-input jupiter-prata-<namn>.png
+export async function ritaBild(namn, text, seed) {
   const g = {
     1: { class_type: 'UNETLoader', inputs: { unet_name: 'z_image_turbo_bf16.safetensors', weight_dtype: 'fp8_e4m3fn' } },
     3: { class_type: 'ModelSamplingAuraFlow', inputs: { model: ['1', 0], shift: 3 } },
@@ -78,8 +81,16 @@ async function video(namn, k, seed) {
   const dur = langd(ren) + 0.9, bilder = Math.round((dur * 24) / 8) * 8 + 1;
   const wav = 'jupiter-prata-' + namn + '.wav';
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', ren, '-af', `adelay=300|300,apad,atrim=0:${((bilder - 1) / 24).toFixed(3)}`, '-ar', '48000', '-ac', '2', path.join(INPUT, wav)]);
-  const ckpt = 'ltx-2-19b-dev-fp8.safetensors';
   const prompt = `${STIL}. ${FIGURER[k.vem]}, ${k.plats}. He talks to the camera and says: "${k.text}" His lips and jaw move clearly in sync with every word, natural blinking, small head movements, ${k.satt}. Static camera.`.replace(/\bHe\b/g, /MAYA|RUTH/.test(k.vem) ? 'She' : 'He').replace(/\bhe\b/g, /MAYA|RUTH/.test(k.vem) ? 'she' : 'he').replace(/\bHis\b/g, /MAYA|RUTH/.test(k.vem) ? 'Her' : 'His');
+  const dir = await animera(namn, prompt, wav, bilder, seed);
+  // spelets radioröst (audio/vr) på samma ställe som den rena rösten låg
+  const vr = path.join(ROOT, 'audio', 'vr', k.fil + '.mp3');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '24', '-i', path.join(dir, '%04d.png'), '-i', fs.existsSync(vr) ? vr : ren,
+    '-af', 'adelay=300|300,apad', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-c:a', 'aac', '-b:a', '128k', path.join(UT, namn + '-ra.mp4')]);
+}
+// LTX-2: bilden jupiter-prata-<namn>.png + ljudet <wav> (i ComfyUI-input) → bildrutor i tools/out/prata/<namn>-bilder/
+export async function animera(namn, prompt, wav, bilder, seed) {
+  const ckpt = 'ltx-2-19b-dev-fp8.safetensors';
   const g = {
     1: { class_type: 'CheckpointLoaderSimple', inputs: { ckpt_name: ckpt } },
     2: { class_type: 'LoraLoaderModelOnly', inputs: { model: ['1', 0], lora_name: 'ltx-2-19b-distilled-lora-384.safetensors', strength_model: 1 } },
@@ -121,12 +132,10 @@ async function video(namn, k, seed) {
   const ims = await kor(g, namn);
   const dir = path.join(UT, namn + '-bilder'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
   for (let i = 0; i < ims.length; i++) fs.writeFileSync(path.join(dir, String(i).padStart(4, '0') + '.png'), await hamta(ims[i]));
-  // spelets radioröst (audio/vr) på samma ställe som den rena rösten låg
-  const vr = path.join(ROOT, 'audio', 'vr', k.fil + '.mp3');
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '24', '-i', path.join(dir, '%04d.png'), '-i', fs.existsSync(vr) ? vr : ren,
-    '-af', 'adelay=300|300,apad', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-c:a', 'aac', '-b:a', '128k', path.join(UT, namn + '-ra.mp4')]);
+  return dir;
 }
 
+if (path.resolve(process.argv[1] || '') !== fileURLToPath(import.meta.url)) { /* importerad av scen.mjs */ } else {
 const arg = process.argv.slice(2), bara = arg.includes('--bara') ? arg[arg.indexOf('--bara') + 1] : '';
 const seed = arg.includes('--seed') ? +arg[arg.indexOf('--seed') + 1] : 2011;
 const valda = arg.filter((a, i) => !a.startsWith('--') && !(arg[i - 1] || '').startsWith('--'));
@@ -135,4 +144,5 @@ for (const namn of valda.length ? valda : Object.keys(KLIPP)) {
   if (bara !== 'video') await bild(namn, KLIPP[namn], seed);
   if (bara !== 'bild') await video(namn, KLIPP[namn], seed);
   console.log(namn, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
+}
 }
