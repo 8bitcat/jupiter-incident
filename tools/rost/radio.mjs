@@ -4,7 +4,8 @@
 //   node tools/rost/radio.mjs            bara det som saknas      --om   gör om allt
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const ROT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const IN = path.join(ROT, 'audio/v'), UT = path.join(ROT, 'audio/vr'); fs.mkdirSync(UT, { recursive: true });
+const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? path.resolve(process.argv[i + 1]) : null; };   // --in/--ut: andra mappar (röstproven)
+const IN = arg('--in') || path.join(ROT, 'audio/v'), UT = arg('--ut') || path.join(ROT, 'audio/vr'); fs.mkdirSync(UT, { recursive: true });
 const fraser = JSON.parse(fs.readFileSync(path.join(ROT, 'tools/out/rost-fraser.json'), 'utf8'));
 const typ = Object.fromEntries(fraser.map((f) => [f.fil, f.who === 'HALCYON' || f.kind === 'cctv' ? 'orord' : f.kind]));
 const RADIO = '[0:a]highpass=f=330,highpass=f=330,lowpass=f=2900,lowpass=f=2900,' +
