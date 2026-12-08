@@ -328,6 +328,8 @@ for (const steg of bara ? [bara] : ['bild', 'video']) {
     const t0 = Date.now(); await tagning(tg, steg, seed); console.log(tg.namn, steg, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
     // klar tagning → spelets version med brus direkt (film/del/<namn>.mp4)
     if (steg === 'video') execFileSync('node', [path.join(ROOT, 'tools', 'film', 'brus.mjs'), '--mapp', 'prata', '--spel', tg.namn], { stdio: 'inherit' });
+    // töm ComfyUI mellan tagningarna: förra tagningens bilder och modellerna ligger annars kvar i RAM (12-08: vakten stoppade vid 2 GB)
+    if (steg === 'video') { await frigor().catch(() => {}); await new Promise((r) => setTimeout(r, 3000)); }
   }
 }
 if (bara !== 'bild') for (const sc of scener) klipp(sc, SCENER[sc]);
