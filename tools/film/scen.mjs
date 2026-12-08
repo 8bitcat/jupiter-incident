@@ -13,6 +13,10 @@ import { FIGURER, STIL, W, H, ritaBild, animera, langd } from './prata.mjs';
 import { SEGMENTS } from '../../js/story.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const UT = path.join(ROOT, 'tools', 'out', 'prata'), INPUT = 'D:/Egen AI/ComfyUi Resources/input';
+// --real (Carl 12-08: «prova att göra filmerna helt realistiska … en kort film»): samma personer och rum, fotorealistisk
+// stil; filerna heter real-<namn> och går inte till spelet (film/del). Lägg --real sist: flaggan tar inget värde.
+const REAL = 'photorealistic live-action footage, real actors, natural skin texture, realistic practical lighting, shot on a cheap 2011 webcam, slight sensor grain, found footage horror, cinematic';
+let STILNU = STIL;
 
 // replikens text ur manuset (samma numrering som röstfilerna: sNN-MM = MM:te repliken i segment NN)
 const TEXT = {};
@@ -490,10 +494,10 @@ export const SCENER = {
 
 const DELAD = 'dramatic anime confrontation split screen: the frame is cut diagonally in two by a jagged glowing white-yellow lightning line from the top to the bottom';
 function stillText(tg) {
-  if (tg.delad) { const [a, b] = tg.folk; return `${STIL}. ${DELAD}. Left half: extreme close-up of ${FIGURER[a.vem]}, ${a.pose}, facing right toward the line, intense red and orange glow and sparks behind her. Right half: extreme close-up of ${FIGURER[b.vem]}, ${b.pose}, facing left toward the line, cold blue glow and crackling electricity behind him. Both faces large and clearly visible, mouths closed`; }
+  if (tg.delad) { const [a, b] = tg.folk; return `${STILNU}. ${DELAD}. Left half: extreme close-up of ${FIGURER[a.vem]}, ${a.pose}, facing right toward the line, intense red and orange glow and sparks behind her. Right half: extreme close-up of ${FIGURER[b.vem]}, ${b.pose}, facing left toward the line, cold blue glow and crackling electricity behind him. Both faces large and clearly visible, mouths closed`; }
   const folk = tg.folk.map((f) => `${SIDA[f.sida]}, ${FIGURER[f.vem]}, ${f.pose}`).join('; ');
-  if (tg.folk.length === 1) return `${STIL}. ${FIGURER[tg.folk[0].vem]}, ${tg.folk[0].pose}, in ${tg.plats}. Medium close-up, face clearly visible, mouth closed, eyes open`;
-  return `${STIL}. A medium shot of exactly ${tg.folk.length} people in ${tg.plats}: ${folk}. They are turned toward each other in three-quarter view, all faces clearly visible and the same size, mouths closed, eyes open`;
+  if (tg.folk.length === 1) return `${STILNU}. ${FIGURER[tg.folk[0].vem]}, ${tg.folk[0].pose}, in ${tg.plats}. Medium close-up, face clearly visible, mouth closed, eyes open`;
+  return `${STILNU}. A medium shot of exactly ${tg.folk.length} people in ${tg.plats}: ${folk}. They are turned toward each other in three-quarter view, all faces clearly visible and the same size, mouths closed, eyes open`;
 }
 
 // Repliken står aldrig ordagrant i prompten: då ritar LTX den som text i bilden (pratbubblor i start-2/kryss-6,
@@ -501,7 +505,7 @@ function stillText(tg) {
 const ord = (fil) => { const n = TEXT[fil].split(/\s+/).length; return n <= 4 ? 'a few short words' : n <= 10 ? 'one short sentence' : 'a couple of sentences'; };
 function videoText(tg) {
   if (tg.delad) { const [a, b] = tg.folk; const [r1, r2] = tg.repliker;
-    return `${STIL}. ${DELAD}, the lightning flickers and crackles. Left half: extreme close-up of ${KORT[a.vem]} in red light. Right half: extreme close-up of ${KORT[b.vem]} in blue light. First ${NAMN[r1.vem]}, on the left, speaks ${r1.satt}. Then ${NAMN[r2.vem]}, on the right, answers ${r2.satt}. Only the person who is speaking moves their lips, in sync with every word; the other glares back silently with mouth closed. Their hair and the sparks move in the glow. Static camera.`; }
+    return `${STILNU}. ${DELAD}, the lightning flickers and crackles. Left half: extreme close-up of ${KORT[a.vem]} in red light. Right half: extreme close-up of ${KORT[b.vem]} in blue light. First ${NAMN[r1.vem]}, on the left, speaks ${r1.satt}. Then ${NAMN[r2.vem]}, on the right, answers ${r2.satt}. Only the person who is speaking moves their lips, in sync with every word; the other glares back silently with mouth closed. Their hair and the sparks move in the glow. Static camera.`; }
   const vem = tg.folk.map((f) => `${tg.folk.length > 1 ? SIDA[f.sida].replace(/^on/, 'On') + ' is ' : ''}${KORT[f.vem]}`).join('. ');
   const fler = tg.folk.length > 1, sida = (v) => SIDA[tg.folk.find((f) => f.vem === v).sida];
   const talare = (v) => fler ? `the ${KON[v]} ${sida(v)}, ${NAMN[v]},` : NAMN[v];
@@ -511,7 +515,7 @@ function videoText(tg) {
     ? `${ROST[r.vem]}, ${ord(r.fil)}; ${syns} only listens, mouth completely shut.`
     : `${talare(r.vem)} speaks ${r.satt}, ${ord(r.fil)}.${tyst(r.vem)}`)).join(' ');
   const lyssn = fler ? ' Only the person who is speaking moves their lips, in sync with every word; whoever is listening keeps their mouth closed and reacts with their eyes and face, and they look at each other.' : tg.repliker.some((r) => ROST[r.vem]) ? ` ${NAMN[tg.folk[0].vem]} moves the lips only while speaking, in sync with every word, and keeps the mouth shut while the voice speaks.` : ' Lips and jaw move clearly in sync with every word.';
-  return `${STIL}. ${tg.plats}. ${vem}. ${rep}${lyssn}${tg.lyssnar ? ' ' + tg.lyssnar + '.' : ''} Natural blinking, small head and body movements. Static camera.`;
+  return `${STILNU}. ${tg.plats}. ${vem}. ${rep}${lyssn}${tg.lyssnar ? ' ' + tg.lyssnar + '.' : ''} Natural blinking, small head and body movements. Static camera.`;
 }
 
 // ljudet: replikerna efter varandra med kort paus
@@ -557,7 +561,9 @@ const arg = process.argv.slice(2), val = (n) => (arg.includes(n) ? arg[arg.index
 const bara = val('--bara'), bara1 = val('--tagning'), seed = +(val('--seed') || 2011), om = arg.includes('--om');
 const valda = arg.filter((a, i) => !a.startsWith('--') && !(arg[i - 1] || '').startsWith('--'));
 const scener = valda.length ? valda : Object.keys(SCENER);
-const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || bara1.split(',').includes(tg.namn));
+const real = arg.includes('--real'); if (real) STILNU = REAL;
+const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || bara1.split(',').includes(tg.namn))
+  .map((tg) => (real ? { ...tg, namn: 'real-' + tg.namn } : tg));
 // Först alla stillbilder, sedan bildmodellen ur minnet, sedan videon. Annars ligger Z-Image och LTX-2 i RAM samtidigt
 // (≈ 40 GB) och datorn börjar swappa (12-07: LTX-2 laddade i 50 min utan att räkna).
 // --tider: film/del/tider.json åt spelet – för varje replik (sNN-MM) vilken tagning den ligger i och när den hörs
@@ -596,7 +602,7 @@ for (const steg of bara ? [bara] : ['bild', 'video']) {
     if (steg === 'bild' && !om && fs.existsSync(path.join(UT, tg.namn + '.png'))) { console.log(tg.namn, 'bild finns redan'); continue; }
     const t0 = Date.now(); await tagning(tg, steg, seed); console.log(tg.namn, steg, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
     // klar tagning → spelets version med brus direkt (film/del/<namn>.mp4)
-    if (steg === 'video') execFileSync('node', [path.join(ROOT, 'tools', 'film', 'brus.mjs'), '--mapp', 'prata', '--spel', tg.namn], { stdio: 'inherit' });
+    if (steg === 'video' && !real) execFileSync('node', [path.join(ROOT, 'tools', 'film', 'brus.mjs'), '--mapp', 'prata', '--spel', tg.namn], { stdio: 'inherit' });
     // töm ComfyUI mellan tagningarna: förra tagningens bilder och modellerna ligger annars kvar i RAM (12-08: vakten stoppade vid 2 GB)
     if (steg === 'video') { await frigor().catch(() => {}); await new Promise((r) => setTimeout(r, 3000)); }
   }
