@@ -409,7 +409,7 @@ function renderSettings() {
     <div class="set-row">${esc(t('Text speed'))} <button class="btn" id="spd">${esc(S.fast ? t('FAST') : t('NORMAL'))}</button></div>
     <div class="set-row">${esc(t('Board handle'))} <span style="color:var(--amber)">${esc(S.handle)}</span></div>
     <div class="set-row">${esc(t('Full file'))} ${K.ager() ? `<span style="color:var(--green)">${esc(t('UNLOCKED'))}</span>` : `<button class="btn primary" id="unl">🔒 ${esc(t('UNLOCK'))}</button>`}</div>
-    ${app ? `<div class="set-row">${esc(t('Restore purchase'))} <button class="btn" id="rst">${esc(t('RESTORE'))}</button></div>` : ''}
+    ${app && !K.betald() ? `<div class="set-row">${esc(t('Restore purchase'))} <button class="btn" id="rst">${esc(t('RESTORE'))}</button></div>` : ''}
     <div class="set-row">${esc(t('Erase all progress'))} <button class="btn danger" id="wipe">${esc(t('ERASE'))}</button></div>
     <div class="credits">2011 JUPITER INCIDENT${LITE ? ' LITE' : ''} ${VERSION}${app ? ' (app)' : ''}<br>${esc(t('A game by 8bitcat.'))}<br>${esc(t('A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.'))}<br>${esc(t('Endings found: {0} / 2', Object.keys(S.endings).length))}</div>`;
   $('#lng').onclick = pickLang;

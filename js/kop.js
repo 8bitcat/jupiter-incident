@@ -15,7 +15,11 @@ export const iApp = () => !!plugg();
 let agd = false;
 try { agd = JSON.parse(localStorage.getItem(NYCKEL) || '{}').full === true; } catch { /* ok */ }
 const spara = () => { try { localStorage.setItem(NYCKEL, JSON.stringify({ full: agd })); } catch { /* ok */ } };
-export const ager = () => agd || window.__jup?.opp === true;
+// Fullversionen kostar $2.99 i App Store och allt ingår (Carl 2026-12-08: «$2.99, allt ingår», priset ändras samma dag).
+// I iPhone-appen (inte Lite) är hela filen därför alltid öppen; köpet finns kvar i butiken men visas aldrig.
+// Webben behåller spärren vid segment 4 (länk till App Store), Lite likaså (länk till fullversionen).
+export const betald = () => { if (LITE) return false; try { return !!window.Capacitor?.isNativePlatform?.(); } catch { return false; } };
+export const ager = () => betald() || agd || window.__jup?.opp === true;
 export const last = (segId) => segId > FREE && !ager();
 
 let pris = null;
@@ -52,7 +56,7 @@ export async function aterstall(tyst = false) {
   } catch { return 'fel'; }
 }
 export function startKop(onChange) {
-  const P = plugg(); if (!P) return;
+  const P = plugg(); if (!P || betald()) return;
   try { P.addListener?.('transactionUpdated', (tx) => { if (bokfor(tx)) onChange?.(); }); } catch { /* ok */ }
   setTimeout(() => { aterstall(true).then(() => onChange?.()).catch(() => {}); }, 2500);
   hamtaPris();
