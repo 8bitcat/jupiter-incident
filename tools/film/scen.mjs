@@ -287,7 +287,7 @@ function klipp(scen, tagningar) {
 }
 
 const arg = process.argv.slice(2), val = (n) => (arg.includes(n) ? arg[arg.indexOf(n) + 1] : '');
-const bara = val('--bara'), bara1 = val('--tagning'), seed = +(val('--seed') || 2011);
+const bara = val('--bara'), bara1 = val('--tagning'), seed = +(val('--seed') || 2011), om = arg.includes('--om');
 const valda = arg.filter((a, i) => !a.startsWith('--') && !(arg[i - 1] || '').startsWith('--'));
 const scener = valda.length ? valda : Object.keys(SCENER);
 const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || tg.namn === bara1);
@@ -304,8 +304,22 @@ if (arg.includes('--tider')) {
   fs.writeFileSync(path.join(ROOT, 'film', 'del', 'tider.json'), JSON.stringify(tider, null, 1));
   console.log('film/del/tider.json:', Object.keys(tider).length, 'repliker'); process.exit(0);
 }
+// --bara stilla: reserv till spelet – startbilden med långsam inzoomning och replikerna (radioljud) → film/del/<namn>.mp4.
+// LTX-filmen skriver över den när tagningen är klar (12-08: segment 1–3 ska ut i dag även om videon inte hinner).
+if (bara === 'stilla') {
+  const SU = path.join(ROOT, 'tools', 'out', 'stilla'); fs.mkdirSync(SU, { recursive: true });
+  for (const tg of tagningar) {
+    if (!om && fs.existsSync(path.join(UT, tg.namn + '-ra.mp4'))) { console.log(tg.namn, 'har riktig film'); continue; }
+    const tl = tidslinje(tg), slut = tl.at(-1).till + 0.6, n = Math.round(slut * 24);
+    const vr = path.join(SU, tg.namn + '-vr.wav'); mix(tl, 'vr', vr, slut);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-loop', '1', '-i', path.join(UT, tg.namn + '.png'), '-i', vr,
+      '-vf', `scale=2048:1152,zoompan=z='1+0.06*on/${n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${n}:s=1024x576:fps=24`,
+      '-frames:v', String(n), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-c:a', 'aac', '-b:a', '128k', path.join(SU, tg.namn + '-ra.mp4')]);
+    execFileSync('node', [path.join(ROOT, 'tools', 'film', 'brus.mjs'), '--mapp', 'stilla', '--spel', tg.namn], { stdio: 'inherit' });
+  }
+  process.exit(0);
+}
 const frigor = () => fetch('http://127.0.0.1:8188/free', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ unload_models: true, free_memory: true }) });
-const om = arg.includes('--om');
 for (const steg of bara ? [bara] : ['bild', 'video']) {
   if (steg === 'video') { await frigor(); await new Promise((r) => setTimeout(r, 5000)); }
   for (const tg of tagningar) {

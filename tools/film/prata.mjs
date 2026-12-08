@@ -90,13 +90,13 @@ async function video(namn, k, seed) {
 }
 // LTX-2: bilden jupiter-prata-<namn>.png + ljudet <wav> (i ComfyUI-input) → bildrutor i tools/out/prata/<namn>-bilder/
 export async function animera(namn, prompt, wav, bilder, seed) {
-  const ckpt = 'ltx-2-19b-dev-fp8.safetensors';
+  // distilled-LoRA:n inbakad (tools/film/baka-lora.py, 12-08): 7,7 GB mindre i RAM och inga lowvram-patchar per steg
+  const ckpt = 'ltx-2-19b-distilled-bakad-fp8.safetensors';
   const g = {
     1: { class_type: 'CheckpointLoaderSimple', inputs: { ckpt_name: ckpt } },
-    2: { class_type: 'LoraLoaderModelOnly', inputs: { model: ['1', 0], lora_name: 'ltx-2-19b-distilled-lora-384.safetensors', strength_model: 1 } },
     // text- och ljuddelen ur egna små filer (utbrutna ur ckpt, 2,9 GB + 0,2 GB): annars läser varje laddare in hela 27 GB-filen
     // i RAM en gång till, och toppen blir 60–90 GB (12-08: datorn fastnade). Bryts ut med tools/film/dela-ckpt.py (safetensors).
-    3: { class_type: 'LTXAVTextEncoderLoader', inputs: { text_encoder: 'gemma_3_12B_it_fp4_mixed.safetensors', ckpt_name: 'ltx-2-19b-text.safetensors', device: 'default' } },
+    3: { class_type: 'LTXAVTextEncoderLoader', inputs: { text_encoder: 'gemma_3_12B_it_fp4_mixed-nvme.safetensors', ckpt_name: 'ltx-2-19b-text.safetensors', device: 'default' } },
     4: { class_type: 'CLIPTextEncode', inputs: { clip: ['3', 0], text: prompt } },
     5: { class_type: 'CLIPTextEncode', inputs: { clip: ['3', 0], text: NEG } },
     6: { class_type: 'LTXVConditioning', inputs: { positive: ['4', 0], negative: ['5', 0], frame_rate: 24 } },
@@ -113,17 +113,17 @@ export async function animera(namn, prompt, wav, bilder, seed) {
     17: { class_type: 'RandomNoise', inputs: { noise_seed: seed } },
     18: { class_type: 'KSamplerSelect', inputs: { sampler_name: 'euler' } },
     19: { class_type: 'ManualSigmas', inputs: { sigmas: '1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0' } },
-    20: { class_type: 'CFGGuider', inputs: { model: ['2', 0], positive: ['6', 0], negative: ['6', 1], cfg: 1 } },
+    20: { class_type: 'CFGGuider', inputs: { model: ['1', 0], positive: ['6', 0], negative: ['6', 1], cfg: 1 } },
     21: { class_type: 'SamplerCustomAdvanced', inputs: { noise: ['17', 0], guider: ['20', 0], sampler: ['18', 0], sigmas: ['19', 0], latent_image: ['16', 0] } },
     22: { class_type: 'LTXVSeparateAVLatent', inputs: { av_latent: ['21', 0] } },
     // steg 2: skala upp ×2 och förfina
-    23: { class_type: 'LatentUpscaleModelLoader', inputs: { model_name: 'ltx-2-spatial-upscaler-x2-1.0.safetensors' } },
+    23: { class_type: 'LatentUpscaleModelLoader', inputs: { model_name: 'ltx-2-spatial-upscaler-x2-nvme.safetensors' } },
     24: { class_type: 'LTXVLatentUpsampler', inputs: { samples: ['22', 0], upscale_model: ['23', 0], vae: ['1', 2] } },
     25: { class_type: 'LTXVImgToVideoInplace', inputs: { vae: ['1', 2], image: ['8', 0], latent: ['24', 0], strength: 1, bypass: false } },
     26: { class_type: 'SetLatentNoiseMask', inputs: { samples: ['22', 1], mask: ['12', 0] } },
     27: { class_type: 'LTXVConcatAVLatent', inputs: { video_latent: ['25', 0], audio_latent: ['26', 0] } },
     28: { class_type: 'LTXVCropGuides', inputs: { positive: ['6', 0], negative: ['6', 1], latent: ['22', 0] } },
-    29: { class_type: 'CFGGuider', inputs: { model: ['2', 0], positive: ['28', 0], negative: ['28', 1], cfg: 1 } },
+    29: { class_type: 'CFGGuider', inputs: { model: ['1', 0], positive: ['28', 0], negative: ['28', 1], cfg: 1 } },
     30: { class_type: 'ManualSigmas', inputs: { sigmas: '0.909375, 0.725, 0.421875, 0.0' } },
     31: { class_type: 'RandomNoise', inputs: { noise_seed: 42 } },
     32: { class_type: 'SamplerCustomAdvanced', inputs: { noise: ['31', 0], guider: ['29', 0], sampler: ['18', 0], sigmas: ['30', 0], latent_image: ['27', 0] } },
