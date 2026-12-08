@@ -26,6 +26,8 @@ const KORT = {
   RUTH: 'Commander Ruth (very short grey-black hair, dark blue flight suit)',
 };
 const SIDA = { left: 'on the left', right: 'on the right', mitt: 'in the middle' };
+// kön i replikerna: med bara namn och sida blandar LTX ihop vem som pratar (radio-4: Theo pratade Mayas replik, Carl 12-08)
+const KON = { TYZ: 'young man', JUN: 'young man', THEO: 'man', MAYA: 'young woman', RUTH: 'woman' };
 
 const RADIO = 'a dim cramped spaceship radio room full of old radio receivers, coiled cables, blinking dials and a glowing green oscilloscope, a round porthole with orange-striped Jupiter outside, filmed by a webcam on the console, livestream';
 const KABIN = 'a cramped 2011 spaceship cabin during a storm of interference, red warning lights flicker, small monitors show a viewer counter with a huge glowing number, velcro panels and cables on the walls, filmed by a webcam, livestream';
@@ -34,11 +36,24 @@ const KOJ = 'a cozy cramped spaceship sleeping bunk area, a small bunk with a fa
 const START = 'a bright cramped 2011 spaceship cabin on launch day, velcro panels, cables, a laptop showing a scrolling livestream chat, the blue Earth visible through a small round window, filmed by a webcam, livestream';
 const LUGN = 'a calm cramped 2011 spaceship cabin far from Earth, soft white light, velcro panels and cables, a laptop showing a livestream chat with a delay timer, filmed by a webcam, livestream';
 const FONSTER = 'a dim spaceship observation window, huge orange-striped Jupiter fills the window and lights the room orange, an old radio receiver with dials on the ledge, filmed by a webcam, livestream';
+const NATT = 'a dark cramped 2011 spaceship cabin during the night shift, lit only by the cold blue glow of a laptop and small red standby lights, velcro panels, cables and a bare riveted metal hull wall, filmed by a webcam, livestream';
+const NATT_MORK = 'an almost completely dark cramped 2011 spaceship cabin at night, only a faint cold blue glow on the face, deep black shadows, a bare riveted metal hull wall, filmed by a webcam, livestream';
+const IO = 'a cramped 2011 spaceship cabin, crew seats with harness straps, small glowing monitors, amber warning lights, through a small round window the yellow volcanic moon Io glows in front of Jupiter, filmed by a webcam, livestream';
+const LOGG = "a dark private commander's cabin on a spaceship late at night, a small desk with an old microphone and one desk lamp, a small round porthole with a tiny distant Jupiter, filmed by a small camera on the desk";
+const COCKPIT = 'a dark spaceship cockpit at night, rows of softly glowing switches and dials, a big black windshield full of stars, an old grey emergency telephone handset on a coiled cord, filmed by a webcam, livestream';
+// röster utan kropp i bild: rösten kommer ur högtalaren eller luren, den som syns lyssnar tyst
+const ROST = {
+  MC: 'a crackling, slightly distorted male voice from Mission Control comes out of the radio speaker on the desk',
+  DISPATCH: "a calm woman's voice comes out of the telephone handset",
+  KESTREL: 'a flat corporate male voice comes out of the radio speaker',
+  HALCYON: 'an eerie whispering voice comes out of the speakers',
+};
 
 // Segment 1–3 hela (Carl 2026-12-08: «först och främst få ut de tre första delarna till våra iOS-appar»).
 // Tagningarna följer replikerna i ordning, så att spelet kan spela upp dem där repliken kommer.
 export const DELAR = {
   1: ['start'], 2: ['kryss-a', 'glad-strumpa', 'kryss-b'], 3: ['radio', 'gral-radio'],
+  13: ['natt'], 4: ['io'], 5: ['logg'], 14: ['samtal'],
 };
 
 export const SCENER = {
@@ -162,11 +177,15 @@ export const SCENER = {
         { vem: 'THEO', fil: 's03-05', satt: 'explaining patiently, a bit smug' }],
     },
     {
+      // en person per tagning: med två i bild pratade Theo Mayas replik och sedan tittade han ner (Carl 12-08)
       namn: 'radio-4', plats: FONSTER,
-      folk: [{ vem: 'MAYA', sida: 'left', pose: 'suddenly frozen, eyes wide, staring at the radio' },
-        { vem: 'THEO', sida: 'right', pose: 'at the radio receiver, shaking his head with a forced smile' }],
-      repliker: [{ vem: 'MAYA', fil: 's03-06', satt: 'frightened whisper, her face going pale, eyes wide' },
-        { vem: 'THEO', fil: 's03-07', satt: 'calm and rational, but a drop of sweat runs down his temple' }],
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'suddenly frozen next to the radio receiver, eyes wide, staring at the radio' }],
+      repliker: [{ vem: 'MAYA', fil: 's03-06', satt: 'frightened whisper, her face going pale, eyes wide' }],
+    },
+    {
+      namn: 'radio-5', plats: FONSTER,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'at the radio receiver, facing the camera, shaking his head with a forced smile' }],
+      repliker: [{ vem: 'THEO', fil: 's03-07', satt: 'calm and rational, looking into the camera, but a drop of sweat runs down his temple' }],
     },
   ],
   // OSAMS: Ruth tror att Theo kör radion ut i sändningen, Theo säger att den inte är på (segment 3)
@@ -200,21 +219,261 @@ export const SCENER = {
       paus: 0.25,
     },
   ],
-  // OROLIGA: räknaren visar sju miljarder plus fem – det räknar dem (segment 4)
-  'oro-raknare': [
+  // SEGMENT 13 – THE KNOCKING: nattsändning, knackningarna följer Tyler längs skrovet (knackarna ligger mellan tagningarna)
+  'natt': [
     {
-      namn: 'oro-raknare-1', plats: KABIN,
-      folk: [{ vem: 'JUN', sida: 'left', pose: 'strapped into a seat, staring at a monitor in his hands' },
-        { vem: 'RUTH', sida: 'right', pose: 'strapped into the seat next to him, turning to look at him' }],
-      repliker: [{ vem: 'JUN', fil: 's04-11', satt: 'quietly, in shock, his face pale, eyes wide and trembling, reading the number' },
-        { vem: 'RUTH', fil: 's04-12', satt: 'very quietly, slowly realising, her face turning grim and frightened' }],
+      namn: 'natt-1', plats: NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'close to the webcam in the dark, whispering, grinning, pointing a thumb over his shoulder' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-00', satt: 'quietly, playful, whispering so he does not wake anyone' }],
     },
     {
-      namn: 'oro-raknare-2', plats: KABIN,
-      folk: [{ vem: 'TYZ', sida: 'left', pose: 'strapped into a seat, leaning toward Jun' },
-        { vem: 'JUN', sida: 'right', pose: 'strapped into a seat, holding a small monitor, looking at Tyler' }],
-      repliker: [{ vem: 'TYZ', fil: 's04-13', satt: 'frightened and confused, sweating, eyes wide, his voice rising' },
-        { vem: 'JUN', fil: 's04-14', satt: 'quietly, terrified, his face pale with dark shadows over his eyes, looking Tyler in the eyes' }],
+      namn: 'natt-2', plats: NATT,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'at a console in the blue laptop light, not looking up, deadpan' }],
+      repliker: [{ vem: 'JUN', fil: 's13-01', satt: 'flat and dry, barely looking at the camera' }],
+    },
+    {
+      namn: 'natt-3', plats: NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'frozen, slowly turning his head toward the metal hull wall' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-02', satt: 'a startled whisper, glancing at the wall' }],
+    },
+    {
+      namn: 'natt-4', plats: NATT,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'at the console, calm, explaining without looking up' }],
+      repliker: [{ vem: 'JUN', fil: 's13-03', satt: 'calm and rational, a little bored' }],
+    },
+    {
+      namn: 'natt-5', plats: NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'staring at the hull wall with wide eyes, pointing at it' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-04', satt: 'tense, low voice, eyes fixed on the wall' }],
+    },
+    {
+      namn: 'natt-6', plats: NATT,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'turning toward the camera, irritated, pointing at the wall' }],
+      repliker: [{ vem: 'JUN', fil: 's13-05', satt: 'sharp and annoyed, explaining slowly' }],
+    },
+    {
+      namn: 'natt-7', plats: NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'raising his fist next to the bare metal hull wall, nervous grin' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-06', satt: 'nervous bravado, half joking' }],
+    },
+    {
+      namn: 'natt-8', plats: NATT,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'half rising from his seat, face pale in the blue light' }],
+      repliker: [{ vem: 'JUN', fil: 's13-07', satt: 'quiet and urgent, a warning' }],
+    },
+    {
+      namn: 'natt-9', plats: NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'with his ear and his fist against the metal hull wall, holding his breath' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-08', satt: 'a tense whisper' }],
+    },
+    {
+      namn: 'natt-10', plats: NATT_MORK,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'backing slowly along the hull wall, terrified, eyes following something behind the wall' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-09', satt: 'panicking, breathless, voice shaking' }],
+    },
+    {
+      namn: 'natt-11', plats: NATT_MORK,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'lit from below by a small monitor showing a dark empty view of the hull, sweat on his forehead' }],
+      repliker: [{ vem: 'JUN', fil: 's13-10', satt: 'trying to stay calm but his voice trembles' }],
+    },
+    {
+      namn: 'natt-12', plats: NATT_MORK,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'pressed against the wall, staring into the camera, terrified' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-11', satt: 'a frightened whisper' }],
+    },
+    {
+      namn: 'natt-13', plats: NATT_MORK,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'in a doorway in a grey t-shirt, sleepy and angry, one hand on the door frame' }],
+      repliker: [{ vem: 'RUTH', fil: 's13-12', satt: 'stern, sleepy and irritated' }],
+    },
+    {
+      namn: 'natt-14', plats: NATT_MORK,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'turning toward the door, forcing a calm face' }],
+      repliker: [{ vem: 'JUN', fil: 's13-13', satt: 'lying calmly, too quickly' }],
+    },
+    {
+      namn: 'natt-15', plats: NATT_MORK,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'staring at the wall at the end of the cabin, face drained of colour, whispering' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-14', satt: 'barely a whisper, horrified' }],
+    },
+  ],
+  // SEGMENT 4 – IO FLUX TUBE: räknaren skenar, sju miljarder plus fem
+  'io': [
+    {
+      namn: 'io-1', plats: IO,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'pulling her harness straps tight, commanding' }],
+      repliker: [{ vem: 'RUTH', fil: 's04-00', satt: 'firm and commanding, professional' }],
+    },
+    {
+      namn: 'io-2', plats: IO,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'strapped into his seat, pointing at Io in the window, thrilled' }],
+      repliker: [{ vem: 'THEO', fil: 's04-01', satt: 'thrilled and nerdy, grinning' }],
+    },
+    {
+      namn: 'io-3', plats: IO,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'strapped in, frowning at a small monitor in his hands' }],
+      repliker: [{ vem: 'JUN', fil: 's04-02', satt: 'puzzled, frowning at the monitor' }],
+    },
+    {
+      namn: 'io-4', plats: IO,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'strapped in, leaning toward Jun off screen' }],
+      repliker: [{ vem: 'TYZ', fil: 's04-03', satt: 'curious, a little worried' }],
+    },
+    {
+      namn: 'io-5', plats: IO,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'staring at the small monitor, eyes widening more and more' }],
+      repliker: [{ vem: 'JUN', fil: 's04-04', satt: 'reading numbers, surprised' },
+        { vem: 'JUN', fil: 's04-05', satt: 'faster, alarmed' },
+        { vem: 'JUN', fil: 's04-06', satt: 'stunned' }],
+      paus: 0.5,
+    },
+    {
+      namn: 'io-6', plats: IO,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'looking up from the monitor at the camera, confused' }],
+      repliker: [{ vem: 'JUN', fil: 's04-07', satt: 'confused and uneasy, reading a message' }],
+    },
+    {
+      namn: 'io-7', plats: KABIN,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'gripping her seat, red warning light on her face' }],
+      repliker: [{ vem: 'RUTH', fil: 's04-08', satt: 'sharp and loud, bracing' }],
+    },
+    {
+      namn: 'io-8', plats: KABIN,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'his pale face lit from below by the monitor, frozen' }],
+      repliker: [{ vem: 'JUN', fil: 's04-09', satt: 'quietly, in shock' }],
+    },
+    {
+      namn: 'io-9', plats: KABIN,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'sweating in the flickering red light, eyes wide' }],
+      repliker: [{ vem: 'TYZ', fil: 's04-10', satt: 'stunned, voice cracking' }],
+    },
+    {
+      namn: 'io-10', plats: KABIN,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'staring at the monitor, trembling' }],
+      repliker: [{ vem: 'JUN', fil: 's04-11', satt: 'quietly, in shock, reading the number' }],
+    },
+    {
+      namn: 'io-11', plats: KABIN,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'turning slowly toward the camera, her face turning grim' }],
+      repliker: [{ vem: 'RUTH', fil: 's04-12', satt: 'very quietly, slowly realising' }],
+    },
+    {
+      namn: 'io-12', plats: KABIN,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'frightened, sweating, his voice rising' }],
+      repliker: [{ vem: 'TYZ', fil: 's04-13', satt: 'frightened and confused' }],
+    },
+    {
+      namn: 'io-13', plats: KABIN,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'looking straight into the camera, terrified, dark shadows over his eyes' }],
+      repliker: [{ vem: 'JUN', fil: 's04-14', satt: 'quietly, terrified' }],
+    },
+  ],
+  // SEGMENT 5 – COMMANDER'S LOG: Ruth ensam vid mikrofonen, Mission Control svarar för tidigt
+  'logg': [
+    {
+      namn: 'logg-1', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'leaning toward the desk microphone, tired, dark circles under her eyes' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-00', satt: 'quiet and formal' },
+        { vem: 'RUTH', fil: 's05-01', satt: 'tired and tense, reporting facts' }],
+    },
+    {
+      namn: 'logg-2', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'rubbing her forehead at the desk' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-02', satt: 'quietly, unsettled' }],
+    },
+    {
+      namn: 'logg-3', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'listening to the radio speaker on her desk, her face hardening' }],
+      repliker: [{ vem: 'MC', fil: 's05-03', satt: '' },
+        { vem: 'RUTH', fil: 's05-04', satt: 'cold and quiet, to herself' }],
+      lyssnar: 'Ruth slowly looks at the speaker',
+    },
+    {
+      namn: 'logg-4', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the desk microphone, staring at nothing' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-05', satt: 'worried, matter-of-fact' },
+        { vem: 'RUTH', fil: 's05-06', satt: 'quietly, sad' }],
+    },
+    {
+      namn: 'logg-5', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the desk microphone, glancing at the dark porthole' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-07', satt: 'tense and low, counting on her fingers' }],
+    },
+    {
+      namn: 'logg-6', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the desk microphone, bitter' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-08', satt: 'bitter and dry' }],
+    },
+    {
+      namn: 'logg-7', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'leaning close to the microphone, deadly serious' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-09', satt: 'slow and serious, for the record' }],
+    },
+    {
+      namn: 'logg-8', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'staring at the screen of her laptop, frozen, the glow on her face' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-10', satt: 'startled, suspicious' }],
+    },
+    {
+      namn: 'logg-9', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'pushing back from the desk, horrified, a hand over her mouth' }],
+      repliker: [{ vem: 'RUTH', fil: 's05-11', satt: 'a horrified whisper' }],
+    },
+  ],
+  // SEGMENT 14 – THE CALL: Tyler ringer 911 från cockpit, rösten i luren blir hans mamma
+  'samtal': [
+    {
+      namn: 'samtal-1', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'sitting alone in the dark cockpit, close to the webcam, nervous and determined' }],
+      repliker: [{ vem: 'TYZ', fil: 's14-00', satt: 'nervous, quick, determined' },
+        { vem: 'TYZ', fil: 's14-01', satt: 'explaining, pointing at the telephone handset' }],
+    },
+    {
+      namn: 'samtal-2', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'lifting the telephone handset and dialling' }],
+      repliker: [{ vem: 'TYZ', fil: 's14-02', satt: 'bitter laugh, then serious' }],
+    },
+    {
+      namn: 'samtal-3', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'holding the telephone handset to his ear, waiting' }],
+      repliker: [{ vem: 'TYZ', fil: 's14-03', satt: 'calm, a little resigned' }],
+    },
+    {
+      namn: 'samtal-4', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'frozen with the telephone handset at his ear, eyes wide' }],
+      repliker: [{ vem: 'DISPATCH', fil: 's14-04', satt: '' },
+        { vem: 'TYZ', fil: 's14-05', satt: 'shocked, stammering, then explaining quickly' }],
+    },
+    {
+      namn: 'samtal-5', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'with the telephone handset at his ear, confused' }],
+      repliker: [{ vem: 'DISPATCH', fil: 's14-06', satt: '' },
+        { vem: 'TYZ', fil: 's14-07', satt: 'urgent and scared' }],
+    },
+    {
+      namn: 'samtal-6', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'with the telephone handset at his ear, the colour draining from his face' }],
+      repliker: [{ vem: 'DISPATCH', fil: 's14-08', satt: '' },
+        { vem: 'TYZ', fil: 's14-09', satt: 'confused, a whisper' },
+        { vem: 'DISPATCH', fil: 's14-10', satt: '' }],
+    },
+    {
+      namn: 'samtal-7', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'with the telephone handset at his ear, slowly turning to look at the dark cockpit door' }],
+      repliker: [{ vem: 'DISPATCH', fil: 's14-11', satt: '' },
+        { vem: 'TYZ', fil: 's14-12', satt: 'scared and angry' }],
+    },
+    {
+      namn: 'samtal-8', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'with the telephone handset at his ear, tears in his eyes, trembling' }],
+      repliker: [{ vem: 'DISPATCH', fil: 's14-13', satt: '' },
+        { vem: 'TYZ', fil: 's14-14', satt: 'a small broken voice' },
+        { vem: 'DISPATCH', fil: 's14-15', satt: '' }],
+    },
+    {
+      namn: 'samtal-9', plats: COCKPIT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'the telephone handset hanging on its cord, shaking, staring into the webcam' }],
+      repliker: [{ vem: 'TYZ', fil: 's14-16', satt: 'panicking, breathless, almost crying' }],
     },
   ],
   // VÄNNER: Maya retas om strumpan, Tyler skäms (segment 2)
@@ -237,13 +496,21 @@ function stillText(tg) {
   return `${STIL}. A medium shot of exactly ${tg.folk.length} people in ${tg.plats}: ${folk}. They are turned toward each other in three-quarter view, all faces clearly visible and the same size, mouths closed, eyes open`;
 }
 
+// Repliken står aldrig ordagrant i prompten: då ritar LTX den som text i bilden (pratbubblor i start-2/kryss-6,
+// undertexter i kryss-4 även med «no subtitles», Carl 12-08). Ljudet styr läpparna; prompten säger bara hur länge.
+const ord = (fil) => { const n = TEXT[fil].split(/\s+/).length; return n <= 4 ? 'a few short words' : n <= 10 ? 'one short sentence' : 'a couple of sentences'; };
 function videoText(tg) {
   if (tg.delad) { const [a, b] = tg.folk; const [r1, r2] = tg.repliker;
-    return `${STIL}. ${DELAD}, the lightning flickers and crackles. Left half: extreme close-up of ${KORT[a.vem]} in red light. Right half: extreme close-up of ${KORT[b.vem]} in blue light. First ${NAMN[r1.vem]}, on the left, speaks ${r1.satt} and says: "${TEXT[r1.fil]}" Then ${NAMN[r2.vem]}, on the right, answers ${r2.satt}: "${TEXT[r2.fil]}" Only the person who is speaking moves their lips, in sync with every word; the other glares back silently with mouth closed. Their hair and the sparks move in the glow. Static camera.`; }
+    return `${STIL}. ${DELAD}, the lightning flickers and crackles. Left half: extreme close-up of ${KORT[a.vem]} in red light. Right half: extreme close-up of ${KORT[b.vem]} in blue light. First ${NAMN[r1.vem]}, on the left, speaks ${r1.satt}. Then ${NAMN[r2.vem]}, on the right, answers ${r2.satt}. Only the person who is speaking moves their lips, in sync with every word; the other glares back silently with mouth closed. Their hair and the sparks move in the glow. Static camera.`; }
   const vem = tg.folk.map((f) => `${tg.folk.length > 1 ? SIDA[f.sida].replace(/^on/, 'On') + ' is ' : ''}${KORT[f.vem]}`).join('. ');
-  const sida = (v) => tg.folk.length > 1 ? `, ${SIDA[tg.folk.find((f) => f.vem === v).sida]},` : '';
-  const rep = tg.repliker.map((r, i) => `${i === 0 ? 'First' : i === tg.repliker.length - 1 ? 'Finally' : 'Then'} ${NAMN[r.vem]}${sida(r.vem)} speaks ${r.satt} and says: "${TEXT[r.fil]}"`).join(' ');
-  const lyssn = tg.folk.length > 1 ? ' Only the person who is speaking moves their lips, in sync with every word; whoever is listening keeps their mouth closed and reacts with their eyes and face, and they look at each other.' : ' Lips and jaw move clearly in sync with every word.';
+  const fler = tg.folk.length > 1, sida = (v) => SIDA[tg.folk.find((f) => f.vem === v).sida];
+  const talare = (v) => fler ? `the ${KON[v]} ${sida(v)}, ${NAMN[v]},` : NAMN[v];
+  const tyst = (v) => fler ? ` While ${NAMN[v]} talks, ${tg.folk.filter((f) => f.vem !== v).map((f) => `the ${KON[f.vem]} ${SIDA[f.sida]}`).join(' and ')} keeps the mouth completely shut.` : '';
+  const syns = tg.folk.map((f) => NAMN[f.vem]).join(' and ');
+  const rep = tg.repliker.map((r, i) => `${i === 0 ? 'First' : i === tg.repliker.length - 1 ? 'Finally' : 'Then'} ` + (ROST[r.vem]
+    ? `${ROST[r.vem]}, ${ord(r.fil)}; ${syns} only listens, mouth completely shut.`
+    : `${talare(r.vem)} speaks ${r.satt}, ${ord(r.fil)}.${tyst(r.vem)}`)).join(' ');
+  const lyssn = fler ? ' Only the person who is speaking moves their lips, in sync with every word; whoever is listening keeps their mouth closed and reacts with their eyes and face, and they look at each other.' : tg.repliker.some((r) => ROST[r.vem]) ? ` ${NAMN[tg.folk[0].vem]} moves the lips only while speaking, in sync with every word, and keeps the mouth shut while the voice speaks.` : ' Lips and jaw move clearly in sync with every word.';
   return `${STIL}. ${tg.plats}. ${vem}. ${rep}${lyssn}${tg.lyssnar ? ' ' + tg.lyssnar + '.' : ''} Natural blinking, small head and body movements. Static camera.`;
 }
 
@@ -290,13 +557,14 @@ const arg = process.argv.slice(2), val = (n) => (arg.includes(n) ? arg[arg.index
 const bara = val('--bara'), bara1 = val('--tagning'), seed = +(val('--seed') || 2011), om = arg.includes('--om');
 const valda = arg.filter((a, i) => !a.startsWith('--') && !(arg[i - 1] || '').startsWith('--'));
 const scener = valda.length ? valda : Object.keys(SCENER);
-const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || tg.namn === bara1);
+const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || bara1.split(',').includes(tg.namn));
 // Först alla stillbilder, sedan bildmodellen ur minnet, sedan videon. Annars ligger Z-Image och LTX-2 i RAM samtidigt
 // (≈ 40 GB) och datorn börjar swappa (12-07: LTX-2 laddade i 50 min utan att räkna).
 // --tider: film/del/tider.json åt spelet – för varje replik (sNN-MM) vilken tagning den ligger i och när den hörs
 if (arg.includes('--tider')) {
   const tider = {};
   for (const delar of Object.values(DELAR)) for (const sc of delar) for (const tg of SCENER[sc]) {
+    if (!fs.existsSync(path.join(ROOT, 'film', 'del', tg.namn + '.mp4'))) continue;
     const tl = tidslinje(tg), slut = tl.at(-1).till + 0.6;
     tl.forEach((r, i) => { tider[r.fil] = { film: tg.namn, fran: +r.fran.toFixed(2), till: +r.till.toFixed(2), forst: i === 0, sist: i === tl.length - 1, slut: +slut.toFixed(2) }; });
   }
@@ -325,6 +593,7 @@ for (const steg of bara ? [bara] : ['bild', 'video']) {
   for (const tg of tagningar) {
     // en tagning som redan är klar hoppas över (minnesvakten kan ha stoppat körningen halvvägs); --om gör om den
     if (steg === 'video' && !om && fs.existsSync(path.join(UT, tg.namn + '-ra.mp4'))) { console.log(tg.namn, 'finns redan'); continue; }
+    if (steg === 'bild' && !om && fs.existsSync(path.join(UT, tg.namn + '.png'))) { console.log(tg.namn, 'bild finns redan'); continue; }
     const t0 = Date.now(); await tagning(tg, steg, seed); console.log(tg.namn, steg, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
     // klar tagning → spelets version med brus direkt (film/del/<namn>.mp4)
     if (steg === 'video') execFileSync('node', [path.join(ROOT, 'tools', 'film', 'brus.mjs'), '--mapp', 'prata', '--spel', tg.namn], { stdio: 'inherit' });
