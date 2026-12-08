@@ -294,5 +294,125 @@
   "forst": false,
   "sist": true,
   "slut": 5.85
+ },
+ "s13-00": {
+  "film": "natt-1",
+  "fran": 0.3,
+  "till": 6.28,
+  "forst": true,
+  "sist": true,
+  "slut": 6.88
+ },
+ "s13-01": {
+  "film": "natt-2",
+  "fran": 0.3,
+  "till": 3.07,
+  "forst": true,
+  "sist": true,
+  "slut": 3.67
+ },
+ "s13-02": {
+  "film": "natt-3",
+  "fran": 0.3,
+  "till": 1.12,
+  "forst": true,
+  "sist": true,
+  "slut": 1.72
+ },
+ "s13-03": {
+  "film": "natt-4",
+  "fran": 0.3,
+  "till": 3.79,
+  "forst": true,
+  "sist": true,
+  "slut": 4.39
+ },
+ "s13-04": {
+  "film": "natt-5",
+  "fran": 0.3,
+  "till": 3.07,
+  "forst": true,
+  "sist": true,
+  "slut": 3.67
+ },
+ "s13-05": {
+  "film": "natt-6",
+  "fran": 0.3,
+  "till": 6.37,
+  "forst": true,
+  "sist": true,
+  "slut": 6.97
+ },
+ "s13-06": {
+  "film": "natt-7",
+  "fran": 0.3,
+  "till": 3.26,
+  "forst": true,
+  "sist": true,
+  "slut": 3.86
+ },
+ "s13-07": {
+  "film": "natt-8",
+  "fran": 0.3,
+  "till": 1.92,
+  "forst": true,
+  "sist": true,
+  "slut": 2.52
+ },
+ "s13-08": {
+  "film": "natt-9",
+  "fran": 0.3,
+  "till": 1,
+  "forst": true,
+  "sist": true,
+  "slut": 1.6
+ },
+ "s13-09": {
+  "film": "natt-10",
+  "fran": 0.3,
+  "till": 4.11,
+  "forst": true,
+  "sist": true,
+  "slut": 4.71
+ },
+ "s13-10": {
+  "film": "natt-11",
+  "fran": 0.3,
+  "till": 7.54,
+  "forst": true,
+  "sist": true,
+  "slut": 8.14
+ },
+ "s13-11": {
+  "film": "natt-12",
+  "fran": 0.3,
+  "till": 1.74,
+  "forst": true,
+  "sist": true,
+  "slut": 2.34
+ },
+ "s13-12": {
+  "film": "natt-13",
+  "fran": 0.3,
+  "till": 3.27,
+  "forst": true,
+  "sist": true,
+  "slut": 3.87
+ },
+ "s13-13": {
+  "film": "natt-14",
+  "fran": 0.3,
+  "till": 3.13,
+  "forst": true,
+  "sist": true,
+  "slut": 3.73
+ },
+ "s13-14": {
+  "film": "natt-15",
+  "fran": 0.3,
+  "till": 1.82,
+  "forst": true,
+  "sist": true,
+  "slut": 2.42
  }
 }
