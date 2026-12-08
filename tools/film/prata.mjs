@@ -58,7 +58,7 @@ async function bild(namn, k, seed) {
   return ritaBild(namn, `${STIL}. ${FIGURER[k.vem]}, ${k.plats}. Head and shoulders, facing the camera, mouth closed, eyes open`, seed);
 }
 // Z-Image: en bild ur en färdig text → tools/out/prata/<namn>.png + ComfyUI-input jupiter-prata-<namn>.png
-export async function ritaBild(namn, text, seed) {
+export async function ritaBild(namn, text, seed, w = W, h = H) {
   const g = {
     1: { class_type: 'UNETLoader', inputs: { unet_name: 'z_image_turbo_bf16.safetensors', weight_dtype: 'fp8_e4m3fn' } },
     3: { class_type: 'ModelSamplingAuraFlow', inputs: { model: ['1', 0], shift: 3 } },
@@ -66,7 +66,7 @@ export async function ritaBild(namn, text, seed) {
     5: { class_type: 'VAELoader', inputs: { vae_name: 'ae.safetensors' } },
     6: { class_type: 'CLIPTextEncode', inputs: { clip: ['4', 0], text } },
     7: { class_type: 'ConditioningZeroOut', inputs: { conditioning: ['6', 0] } },
-    8: { class_type: 'EmptySD3LatentImage', inputs: { width: W, height: H, batch_size: 1 } },
+    8: { class_type: 'EmptySD3LatentImage', inputs: { width: w, height: h, batch_size: 1 } },
     9: { class_type: 'KSampler', inputs: { model: ['3', 0], positive: ['6', 0], negative: ['7', 0], latent_image: ['8', 0], seed, steps: 8, cfg: 1, sampler_name: 'res_multistep', scheduler: 'simple', denoise: 1 } },
     10: { class_type: 'VAEDecode', inputs: { samples: ['9', 0], vae: ['5', 0] } },
     11: { class_type: 'SaveImage', inputs: { images: ['10', 0], filename_prefix: 'jupiter/prata-' + namn } },
@@ -89,7 +89,7 @@ async function video(namn, k, seed) {
     '-af', 'adelay=300|300,apad', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-c:a', 'aac', '-b:a', '128k', path.join(UT, namn + '-ra.mp4')]);
 }
 // LTX-2: bilden jupiter-prata-<namn>.png + ljudet <wav> (i ComfyUI-input) → bildrutor i tools/out/prata/<namn>-bilder/
-export async function animera(namn, prompt, wav, bilder, seed) {
+export async function animera(namn, prompt, wav, bilder, seed, w = W, h = H) {
   // distilled-LoRA:n inbakad (tools/film/baka-lora.py, 12-08): 7,7 GB mindre i RAM och inga lowvram-patchar per steg
   const ckpt = 'ltx-2-19b-distilled-bakad-fp8.safetensors';
   const g = {
@@ -105,9 +105,9 @@ export async function animera(namn, prompt, wav, bilder, seed) {
     9: { class_type: 'LTXVAudioVAELoader', inputs: { ckpt_name: 'ltx-2-19b-ljud.safetensors' } },
     10: { class_type: 'LoadAudio', inputs: { audio: wav } },
     11: { class_type: 'LTXVAudioVAEEncode', inputs: { audio: ['10', 0], audio_vae: ['9', 0] } },
-    12: { class_type: 'SolidMask', inputs: { value: 0, width: W, height: H } },
+    12: { class_type: 'SolidMask', inputs: { value: 0, width: w, height: h } },
     13: { class_type: 'SetLatentNoiseMask', inputs: { samples: ['11', 0], mask: ['12', 0] } },
-    14: { class_type: 'EmptyLTXVLatentVideo', inputs: { width: W / 2, height: H / 2, length: bilder, batch_size: 1 } },
+    14: { class_type: 'EmptyLTXVLatentVideo', inputs: { width: w / 2, height: h / 2, length: bilder, batch_size: 1 } },
     15: { class_type: 'LTXVImgToVideoInplace', inputs: { vae: ['1', 2], image: ['8', 0], latent: ['14', 0], strength: 1, bypass: false } },
     16: { class_type: 'LTXVConcatAVLatent', inputs: { video_latent: ['15', 0], audio_latent: ['13', 0] } },
     17: { class_type: 'RandomNoise', inputs: { noise_seed: seed } },
@@ -128,7 +128,7 @@ export async function animera(namn, prompt, wav, bilder, seed) {
     31: { class_type: 'RandomNoise', inputs: { noise_seed: 42 } },
     32: { class_type: 'SamplerCustomAdvanced', inputs: { noise: ['31', 0], guider: ['29', 0], sampler: ['18', 0], sigmas: ['30', 0], latent_image: ['27', 0] } },
     33: { class_type: 'LTXVSeparateAVLatent', inputs: { av_latent: ['32', 0] } },
-    34: { class_type: 'VAEDecodeTiled', inputs: { samples: ['33', 0], vae: ['1', 2], tile_size: 768, overlap: 64, temporal_size: 4096, temporal_overlap: 4 } },
+    34: { class_type: 'VAEDecodeTiled', inputs: { samples: ['33', 0], vae: ['1', 2], tile_size: 512, overlap: 64, temporal_size: 64, temporal_overlap: 8 } },
     35: { class_type: 'SaveImage', inputs: { images: ['34', 0], filename_prefix: 'jupiter/prata-' + namn + '-v' } },
   };
   const ims = await kor(g, namn);
