@@ -236,16 +236,16 @@
   "fran": 0.3,
   "till": 1.74,
   "forst": true,
-  "sist": false,
-  "slut": 12.25
+  "sist": true,
+  "slut": 2.34
  },
  "s03-07": {
-  "film": "radio-4",
-  "fran": 2.09,
-  "till": 11.65,
-  "forst": false,
+  "film": "radio-5",
+  "fran": 0.3,
+  "till": 9.85,
+  "forst": true,
   "sist": true,
-  "slut": 12.25
+  "slut": 10.45
  },
  "s03-08": {
   "film": "gral-radio-1",
