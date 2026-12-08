@@ -11,6 +11,8 @@ for (const f of ['index.html', 'css', 'js', 'audio']) {
   if (!fs.existsSync(path.join(ROOT, f))) throw new Error(`saknas i spelet: ${f}`);
   fs.cpSync(path.join(ROOT, f), path.join(WWW, f), { recursive: true });
 }
+// animefilmerna till segmenten (tools/film/scen.mjs → brus.mjs --spel): bara film/del, inte de gamla provfilmerna
+if (fs.existsSync(path.join(ROOT, 'film', 'del'))) fs.cpSync(path.join(ROOT, 'film', 'del'), path.join(WWW, 'film', 'del'), { recursive: true });
 // Lite-appen (APPVARIANT=lite, codemagic-workflowen ios-lite): samma spel, LITE = true
 if (process.env.APPVARIANT === 'lite') fs.writeFileSync(path.join(WWW, 'js', 'variant.js'), 'export const LITE = true;' + String.fromCharCode(10));
 const html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');

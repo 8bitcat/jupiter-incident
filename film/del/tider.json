@@ -1,0 +1,298 @@
+{
+ "s01-00": {
+  "film": "start-1",
+  "fran": 0.3,
+  "till": 3.25,
+  "forst": true,
+  "sist": false,
+  "slut": 12.4
+ },
+ "s01-01": {
+  "film": "start-1",
+  "fran": 3.6,
+  "till": 11.8,
+  "forst": false,
+  "sist": true,
+  "slut": 12.4
+ },
+ "s01-02": {
+  "film": "start-2",
+  "fran": 0.3,
+  "till": 7,
+  "forst": true,
+  "sist": true,
+  "slut": 7.6
+ },
+ "s01-03": {
+  "film": "start-3",
+  "fran": 0.3,
+  "till": 5.16,
+  "forst": true,
+  "sist": false,
+  "slut": 14.51
+ },
+ "s01-04": {
+  "film": "start-3",
+  "fran": 5.66,
+  "till": 13.91,
+  "forst": false,
+  "sist": true,
+  "slut": 14.51
+ },
+ "s01-05": {
+  "film": "start-4",
+  "fran": 0.3,
+  "till": 3.78,
+  "forst": true,
+  "sist": true,
+  "slut": 4.38
+ },
+ "s01-06": {
+  "film": "start-5",
+  "fran": 0.3,
+  "till": 5.99,
+  "forst": true,
+  "sist": false,
+  "slut": 12.3
+ },
+ "s01-07": {
+  "film": "start-5",
+  "fran": 6.49,
+  "till": 11.7,
+  "forst": false,
+  "sist": true,
+  "slut": 12.3
+ },
+ "s01-08": {
+  "film": "start-6",
+  "fran": 0.3,
+  "till": 4.83,
+  "forst": true,
+  "sist": true,
+  "slut": 5.43
+ },
+ "s02-00": {
+  "film": "kryss-1",
+  "fran": 0.3,
+  "till": 5.94,
+  "forst": true,
+  "sist": true,
+  "slut": 6.54
+ },
+ "s02-01": {
+  "film": "kryss-2",
+  "fran": 0.3,
+  "till": 10.15,
+  "forst": true,
+  "sist": true,
+  "slut": 10.75
+ },
+ "s02-02": {
+  "film": "glad-strumpa-1",
+  "fran": 0.3,
+  "till": 5.7,
+  "forst": true,
+  "sist": true,
+  "slut": 6.3
+ },
+ "s02-03": {
+  "film": "kryss-3",
+  "fran": 0.3,
+  "till": 5.73,
+  "forst": true,
+  "sist": false,
+  "slut": 11.23
+ },
+ "s02-04": {
+  "film": "kryss-3",
+  "fran": 6.08,
+  "till": 10.63,
+  "forst": false,
+  "sist": true,
+  "slut": 11.23
+ },
+ "s02-05": {
+  "film": "kryss-4",
+  "fran": 0.3,
+  "till": 4.08,
+  "forst": true,
+  "sist": false,
+  "slut": 8.79
+ },
+ "s02-06": {
+  "film": "kryss-4",
+  "fran": 4.43,
+  "till": 8.19,
+  "forst": false,
+  "sist": true,
+  "slut": 8.79
+ },
+ "s02-07": {
+  "film": "kryss-5",
+  "fran": 0.3,
+  "till": 1.09,
+  "forst": true,
+  "sist": false,
+  "slut": 6.33
+ },
+ "s02-08": {
+  "film": "kryss-5",
+  "fran": 1.39,
+  "till": 2.56,
+  "forst": false,
+  "sist": false,
+  "slut": 6.33
+ },
+ "s02-09": {
+  "film": "kryss-5",
+  "fran": 2.86,
+  "till": 5.73,
+  "forst": false,
+  "sist": true,
+  "slut": 6.33
+ },
+ "s02-10": {
+  "film": "kryss-6",
+  "fran": 0.3,
+  "till": 2.84,
+  "forst": true,
+  "sist": false,
+  "slut": 7.69
+ },
+ "s02-11": {
+  "film": "kryss-6",
+  "fran": 3.19,
+  "till": 7.09,
+  "forst": false,
+  "sist": true,
+  "slut": 7.69
+ },
+ "s02-12": {
+  "film": "kryss-7",
+  "fran": 0.3,
+  "till": 5.3,
+  "forst": true,
+  "sist": false,
+  "slut": 9.86
+ },
+ "s02-13": {
+  "film": "kryss-7",
+  "fran": 5.65,
+  "till": 9.26,
+  "forst": false,
+  "sist": true,
+  "slut": 9.86
+ },
+ "s03-00": {
+  "film": "radio-1",
+  "fran": 0.3,
+  "till": 8.68,
+  "forst": true,
+  "sist": false,
+  "slut": 12.08
+ },
+ "s03-01": {
+  "film": "radio-1",
+  "fran": 9.03,
+  "till": 11.48,
+  "forst": false,
+  "sist": true,
+  "slut": 12.08
+ },
+ "s03-02": {
+  "film": "radio-2",
+  "fran": 0.3,
+  "till": 2.93,
+  "forst": true,
+  "sist": false,
+  "slut": 13.12
+ },
+ "s03-03": {
+  "film": "radio-2",
+  "fran": 3.28,
+  "till": 12.52,
+  "forst": false,
+  "sist": true,
+  "slut": 13.12
+ },
+ "s03-04": {
+  "film": "radio-3",
+  "fran": 0.3,
+  "till": 2.54,
+  "forst": true,
+  "sist": false,
+  "slut": 10.74
+ },
+ "s03-05": {
+  "film": "radio-3",
+  "fran": 2.89,
+  "till": 10.14,
+  "forst": false,
+  "sist": true,
+  "slut": 10.74
+ },
+ "s03-06": {
+  "film": "radio-4",
+  "fran": 0.3,
+  "till": 1.74,
+  "forst": true,
+  "sist": false,
+  "slut": 12.25
+ },
+ "s03-07": {
+  "film": "radio-4",
+  "fran": 2.09,
+  "till": 11.65,
+  "forst": false,
+  "sist": true,
+  "slut": 12.25
+ },
+ "s03-08": {
+  "film": "gral-radio-1",
+  "fran": 0.3,
+  "till": 3.58,
+  "forst": true,
+  "sist": false,
+  "slut": 6.34
+ },
+ "s03-09": {
+  "film": "gral-radio-1",
+  "fran": 3.93,
+  "till": 5.74,
+  "forst": false,
+  "sist": true,
+  "slut": 6.34
+ },
+ "s03-10": {
+  "film": "gral-radio-2",
+  "fran": 0.3,
+  "till": 6.13,
+  "forst": true,
+  "sist": true,
+  "slut": 6.73
+ },
+ "s03-11": {
+  "film": "gral-radio-3",
+  "fran": 0.3,
+  "till": 2.19,
+  "forst": true,
+  "sist": true,
+  "slut": 2.79
+ },
+ "s03-12": {
+  "film": "gral-radio-4",
+  "fran": 0.3,
+  "till": 3.98,
+  "forst": true,
+  "sist": false,
+  "slut": 5.85
+ },
+ "s03-13": {
+  "film": "gral-radio-4",
+  "fran": 4.23,
+  "till": 5.25,
+  "forst": false,
+  "sist": true,
+  "slut": 5.85
+ }
+}

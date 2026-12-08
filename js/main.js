@@ -461,19 +461,47 @@ async function speak(s, idx, e) {
   return any;
 }
 
+// Animefilmerna (Carl 12-08: «de tre första delarna till våra iOS-appar»): film/del/tider.json säger för varje replik
+// vilken tagning den ligger i och när den hörs. Finns tagningen spelas den ovanpå bilden med rösterna i, annars som förut.
+let tider = null;
+const hamtaTider = () => tider || (tider = fetch('film/del/tider.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+function startaFilm(v, namn) {
+  return new Promise((r) => {
+    let klar = false; const fin = (ok) => { if (!klar) { klar = true; clearTimeout(tm); v.oncanplay = v.onerror = null; r(ok); } };
+    const tm = setTimeout(() => fin(false), 5000);
+    v.oncanplay = () => fin(true); v.onerror = () => fin(false);
+    v.src = `film/del/${namn}.mp4`; v.load();
+  }).then((ok) => (ok ? v.play().then(() => true, () => false) : false));
+}
+// väntar tills filmen nått tiden t (eller tagit slut); ett tryck hoppar fram till t
+function filmTill(v, t, my) {
+  return new Promise((r) => {
+    const fin = () => { clearInterval(iv); r(); };
+    const iv = setInterval(() => { if (my !== runId || v.ended || v.paused || v.currentTime >= t) fin(); }, 60);
+    skipNow = () => { try { v.currentTime = Math.min(t, v.duration || t); } catch { /* */ } fin(); };
+  });
+}
+
 async function play(s) {
   const my = ++runId; A.setMusic(0);
   ov.hidden = false;
   ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(pos(s))} · ${esc(t(s.title))}</span><button class="x">✕</button></div>
-    <div class="feedwrap"><canvas></canvas><div class="caption"></div></div>
+    <div class="feedwrap"><canvas></canvas><video class="film" playsinline webkit-playsinline preload="auto" hidden></video><div class="caption"></div></div>
     <div class="chat-h">${esc(s.kind === 'stream' ? t('LIVE CHAT · REPLAY') : s.kind === 'cctv' ? t('CHAT · (CAMERA HAS NO CHAT)') : t('CHANNEL'))}<span class="skiphint">${esc(t('TAP VIDEO TO SKIP'))} ›</span></div><div class="chat"></div>`;
-  const cv = $('canvas', ov), cap = $('.caption', ov), chat = $('.chat', ov);
+  const cv = $('canvas', ov), cap = $('.caption', ov), chat = $('.chat', ov), film = $('video.film', ov);
+  const tid = await hamtaTider(); let filmNu = '';  // tagningen som spelas just nu
+  const filmAv = () => { film.pause(); film.hidden = true; film.removeAttribute('src'); filmNu = ''; };
+  // medan en tagning spelas får chatten mellan replikerna inte hålla emot: väntan kortas så nästa replik hinner fram i tid
+  const vila = (ms) => {
+    const nm = filmNu && tid[`s${pad(s.id)}-${pad(sayIdx)}`];
+    return nm && nm.film === filmNu ? Math.max(0, Math.min(ms, (nm.fran - film.currentTime) * 1000 - 150)) : ms;
+  };
   feed?.stop(); feed = new Feed(cv); feed.kind = s.kind; feed.met = sub(s.met); feed.views = s.views;
   feed.label = s.kind === 'stream' ? 'livewire.tv/halcyon' : '';
   feed.setScene(s.scene); feed.resize(); feed.start(); A.nuSpelas(`SEG ${pad(pos(s))} · ${t(s.title)}`);
   const onR = () => feed && feed.resize(); window.addEventListener('resize', onR);
   $('.feedwrap', ov).onclick = () => { A.initAudio(); skipNow && skipNow(); };
-  $('.x', ov).onclick = () => { runId++; A.stopVoice(); feed.stop(); window.removeEventListener('resize', onR); closeOv(); };
+  $('.x', ov).onclick = () => { runId++; A.stopVoice(); filmAv(); feed.stop(); window.removeEventListener('resize', onR); closeOv(); };
   A.setDrone(s.kind === 'cctv' ? 0.15 : 0.45); A.setStatic(s.kind === 'cctv' ? 0.02 : 0.05);
 
   const line = (cls, html, col) => { const d = el('div', 'l ' + cls, html); if (col) d.style.color = col; chat.append(d); while (chat.children.length > 120) chat.firstChild.remove(); chat.scrollTop = chat.scrollHeight; };
@@ -493,28 +521,41 @@ async function play(s) {
       const who = CREW[e.who] || { name: e.who, col: '#fff' }, idx = sayIdx++;
       // repliker på ett annat språk (e.sub): på svenska behövs ingen undertext, annars visas översättningen
       const swedish = !!e.sub, txt = swedish && LANG !== 'sv' ? sub(e.text) : tt(e.text), under = swedish && LANG !== 'sv' ? tt(e.sub) : '';
+      const m = tid[`s${pad(s.id)}-${pad(idx)}`];
+      if (filmNu && film.paused && !film.ended) filmAv();  // filmen stannade (avbrott) – resten som förut
+      if (m && filmNu === m.film) { await filmTill(film, m.fran - 0.1, my); if (my !== runId) return; }
       cap.innerHTML = `<b style="color:${who.col}">${esc(who.name)}</b>${esc(txt)}${under ? `<i>${esc(under)}</i>` : ''}`;
       line('crew', `<span class="u">${esc(who.name)}</span>${esc(txt)}${under ? `<br><i style="color:var(--dim)">${esc(under)}</i>` : ''}`, who.col);
       if (e.who === 'HALCYON') feed.fx('glitch', 0.4);
       const readMs = (1300 + (txt.length + under.length * 0.5) * 48) * sp;
+      if (m && m.forst && !filmNu) {
+        film.muted = !(S.voices && S.sound);
+        if (await startaFilm(film, m.film)) { filmNu = m.film; film.hidden = false; A.setStatic(0); }
+      }
+      if (m && filmNu === m.film) {
+        // repliken finns i filmen: texten när den hörs, vänta tills den är sagd (sista repliken: tills tagningen är slut)
+        await filmTill(film, m.till, my);
+        if (m.sist) { await filmTill(film, m.slut, my); filmAv(); A.setStatic(s.kind === 'cctv' ? 0.02 : 0.05); }
+        continue;
+      }
       if (S.voices && S.sound) await waitFor(speak(s, idx, e).then((ok) => sleep0(ok ? 350 : readMs)), readMs + 20000);
       else { if (e.who === 'HALCYON') A.voice('aoe'); await sleep(readMs); }
     } else if (e.k === 'chat') {
       chatLine(line, sub(e.user), tt(e.text)); A.chatTick();
-      await sleep((550 + Math.random() * 450) * sp);
+      await sleep(vila((550 + Math.random() * 450) * sp));
     } else if (e.k === 'note') {
       cap.innerHTML = `<span class="note">${esc(tt(e.text))}</span>`; line('note', esc(tt(e.text)));
-      await sleep(1400 * sp);
+      await sleep(vila(1400 * sp));
     } else if (e.k === 'flood') {
       for (let i = 0; i < e.n; i++) {
         if (my !== runId) return;
         const u = e.users === 'hollow' ? 'hollow_hour' : e.users === 'random' ? 'user' + Math.floor(1000 + Math.random() * 90000) : FANS[Math.floor(Math.random() * FANS.length)];
         chatLine(line, u, tt(e.texts[i % e.texts.length])); A.chatTick();
-        await sleep((140 + Math.random() * 160) * sp);
+        await sleep(vila((140 + Math.random() * 160) * sp));
       }
     } else if (e.k === 'views') { feed.views = e.n; }
     else if (e.k === 'scene') { feed.setScene(e.o); }
-    else if (e.k === 'wait') { await sleep(e.ms * sp); }
+    else if (e.k === 'wait') { await sleep(vila(e.ms * sp)); }
     else if (e.k === 'fx') doFx(e.name, e.arg);
   }
   if (my !== runId) return;

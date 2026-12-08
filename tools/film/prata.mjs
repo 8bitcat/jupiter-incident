@@ -94,13 +94,15 @@ export async function animera(namn, prompt, wav, bilder, seed) {
   const g = {
     1: { class_type: 'CheckpointLoaderSimple', inputs: { ckpt_name: ckpt } },
     2: { class_type: 'LoraLoaderModelOnly', inputs: { model: ['1', 0], lora_name: 'ltx-2-19b-distilled-lora-384.safetensors', strength_model: 1 } },
-    3: { class_type: 'LTXAVTextEncoderLoader', inputs: { text_encoder: 'gemma_3_12B_it_fp4_mixed.safetensors', ckpt_name: ckpt, device: 'default' } },
+    // text- och ljuddelen ur egna små filer (utbrutna ur ckpt, 2,9 GB + 0,2 GB): annars läser varje laddare in hela 27 GB-filen
+    // i RAM en gång till, och toppen blir 60–90 GB (12-08: datorn fastnade). Bryts ut med tools/film/dela-ckpt.py (safetensors).
+    3: { class_type: 'LTXAVTextEncoderLoader', inputs: { text_encoder: 'gemma_3_12B_it_fp4_mixed.safetensors', ckpt_name: 'ltx-2-19b-text.safetensors', device: 'default' } },
     4: { class_type: 'CLIPTextEncode', inputs: { clip: ['3', 0], text: prompt } },
     5: { class_type: 'CLIPTextEncode', inputs: { clip: ['3', 0], text: NEG } },
     6: { class_type: 'LTXVConditioning', inputs: { positive: ['4', 0], negative: ['5', 0], frame_rate: 24 } },
     7: { class_type: 'LoadImage', inputs: { image: 'jupiter-prata-' + namn + '.png' } },
     8: { class_type: 'LTXVPreprocess', inputs: { image: ['7', 0], img_compression: 18 } },
-    9: { class_type: 'LTXVAudioVAELoader', inputs: { ckpt_name: ckpt } },
+    9: { class_type: 'LTXVAudioVAELoader', inputs: { ckpt_name: 'ltx-2-19b-ljud.safetensors' } },
     10: { class_type: 'LoadAudio', inputs: { audio: wav } },
     11: { class_type: 'LTXVAudioVAEEncode', inputs: { audio: ['10', 0], audio_vae: ['9', 0] } },
     12: { class_type: 'SolidMask', inputs: { value: 0, width: W, height: H } },
