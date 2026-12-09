@@ -16,7 +16,7 @@ export const FIGURER = {
   JUN: 'Jun, a 22 year old Korean-American young man with straight black hair in a bowl cut, thin black rectangular glasses, a plain navy blue zip-up flight jacket with a small round orange mission patch reading HALCYON over a white t-shirt, serious focused face',
   THEO: 'Theo, a 34 year old Irish-American man with curly ginger hair, a short ginger beard, round wire glasses, a mustard yellow knitted sweater, large over-ear headphones around his neck',
   MAYA: 'Maya, a 27 year old Latina woman with long dark wavy hair tied in a loose ponytail, warm brown eyes, small gold hoop earrings, an oversized olive green cardigan',
-  RUTH: 'Commander Ruth, a 51 year old Black British woman with very short close-cropped grey-black natural curly hair, almost shaved at the sides, calm stern face, a dark blue mission flight suit with a commander patch',
+  RUTH: 'Commander Ruth, a 51 year old middle-aged Black British woman with very short close-cropped silver-grey natural curly hair (clearly grey, not black), almost shaved at the sides, fine wrinkles at the eyes and mouth, a mature calm stern face, a dark blue mission flight suit with a commander patch',
 };
 // Klipp: vem, repliken (fil i audio/v), miljön, hur den sägs
 export const KLIPP = {

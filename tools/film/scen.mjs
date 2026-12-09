@@ -28,7 +28,7 @@ const KORT = {
   JUN: 'Jun (black bowl cut, thin black glasses, navy blue flight jacket)',
   THEO: 'Theo (curly ginger hair and short ginger beard, round wire glasses, mustard yellow sweater)',
   MAYA: 'Maya (long dark wavy ponytail, gold hoop earrings, olive green cardigan)',
-  RUTH: 'Commander Ruth (very short grey-black hair, dark blue flight suit)',
+  RUTH: 'Commander Ruth (51 years old, very short silver-grey hair, fine wrinkles, dark blue flight suit)',
 };
 const SIDA = { left: 'on the left', right: 'on the right', mitt: 'in the middle' };
 // kön i replikerna: med bara namn och sida blandar LTX ihop vem som pratar (radio-4: Theo pratade Mayas replik, Carl 12-08)
