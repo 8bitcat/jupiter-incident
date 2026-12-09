@@ -19,6 +19,17 @@
       "resetWhenUpdate": true,
       "autoDeleteFailed": true,
       "autoDeletePrevious": true
+    },
+    "BackgroundRunner": {
+      "label": "io.eightbitcat.jupiter.kolla",
+      "src": "runners/kolla.js",
+      "event": "kolla",
+      "repeat": true,
+      "interval": 240,
+      "autoStart": true
+    },
+    "LocalNotifications": {
+      "iconColor": "#7fd4ff"
     }
   }
 }

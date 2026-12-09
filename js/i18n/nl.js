@@ -709,5 +709,6 @@ export default {
   "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "de tiktok-versie heeft kleine gouden sleutels met pootjes lol. \"keis\". waar komt dat eigenlijk vandaan",
   "Not from this file. Nothing in here has legs.": "Niet uit dit bestand. Niets hierin heeft benen.",
   "KEIS?": "KEIS?",
-  "[the rest of the page is empty. The pen has gone through the paper.]": "[de rest van de pagina is leeg. De pen is door het papier gegaan.]"
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[de rest van de pagina is leeg. De pen is door het papier gegaan.]",
+  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Er staan nog bestanden op HALCYON_FDR.bin. Jij was de eerste die luisterde."
 };

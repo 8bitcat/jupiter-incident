@@ -13,6 +13,8 @@ for (const f of ['index.html', 'css', 'js', 'audio']) {
 }
 // animefilmerna till segmenten (tools/film/scen.mjs → brus.mjs --spel): bara film/del, inte de gamla provfilmerna
 if (fs.existsSync(path.join(ROOT, 'film', 'del'))) fs.cpSync(path.join(ROOT, 'film', 'del'), path.join(WWW, 'film', 'del'), { recursive: true });
+// bakgrundskollen för släppnotiserna (capacitor.config.json → BackgroundRunner.src)
+fs.cpSync(path.join(APP, 'runners'), path.join(WWW, 'runners'), { recursive: true });
 // Lite-appen (APPVARIANT=lite, codemagic-workflowen ios-lite): samma spel, LITE = true
 if (process.env.APPVARIANT === 'lite') fs.writeFileSync(path.join(WWW, 'js', 'variant.js'), 'export const LITE = true;' + String.fromCharCode(10));
 const html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');

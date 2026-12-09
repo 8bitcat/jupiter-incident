@@ -709,5 +709,6 @@ export default {
   "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "bản tiktok có mấy chiếc chìa khóa vàng nhỏ có chân lol. \"keis\". cái đó ở đâu ra vậy",
   "Not from this file. Nothing in here has legs.": "Không phải từ tệp này. Không có gì ở đây có chân cả.",
   "KEIS?": "KEIS?",
-  "[the rest of the page is empty. The pen has gone through the paper.]": "[phần còn lại của trang để trống. Bút đã xuyên thủng giấy.]"
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[phần còn lại của trang để trống. Bút đã xuyên thủng giấy.]",
+  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Vẫn còn tệp trên HALCYON_FDR.bin. Bạn là người đầu tiên lắng nghe."
 };

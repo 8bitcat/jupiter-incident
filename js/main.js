@@ -9,6 +9,7 @@ import * as A from './audio.js';
 import * as K from './kop.js';
 import { voiceParts, ROSTER } from './rost.js';
 import { startaAppuppdatering, appinfo, vidAppinfo } from './appuppdatering.js';
+import { startaNotiser, fragaOmNotiser } from './notiser.js';
 import { LITE } from './variant.js';
 // Lite-appen: segment 1–3 och bara det första minispelet (bärvågen) – segment 2 och 3 får bärvågspussel
 if (LITE) A.nuSpelasApp('2011 Jupiter Incident Lite', 'css/ikon-lite-512.png');
@@ -560,6 +561,7 @@ async function play(s) {
   }
   if (my !== runId) return;
   S.played[s.id] = true; save(); updateBadge();
+  fragaOmNotiser();   // en gång, efter första spelade filen
   cap.innerHTML = `<span class="note">[ ${esc(t('END OF SEGMENT'))} ]</span>`;
   $('.skiphint', ov).hidden = true;
   const foot = el('div', 'ov-foot'); ov.append(foot);
@@ -672,3 +674,4 @@ else boot();
 // rita om bara den vy som faktiskt visas (annars hoppade appen över start och namnval när köpkontrollen svarade)
 K.startKop(() => { if (!ov.hidden) return; if (tab === 'files' && $('#segs')) show('files'); else if (tab === 'settings' && $('#wipe')) show('settings'); });
 startaAppuppdatering();
+startaNotiser(() => ({ spelade: SEGMENTS.filter((s) => S.played[s.id]).length, totalt: NSEG, slut: !!S.ending }));

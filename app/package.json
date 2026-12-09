@@ -1,16 +1,18 @@
 {
   "name": "jupiter-incident-app",
   "private": true,
-  "appVersion": "1.1",
-  "liteVersion": "1.2",
+  "appVersion": "1.2",
+  "liteVersion": "1.3",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "sync": "node build.mjs && npx cap sync ios"
   },
   "dependencies": {
+    "@capacitor/background-runner": "^3.0.0",
     "@capacitor/core": "^8.6.2",
     "@capacitor/ios": "^8.6.2",
+    "@capacitor/local-notifications": "^8.3.1",
     "@capgo/capacitor-updater": "^8.54.2",
     "@capgo/native-purchases": "^8.11.2"
   },
