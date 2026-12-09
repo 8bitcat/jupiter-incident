@@ -976,6 +976,8 @@ function stillText(tg) {
 const ord = (fil) => { const n = TEXT[fil].split(/\s+/).length; return n <= 4 ? 'a few short words' : n <= 10 ? 'one short sentence' : 'a couple of sentences'; };
 function videoText(tg) {
   // --stum: munnen stängd hela tagningen, LatentSync ritar sedan munnen efter rösten (Carl 12-09: «rör sig inte munnen i synk»)
+  if (stum && tg.lyssnar !== SKRAMD) { const v = tg.folk[0].vem, stam = tg.repliker.map((x) => x.satt).filter(Boolean).join('; ').replace(/(voice|says?|saying|speaks?|speaking|shoutw*|whisperw*|answers?)/gi, '').replace(/s+,/g, ',').trim();
+    return `${STILNU}. ${tg.plats}. ${tg.folk.map((f) => KORT[f.vem]).join('. ')}. ${NAMN[v]} keeps the lips closed and relaxed the whole time, mouth shut, breathing through the nose${stam ? `; the face and eyes show the mood: ${stam}` : ''}.${tg.lyssnar ? ' ' + tg.lyssnar + '.' : ''} Natural blinking, small head and body movements. Static camera.`; }
   if (stum) return `${STILNU}. ${tg.plats}. ${tg.folk.map((f) => KORT[f.vem]).join('. ')}. ${NAMN[tg.folk[0].vem]} stares in silent terror, lips closed and relaxed, mouth shut the whole time, breathing fast through the nose. His face shows real fear: wide wet eyes, raised eyebrows, trembling chin, sweat on his skin. Natural blinking, small trembling head movements. Static camera.`;
   if (tg.delad) { const [a, b] = tg.folk; const [r1, r2] = tg.repliker;
     return `${STILNU}. ${DELAD}, the lightning flickers and crackles. Left half: extreme close-up of ${KORT[a.vem]} in red light. Right half: extreme close-up of ${KORT[b.vem]} in blue light. First ${NAMN[r1.vem]}, on the left, speaks ${r1.satt}. Then ${NAMN[r2.vem]}, on the right, answers ${r2.satt}. Only the person who is speaking moves their lips, in sync with every word; the other glares back silently with mouth closed. Their hair and the sparks move in the glow. Static camera.`; }
@@ -1013,7 +1015,13 @@ async function tagning(tg, bara, seed) {
     const wav = 'jupiter-prata-' + tg.namn + '.wav';
     mix(tl, 'v', path.join(INPUT, wav), sek);
     // realistiskt: rösten jämnstark och stark, annars rör munnen sig knappt (Carl 12-08: «följer inte det han säger»)
-    if (stum) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', sek.toFixed(3), path.join(INPUT, wav)]);
+    if (stum) {
+      const SL = path.join(UT, 'synk-ljud'), bas = tg.namn.replace(/^real-stum-/, 'real-'); fs.mkdirSync(SL, { recursive: true });
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(INPUT, wav), '-af', 'dynaudnorm=f=150:g=5:p=0.95,alimiter=limit=0.95', '-ar', '48000', '-ac', '2', path.join(SL, bas + '-alla.wav')]);
+      const egna = tl.filter((x) => x.vem === tg.folk[0].vem && !ROST[x.vem]);
+      if (egna.length) { mix(egna, 'v', path.join(SL, 'tmp.wav'), sek); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(SL, 'tmp.wav'), '-af', 'dynaudnorm=f=150:g=5:p=0.95', '-ar', '16000', '-ac', '1', path.join(SL, bas + '.wav')]); fs.rmSync(path.join(SL, 'tmp.wav')); }
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', sek.toFixed(3), path.join(INPUT, wav)]);
+    }
     else if (real) { const tmp = path.join(INPUT, 'tmp-' + wav); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(INPUT, wav), '-af', 'dynaudnorm=f=150:g=5:p=0.95,volume=1.5,alimiter=limit=0.95', '-ar', '48000', '-ac', '2', tmp]); fs.renameSync(tmp, path.join(INPUT, wav)); }
     console.log(videoText(tg));
     if (ltx25) await animera25(tg.namn, videoText(tg), path.join(UT, tg.namn + '.png'), path.join(INPUT, wav), bilder, seed, w, h, path.join(UT, tg.namn + '-bilder'));
@@ -1053,6 +1061,11 @@ if (stum || ltx25) for (const tg of tagningar) { const fran = path.join(UT, tg.n
 // Först alla stillbilder, sedan bildmodellen ur minnet, sedan videon. Annars ligger Z-Image och LTX-2 i RAM samtidigt
 // (≈ 40 GB) och datorn börjar swappa (12-07: LTX-2 laddade i 50 min utan att räkna).
 // --tider: film/del/tider.json åt spelet – för varje replik (sNN-MM) vilken tagning den ligger i och när den hörs
+if (arg.includes('--lista')) {
+  const ut = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !tg.namn.startsWith('reklam')).map((tg) => ({ namn: tg.namn,
+    grupp: tg.delad || tg.folk.length > 1 ? 'flera' : tg.repliker.some((x) => x.vem === tg.folk[0].vem && !ROST[x.vem]) ? 'synk' : 'rost' }));
+  console.log(JSON.stringify(ut)); process.exit(0);
+}
 if (arg.includes('--tider')) {
   const tider = {};
   for (const delar of Object.values(DELAR)) for (const sc of delar) for (const tg of SCENER[sc]) {
