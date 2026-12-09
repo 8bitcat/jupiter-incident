@@ -1,3 +1,3 @@
-export const VERSION = '0.7.3';
+export const VERSION = '0.7.4';
 export const SHARE_URL = 'https://8bitcat.github.io/jupiter-incident/';
 export const SAVE_KEY = 'jupiter2011:save'; // 8bitcat.github.io delar localStorage mellan spelen – håll prefixet

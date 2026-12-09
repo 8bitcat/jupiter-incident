@@ -511,6 +511,462 @@
   "sist": true,
   "slut": 5.18
  },
+ "s06-00": {
+  "film": "maya-1",
+  "fran": 0.3,
+  "till": 3.47,
+  "forst": true,
+  "sist": false,
+  "slut": 13.18
+ },
+ "s06-01": {
+  "film": "maya-1",
+  "fran": 3.82,
+  "till": 12.58,
+  "forst": false,
+  "sist": true,
+  "slut": 13.18
+ },
+ "s06-02": {
+  "film": "maya-2",
+  "fran": 0.3,
+  "till": 2.78,
+  "forst": true,
+  "sist": false,
+  "slut": 9.22
+ },
+ "s06-03": {
+  "film": "maya-2",
+  "fran": 3.13,
+  "till": 8.62,
+  "forst": false,
+  "sist": true,
+  "slut": 9.22
+ },
+ "s06-04": {
+  "film": "maya-3",
+  "fran": 0.3,
+  "till": 6.89,
+  "forst": true,
+  "sist": true,
+  "slut": 7.49
+ },
+ "s06-05": {
+  "film": "maya-4",
+  "fran": 0.3,
+  "till": 10.87,
+  "forst": true,
+  "sist": false,
+  "slut": 16.62
+ },
+ "s06-06": {
+  "film": "maya-4",
+  "fran": 11.37,
+  "till": 16.02,
+  "forst": false,
+  "sist": true,
+  "slut": 16.62
+ },
+ "s06-07": {
+  "film": "maya-5",
+  "fran": 0.3,
+  "till": 4.23,
+  "forst": true,
+  "sist": true,
+  "slut": 4.83
+ },
+ "s07-00": {
+  "film": "sluss-1",
+  "fran": 0.3,
+  "till": 4.69,
+  "forst": true,
+  "sist": true,
+  "slut": 5.29
+ },
+ "s08-00": {
+  "film": "stang-1",
+  "fran": 0.3,
+  "till": 3.1,
+  "forst": true,
+  "sist": true,
+  "slut": 3.7
+ },
+ "s08-01": {
+  "film": "stang-2",
+  "fran": 0.3,
+  "till": 8.2,
+  "forst": true,
+  "sist": true,
+  "slut": 8.8
+ },
+ "s08-02": {
+  "film": "stang-3",
+  "fran": 0.3,
+  "till": 1.92,
+  "forst": true,
+  "sist": true,
+  "slut": 2.52
+ },
+ "s08-03": {
+  "film": "stang-4",
+  "fran": 0.3,
+  "till": 1.74,
+  "forst": true,
+  "sist": true,
+  "slut": 2.34
+ },
+ "s08-04": {
+  "film": "stang-5",
+  "fran": 0.3,
+  "till": 8.86,
+  "forst": true,
+  "sist": true,
+  "slut": 9.46
+ },
+ "s08-05": {
+  "film": "stang-6",
+  "fran": 0.3,
+  "till": 3.61,
+  "forst": true,
+  "sist": true,
+  "slut": 4.21
+ },
+ "s08-06": {
+  "film": "stang-7",
+  "fran": 0.3,
+  "till": 7.22,
+  "forst": true,
+  "sist": true,
+  "slut": 7.82
+ },
+ "s08-07": {
+  "film": "stang-8",
+  "fran": 0.3,
+  "till": 4.87,
+  "forst": true,
+  "sist": true,
+  "slut": 5.47
+ },
+ "s08-08": {
+  "film": "stang-9",
+  "fran": 0.3,
+  "till": 3.89,
+  "forst": true,
+  "sist": true,
+  "slut": 4.49
+ },
+ "s08-09": {
+  "film": "stang-10",
+  "fran": 0.3,
+  "till": 4.6,
+  "forst": true,
+  "sist": true,
+  "slut": 5.2
+ },
+ "s09-00": {
+  "film": "teori-1",
+  "fran": 0.3,
+  "till": 8.3,
+  "forst": true,
+  "sist": false,
+  "slut": 15.42
+ },
+ "s09-01": {
+  "film": "teori-1",
+  "fran": 8.65,
+  "till": 14.82,
+  "forst": false,
+  "sist": true,
+  "slut": 15.42
+ },
+ "s09-02": {
+  "film": "teori-2",
+  "fran": 0.3,
+  "till": 3.39,
+  "forst": true,
+  "sist": true,
+  "slut": 3.99
+ },
+ "s09-03": {
+  "film": "teori-3",
+  "fran": 0.3,
+  "till": 12.81,
+  "forst": true,
+  "sist": true,
+  "slut": 13.41
+ },
+ "s09-04": {
+  "film": "teori-4",
+  "fran": 0.3,
+  "till": 4.51,
+  "forst": true,
+  "sist": false,
+  "slut": 9.97
+ },
+ "s09-05": {
+  "film": "teori-4",
+  "fran": 4.86,
+  "till": 9.37,
+  "forst": false,
+  "sist": true,
+  "slut": 9.97
+ },
+ "s09-06": {
+  "film": "teori-5",
+  "fran": 0.3,
+  "till": 2.46,
+  "forst": true,
+  "sist": false,
+  "slut": 11.41
+ },
+ "s09-07": {
+  "film": "teori-5",
+  "fran": 2.96,
+  "till": 10.81,
+  "forst": false,
+  "sist": true,
+  "slut": 11.41
+ },
+ "s09-08": {
+  "film": "teori-6",
+  "fran": 0.3,
+  "till": 4.32,
+  "forst": true,
+  "sist": true,
+  "slut": 4.92
+ },
+ "s09-09": {
+  "film": "teori-7",
+  "fran": 0.3,
+  "till": 0.97,
+  "forst": true,
+  "sist": false,
+  "slut": 6.19
+ },
+ "s09-10": {
+  "film": "teori-7",
+  "fran": 1.57,
+  "till": 5.59,
+  "forst": false,
+  "sist": true,
+  "slut": 6.19
+ },
+ "s09-11": {
+  "film": "teori-8",
+  "fran": 0.3,
+  "till": 1.23,
+  "forst": true,
+  "sist": true,
+  "slut": 1.83
+ },
+ "s10-00": {
+  "film": "sista-1",
+  "fran": 0.3,
+  "till": 9.29,
+  "forst": true,
+  "sist": true,
+  "slut": 9.89
+ },
+ "s10-01": {
+  "film": "sista-2",
+  "fran": 0.3,
+  "till": 5.81,
+  "forst": true,
+  "sist": true,
+  "slut": 6.41
+ },
+ "s10-02": {
+  "film": "sista-3",
+  "fran": 0.3,
+  "till": 9.71,
+  "forst": true,
+  "sist": false,
+  "slut": 13.83
+ },
+ "s10-03": {
+  "film": "sista-3",
+  "fran": 10.31,
+  "till": 13.23,
+  "forst": false,
+  "sist": true,
+  "slut": 13.83
+ },
+ "s10-04": {
+  "film": "sista-4",
+  "fran": 0.3,
+  "till": 7.56,
+  "forst": true,
+  "sist": true,
+  "slut": 8.16
+ },
+ "s10-05": {
+  "film": "sista-5",
+  "fran": 0.3,
+  "till": 4.69,
+  "forst": true,
+  "sist": false,
+  "slut": 10.26
+ },
+ "s10-06": {
+  "film": "sista-5",
+  "fran": 5.04,
+  "till": 9.66,
+  "forst": false,
+  "sist": true,
+  "slut": 10.26
+ },
+ "s10-07": {
+  "film": "sista-6",
+  "fran": 0.3,
+  "till": 5.42,
+  "forst": true,
+  "sist": true,
+  "slut": 6.02
+ },
+ "s11-00": {
+  "film": "tyler-1",
+  "fran": 0.3,
+  "till": 1.12,
+  "forst": true,
+  "sist": false,
+  "slut": 4.82
+ },
+ "s11-01": {
+  "film": "tyler-1",
+  "fran": 1.47,
+  "till": 4.22,
+  "forst": false,
+  "sist": true,
+  "slut": 4.82
+ },
+ "s11-02": {
+  "film": "tyler-2",
+  "fran": 0.3,
+  "till": 6.15,
+  "forst": true,
+  "sist": true,
+  "slut": 6.75
+ },
+ "s11-03": {
+  "film": "tyler-3",
+  "fran": 0.3,
+  "till": 4.94,
+  "forst": true,
+  "sist": true,
+  "slut": 5.54
+ },
+ "s11-04": {
+  "film": "tyler-4",
+  "fran": 0.3,
+  "till": 5.97,
+  "forst": true,
+  "sist": true,
+  "slut": 6.57
+ },
+ "s11-05": {
+  "film": "tyler-5",
+  "fran": 0.3,
+  "till": 5.38,
+  "forst": true,
+  "sist": true,
+  "slut": 5.98
+ },
+ "s11-07": {
+  "film": "tyler-6",
+  "fran": 0.3,
+  "till": 2.82,
+  "forst": true,
+  "sist": false,
+  "slut": 6.9
+ },
+ "s11-08": {
+  "film": "tyler-6",
+  "fran": 3.17,
+  "till": 6.3,
+  "forst": false,
+  "sist": true,
+  "slut": 6.9
+ },
+ "s12-00": {
+  "film": "dorrar-1",
+  "fran": 0.3,
+  "till": 3.29,
+  "forst": true,
+  "sist": false,
+  "slut": 10.75
+ },
+ "s12-01": {
+  "film": "dorrar-1",
+  "fran": 3.64,
+  "till": 10.15,
+  "forst": false,
+  "sist": true,
+  "slut": 10.75
+ },
+ "s12-02": {
+  "film": "dorrar-2",
+  "fran": 0.3,
+  "till": 3.27,
+  "forst": true,
+  "sist": false,
+  "slut": 9.36
+ },
+ "s12-03": {
+  "film": "dorrar-2",
+  "fran": 3.62,
+  "till": 8.76,
+  "forst": false,
+  "sist": true,
+  "slut": 9.36
+ },
+ "s12-04": {
+  "film": "dorrar-3",
+  "fran": 0.3,
+  "till": 8.37,
+  "forst": true,
+  "sist": false,
+  "slut": 14.61
+ },
+ "s12-05": {
+  "film": "dorrar-3",
+  "fran": 8.72,
+  "till": 14.01,
+  "forst": false,
+  "sist": true,
+  "slut": 14.61
+ },
+ "s12-07": {
+  "film": "dorrar-4",
+  "fran": 0.3,
+  "till": 2.98,
+  "forst": true,
+  "sist": true,
+  "slut": 3.58
+ },
+ "s12-08": {
+  "film": "dorrar-5",
+  "fran": 0.3,
+  "till": 5.36,
+  "forst": true,
+  "sist": false,
+  "slut": 12.56
+ },
+ "s12-09": {
+  "film": "dorrar-5",
+  "fran": 5.71,
+  "till": 11.96,
+  "forst": false,
+  "sist": true,
+  "slut": 12.56
+ },
+ "s12-10": {
+  "film": "dorrar-6",
+  "fran": 0.3,
+  "till": 2.02,
+  "forst": true,
+  "sist": true,
+  "slut": 2.62
+ },
  "s13-00": {
   "film": "natt-1",
   "fran": 0.3,
@@ -766,5 +1222,301 @@
   "forst": true,
   "sist": true,
   "slut": 11.7
+ },
+ "s16-00": {
+  "film": "paket-1",
+  "fran": 0.3,
+  "till": 6.49,
+  "forst": true,
+  "sist": false,
+  "slut": 12.97
+ },
+ "s16-01": {
+  "film": "paket-1",
+  "fran": 6.84,
+  "till": 12.37,
+  "forst": false,
+  "sist": true,
+  "slut": 12.97
+ },
+ "s16-02": {
+  "film": "paket-2",
+  "fran": 0.3,
+  "till": 4.45,
+  "forst": true,
+  "sist": false,
+  "slut": 10.71
+ },
+ "s16-03": {
+  "film": "paket-2",
+  "fran": 4.8,
+  "till": 10.11,
+  "forst": false,
+  "sist": true,
+  "slut": 10.71
+ },
+ "s16-04": {
+  "film": "paket-3",
+  "fran": 0.3,
+  "till": 5.2,
+  "forst": true,
+  "sist": false,
+  "slut": 15.3
+ },
+ "s16-05": {
+  "film": "paket-3",
+  "fran": 5.55,
+  "till": 7.89,
+  "forst": false,
+  "sist": false,
+  "slut": 15.3
+ },
+ "s16-06": {
+  "film": "paket-3",
+  "fran": 8.24,
+  "till": 14.7,
+  "forst": false,
+  "sist": true,
+  "slut": 15.3
+ },
+ "s16-08": {
+  "film": "paket-4",
+  "fran": 0.3,
+  "till": 12.01,
+  "forst": true,
+  "sist": true,
+  "slut": 12.61
+ },
+ "s16-09": {
+  "film": "paket-5",
+  "fran": 0.3,
+  "till": 2.6,
+  "forst": true,
+  "sist": true,
+  "slut": 3.2
+ },
+ "s16-10": {
+  "film": "paket-6",
+  "fran": 0.3,
+  "till": 4.96,
+  "forst": true,
+  "sist": true,
+  "slut": 5.56
+ },
+ "s17-00": {
+  "film": "europa-1",
+  "fran": 0.3,
+  "till": 9.06,
+  "forst": true,
+  "sist": true,
+  "slut": 9.66
+ },
+ "s17-01": {
+  "film": "europa-2",
+  "fran": 0.3,
+  "till": 3.26,
+  "forst": true,
+  "sist": true,
+  "slut": 3.86
+ },
+ "s17-02": {
+  "film": "europa-3",
+  "fran": 0.3,
+  "till": 0.85,
+  "forst": true,
+  "sist": true,
+  "slut": 1.45
+ },
+ "s17-03": {
+  "film": "europa-4",
+  "fran": 0.3,
+  "till": 3.87,
+  "forst": true,
+  "sist": true,
+  "slut": 4.47
+ },
+ "s17-04": {
+  "film": "europa-5",
+  "fran": 0.3,
+  "till": 4.57,
+  "forst": true,
+  "sist": true,
+  "slut": 5.17
+ },
+ "s17-05": {
+  "film": "europa-6",
+  "fran": 0.3,
+  "till": 5.94,
+  "forst": true,
+  "sist": true,
+  "slut": 6.54
+ },
+ "s17-06": {
+  "film": "europa-7",
+  "fran": 0.3,
+  "till": 8.21,
+  "forst": true,
+  "sist": true,
+  "slut": 8.81
+ },
+ "s17-07": {
+  "film": "europa-8",
+  "fran": 0.3,
+  "till": 3.13,
+  "forst": true,
+  "sist": true,
+  "slut": 3.73
+ },
+ "s17-08": {
+  "film": "europa-9",
+  "fran": 0.3,
+  "till": 4.95,
+  "forst": true,
+  "sist": true,
+  "slut": 5.55
+ },
+ "s17-09": {
+  "film": "europa-10",
+  "fran": 0.3,
+  "till": 1.03,
+  "forst": true,
+  "sist": true,
+  "slut": 1.63
+ },
+ "s17-10": {
+  "film": "europa-11",
+  "fran": 0.3,
+  "till": 1.82,
+  "forst": true,
+  "sist": true,
+  "slut": 2.42
+ },
+ "s17-11": {
+  "film": "europa-12",
+  "fran": 0.3,
+  "till": 3.43,
+  "forst": true,
+  "sist": true,
+  "slut": 4.03
+ },
+ "s18-00": {
+  "film": "kestrel-1",
+  "fran": 0.3,
+  "till": 7.75,
+  "forst": true,
+  "sist": false,
+  "slut": 12.23
+ },
+ "s18-01": {
+  "film": "kestrel-1",
+  "fran": 8.1,
+  "till": 11.63,
+  "forst": false,
+  "sist": true,
+  "slut": 12.23
+ },
+ "s18-02": {
+  "film": "kestrel-2",
+  "fran": 0.3,
+  "till": 6.52,
+  "forst": true,
+  "sist": false,
+  "slut": 10.44
+ },
+ "s18-03": {
+  "film": "kestrel-2",
+  "fran": 6.87,
+  "till": 9.84,
+  "forst": false,
+  "sist": true,
+  "slut": 10.44
+ },
+ "s18-04": {
+  "film": "kestrel-3",
+  "fran": 0.3,
+  "till": 5.92,
+  "forst": true,
+  "sist": false,
+  "slut": 10.24
+ },
+ "s18-05": {
+  "film": "kestrel-3",
+  "fran": 6.27,
+  "till": 9.64,
+  "forst": false,
+  "sist": true,
+  "slut": 10.24
+ },
+ "s18-06": {
+  "film": "kestrel-4",
+  "fran": 0.3,
+  "till": 3.72,
+  "forst": true,
+  "sist": false,
+  "slut": 8.74
+ },
+ "s18-07": {
+  "film": "kestrel-4",
+  "fran": 4.52,
+  "till": 8.14,
+  "forst": false,
+  "sist": true,
+  "slut": 8.74
+ },
+ "s18-08": {
+  "film": "kestrel-5",
+  "fran": 0.3,
+  "till": 3,
+  "forst": true,
+  "sist": true,
+  "slut": 3.6
+ },
+ "s18-09": {
+  "film": "kestrel-6",
+  "fran": 0.3,
+  "till": 3.68,
+  "forst": true,
+  "sist": false,
+  "slut": 6.88
+ },
+ "s18-10": {
+  "film": "kestrel-6",
+  "fran": 4.48,
+  "till": 6.28,
+  "forst": false,
+  "sist": true,
+  "slut": 6.88
+ },
+ "s18-11": {
+  "film": "kestrel-7",
+  "fran": 0.3,
+  "till": 3.13,
+  "forst": true,
+  "sist": false,
+  "slut": 14.36
+ },
+ "s18-12": {
+  "film": "kestrel-7",
+  "fran": 3.48,
+  "till": 4.97,
+  "forst": false,
+  "sist": false,
+  "slut": 14.36
+ },
+ "s18-13": {
+  "film": "kestrel-7",
+  "fran": 5.32,
+  "till": 13.76,
+  "forst": false,
+  "sist": true,
+  "slut": 14.36
+ },
+ "s18-14": {
+  "film": "kestrel-8",
+  "fran": 0.3,
+  "till": 2.27,
+  "forst": true,
+  "sist": true,
+  "slut": 2.87
  }
 }
