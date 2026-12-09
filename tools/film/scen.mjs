@@ -10,6 +10,7 @@
 //   node tools/film/scen.mjs [scen …] [--bara bild|video|klipp] [--tagning <namn>] [--seed N]
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
 import { FIGURER, STIL, W, H, ritaBild, animera, langd } from './prata.mjs';
+import { animera25, frigor25 } from './ltx25.mjs';
 import { SEGMENTS } from '../../js/story.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const UT = path.join(ROOT, 'tools', 'out', 'prata'), INPUT = 'D:/Egen AI/ComfyUi Resources/input';
@@ -61,7 +62,7 @@ export const DELAR = {
 };
 
 // realistisk skräck: rädslan och munnen måste stå uttryckligen, annars ser han «helt vanlig ut» (Carl 12-08)
-const SKRAMD = 'His face shows real fear: wide eyes, raised eyebrows, trembling lips, fast shallow breathing, sweat on his skin. His mouth opens and closes clearly on every syllable he says';
+const SKRAMD = 'His face shows real fear: wide eyes, raised eyebrows, trembling lips, fast shallow breathing, sweat on his skin. His mouth opens and closes clearly on every syllable he says. He never smiles: between words his lips close and tremble, his face stays terrified the whole time';
 
 export const SCENER = {
   // SEGMENT 1 – LAUNCH DAY: glada, första sändningen från rymden
@@ -574,7 +575,8 @@ async function tagning(tg, bara, seed) {
     if (stum) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', sek.toFixed(3), path.join(INPUT, wav)]);
     else if (real) { const tmp = path.join(INPUT, 'tmp-' + wav); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(INPUT, wav), '-af', 'dynaudnorm=f=150:g=5:p=0.95,volume=1.5,alimiter=limit=0.95', '-ar', '48000', '-ac', '2', tmp]); fs.renameSync(tmp, path.join(INPUT, wav)); }
     console.log(videoText(tg));
-    await animera(tg.namn, videoText(tg), wav, bilder, seed, w, h);
+    if (ltx25) await animera25(tg.namn, videoText(tg), path.join(UT, tg.namn + '.png'), path.join(INPUT, wav), bilder, seed, w, h, path.join(UT, tg.namn + '-bilder'));
+    else await animera(tg.namn, videoText(tg), wav, bilder, seed, w, h);
   }
   if (!bara || bara === 'video' || bara === 'klipp') {
     const med = path.join(UT, tg.namn + '-bilder');
@@ -597,11 +599,14 @@ const arg = process.argv.slice(2), val = (n) => (arg.includes(n) ? arg[arg.index
 const bara = val('--bara'), bara1 = val('--tagning'), seed = +(val('--seed') || 2011), om = arg.includes('--om');
 const valda = arg.filter((a, i) => !a.startsWith('--') && !(arg[i - 1] || '').startsWith('--'));
 const scener = valda.length ? valda : Object.keys(SCENER);
-const real = arg.includes('--real') || arg.includes('--stum'), stum = arg.includes('--stum'); if (real) STILNU = REAL;
+// --ltx25: video med LTX-2.5 (tools/film/ltx25.mjs, ComfyUI på 8189) i stället för LTX-2; filerna heter real25-<namn>
+const ltx25 = arg.includes('--ltx25');
+const real = arg.includes('--real') || arg.includes('--stum') || ltx25, stum = arg.includes('--stum'); if (real) STILNU = REAL;
 // --stum: samma stillbild som real-<namn>, filerna heter real-stum-<namn>
+const pre = ltx25 ? 'real25-' : stum ? 'real-stum-' : real ? 'real-' : '';
 const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || bara1.split(',').includes(tg.namn))
-  .map((tg) => (stum ? { ...tg, namn: 'real-stum-' + tg.namn } : real ? { ...tg, namn: 'real-' + tg.namn } : tg));
-if (stum) for (const tg of tagningar) { const fran = path.join(UT, tg.namn.replace('real-stum-', 'real-') + '.png'), till = path.join(UT, tg.namn + '.png'); if (!fs.existsSync(till) && fs.existsSync(fran)) fs.copyFileSync(fran, till);
+  .map((tg) => ({ ...tg, namn: pre + tg.namn }));
+if (stum || ltx25) for (const tg of tagningar) { const fran = path.join(UT, tg.namn.replace(pre, 'real-') + '.png'), till = path.join(UT, tg.namn + '.png'); if (!fs.existsSync(till) && fs.existsSync(fran)) fs.copyFileSync(fran, till);
   const inn = path.join(INPUT, 'jupiter-prata-' + tg.namn + '.png'); if (fs.existsSync(till)) fs.copyFileSync(till, inn); }
 // Först alla stillbilder, sedan bildmodellen ur minnet, sedan videon. Annars ligger Z-Image och LTX-2 i RAM samtidigt
 // (≈ 40 GB) och datorn börjar swappa (12-07: LTX-2 laddade i 50 min utan att räkna).
@@ -632,7 +637,7 @@ if (bara === 'stilla') {
   }
   process.exit(0);
 }
-const frigor = () => fetch('http://127.0.0.1:8188/free', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ unload_models: true, free_memory: true }) });
+const frigor = () => Promise.all([fetch('http://127.0.0.1:8188/free', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ unload_models: true, free_memory: true }) }).catch(() => {}), ltx25 ? Promise.resolve() : frigor25()]);
 for (const steg of bara ? [bara] : ['bild', 'video']) {
   if (steg === 'video') { await frigor(); await new Promise((r) => setTimeout(r, 5000)); }
   for (const tg of tagningar) {
