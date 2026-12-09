@@ -12,7 +12,7 @@ Knekk den svarte boksen
 
 **Promotional Text** (max 170)
 ```
-I 2011 nådde den første livestreamen som forlot jorda helt fram til Jupiter. Så begynte chatten å svare før noen hadde skrevet. Knekk den svarte boksen. Ikke del den.
+I 2011 nådde den første livestreamen fra jorda fram til Jupiter. Så begynte chatten å svare før noen hadde skrevet. Nå som animert skrekkserie. Knekk den svarte boksen.
 ```
 
 **Description** (max 4,000)
@@ -23,11 +23,17 @@ Femten år senere begynner en fil å gå rundt på nettet: HALCYON_FDR.bin. Ferd
 
 Du blir med i et anonymt forum for signaljegere, velger et kallenavn og begynner å dekode den, segment for segment.
 
+ÉN PRIS, ALT ER MED
+Alle atten segmentene, alle minispillene, alle filene og begge sluttene. Ingen kjøp i appen, ingen abonnement, ingen reklame.
+
+SE MANNSKAPET
+Opptaket spilles av som en animert serie: mannskapet snakker med hverandre på streamen, krangler i radiorommet og hvisker seg gjennom nattskiftet mens noe banker på skroget. De første kapitlene er animert nå, og flere kommer med gratis oppdateringer.
+
 DEKOD OPPTAKET
 Lås bærebølgen, sett rotete pakker i riktig rekkefølge og finn ordene som skjuler seg i støyen i et spektrogram. Hvert puslespill du løser, låser opp en bit av opptaket.
 
-SE DET SKJE
-Tolv segmenter: oppskytingen, den lange reisen, første gang Theo spiller av Jupiters radio på streamen, passeringen av Io-fluksrøret – når seertelleren viser sju milliarder, pluss fem. Livestreamer, private logger og et overvåkingskamera som på et vis har en chat.
+ATTEN SEGMENTER
+Oppskytingen, den lange reisen, første gang Theo spiller av Jupiters radio på streamen, natten da bankingen begynner, passeringen av Io-fluksrøret – når seertelleren viser sju milliarder, pluss fem. Livestreamer, private logger, et anrop til 911 og et overvåkingskamera som på et vis har en chat.
 
 LES TRÅDEN
 Etter hvert segment reagerer forumet. Noen sjekker tidsstemplene. Noen begynner å høre banking. Noen slutter å poste.
@@ -35,10 +41,7 @@ Etter hvert segment reagerer forumet. Noen sjekker tidsstemplene. Noen begynner 
 ÉN FIL, TO SLUTTER
 Når alt er dekodet, velger du: slett den, eller speil den for alle som venter.
 
-GRATIS Å BEGYNNE
-De tre første segmentene er gratis. Ett kjøp låser opp resten av fila – ni segmenter til og begge sluttene. Ingen abonnement, ingen reklame.
-
-– En kort found footage-skrekkhistorie, rundt 30–45 minutter per gjennomspilling
+– En found footage-skrekkhistorie for en lang kveld
 – Hele mannskapet har stemmer (på engelsk), med undertekster på 15 språk
 – Alle andre lyder er laget av radiostøy – spill med hodetelefoner
 – Ingen kontoer, ingen reklame, ingen personopplysninger samles inn
@@ -49,4 +52,11 @@ Et fiktivt verk. Halcyon, mannskapet og alle på forumet er oppdiktet.
 **Keywords** (max 100, commas without spaces – words in the name and subtitle are indexed anyway)
 ```
 skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,puslespill,radio
+```
+
+**What's New** (max 4000)
+```
+Nå er alt med: én pris, alle atten segmentene, ingen kjøp i appen.
+
+Historien har blitt en animert serie. I de første kapitlene snakker mannskapet med hverandre på streamen, krangler i radiorommet og hvisker seg gjennom natten da bankingen begynner. Flere kapitler kommer med gratis oppdateringer.
 ```

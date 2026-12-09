@@ -28,8 +28,11 @@ Kamu bergabung dengan forum anonim para pemburu sinyal, memilih nama, lalu mulai
 INI VERSI LITE GRATIS
 Dekode tiga segmen pertama rekaman – hari peluncuran, perjalanan panjang, dan saat pertama kali Theo memutar suara radio Jupiter di stream – dengan mengunci gelombang pembawa pada sinyal. Baca bagaimana forum bereaksi setelah setiap segmen.
 
+SAKSIKAN PARA KRU
+Ketiga segmen diputar sebagai serial animasi: para kru saling bicara di stream, di kabin, dan di ruang radio.
+
 GAME LENGKAPNYA
-Game lengkapnya, 2011 Jupiter Incident, punya kedua belas segmen, sebelas minigame dekode yang berbeda, perlintasan tabung fluks Io, kamera airlock, log terakhir, dan dua akhir cerita.
+Game lengkapnya, 2011 Jupiter Incident, punya kedelapan belas segmen, sebelas minigame dekode yang berbeda, malam ketika ketukan dimulai, perlintasan tabung fluks Io, kamera airlock, log terakhir, dan dua akhir cerita.
 
 – Cerita horor found footage yang singkat
 – Kru dengan suara lengkap, subtitel dalam 15 bahasa
@@ -46,5 +49,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-Kejutan seram baru di antara segmen: notifikasi yang tak kamu duga, dan catatan apa yang mengetuk saat kamu pergi. Tyler kini siaran dari Dayton, Ohio. Aplikasi kini bisa memperbarui dirinya sendiri dengan konten baru.
+Tiga segmen pertama kini diputar sebagai serial animasi: para kru saling bicara di stream, di kabin, dan di ruang radio. Perbaikan dan kejutan seram baru.
 ```

@@ -28,8 +28,11 @@ Dołączasz do anonimowego forum łowców sygnałów, wybierasz nick i zaczynasz
 TO JEST DARMOWA WERSJA LITE
 Odkoduj pierwsze trzy segmenty nagrania – dzień startu, długą podróż i pierwszy raz, gdy Theo puszcza na streamie radio Jowisza – łapiąc falę nośną w sygnale. Czytaj, jak forum reaguje po każdym segmencie.
 
+ZOBACZ ZAŁOGĘ
+Te trzy segmenty ożywają jako serial animowany: załoga rozmawia ze sobą na streamie, w kabinie i w pomieszczeniu radiowym.
+
 PEŁNA GRA
-Pełna gra, 2011 Jupiter Incident, ma wszystkie dwanaście segmentów, jedenaście różnych minigier dekodujących, przejście przez tubę strumienia Io, kamerę w śluzie, ostatnie dzienniki i dwa zakończenia.
+Pełna gra, 2011 Jupiter Incident, ma wszystkie osiemnaście segmentów, jedenaście różnych minigier dekodujących, noc, w której zaczyna się pukanie, przejście przez tubę strumienia Io, kamerę w śluzie, ostatnie dzienniki i dwa zakończenia.
 
 – Krótki horror found footage
 – Cała załoga ma głosy (po angielsku), napisy w 15 językach
@@ -46,5 +49,5 @@ horror,straszne,strach,tajemnica,kosmos,obcy,sygnał,historia,zagadki,radio,thri
 
 **What's New** (max 4000)
 ```
-Nowe straszne momenty między segmentami: powiadomienie, którego się nie spodziewasz, i dziennik tego, co pukało, kiedy cię nie było. Tyler nadaje teraz z Dayton w Ohio. Aplikacja może teraz sama się aktualizować o nowe treści.
+Pierwsze trzy segmenty ożywają teraz jako serial animowany: załoga rozmawia ze sobą na streamie, w kabinie i w pomieszczeniu radiowym. Poprawki i nowe straszne momenty.
 ```

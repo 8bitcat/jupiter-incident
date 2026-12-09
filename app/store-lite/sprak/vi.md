@@ -28,8 +28,11 @@ Bạn tham gia một diễn đàn ẩn danh của những người săn tín hi�
 ĐÂY LÀ PHIÊN BẢN LITE MIỄN PHÍ
 Giải mã ba đoạn đầu tiên của bản ghi – ngày phóng, hành trình dài và lần đầu Theo phát sóng radio của Sao Mộc trên stream – bằng cách khóa sóng mang trong tín hiệu. Đọc phản ứng của diễn đàn sau mỗi đoạn.
 
+XEM PHI HÀNH ĐOÀN
+Ba đoạn này được trình chiếu như một series hoạt hình: phi hành đoàn trò chuyện với nhau trên stream, trong cabin và trong phòng radio.
+
 BẢN ĐẦY ĐỦ
-Bản đầy đủ, 2011 Jupiter Incident, có trọn mười hai đoạn, mười một minigame giải mã khác nhau, khoảnh khắc băng qua ống từ thông Io, camera khoang điều áp, những nhật ký cuối cùng và hai kết thúc.
+Bản đầy đủ, 2011 Jupiter Incident, có trọn mười tám đoạn, mười một minigame giải mã khác nhau, đêm tiếng gõ bắt đầu, khoảnh khắc băng qua ống từ thông Io, camera khoang điều áp, những nhật ký cuối cùng và hai kết thúc.
 
 – Một câu chuyện kinh dị found footage ngắn
 – Phi hành đoàn được lồng tiếng đầy đủ, phụ đề 15 ngôn ngữ
@@ -46,5 +49,5 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-Những khoảnh khắc rùng rợn mới giữa các phân đoạn: một thông báo bạn không ngờ tới, và nhật ký những gì đã gõ cửa khi bạn vắng mặt. Tyler giờ phát trực tiếp từ Dayton, Ohio. Ứng dụng giờ có thể tự cập nhật nội dung mới.
+Ba đoạn đầu giờ được trình chiếu như một series hoạt hình: phi hành đoàn trò chuyện với nhau trên stream, trong cabin và trong phòng radio. Sửa lỗi và thêm những khoảnh khắc rùng rợn mới.
 ```

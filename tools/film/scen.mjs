@@ -60,6 +60,9 @@ export const DELAR = {
   13: ['natt'], 4: ['io'], 5: ['logg'], 14: ['samtal'],
 };
 
+// realistisk skräck: rädslan och munnen måste stå uttryckligen, annars ser han «helt vanlig ut» (Carl 12-08)
+const SKRAMD = 'His face shows real fear: wide eyes, raised eyebrows, trembling lips, fast shallow breathing, sweat on his skin. His mouth opens and closes clearly on every syllable he says';
+
 export const SCENER = {
   // SEGMENT 1 – LAUNCH DAY: glada, första sändningen från rymden
   'start': [
@@ -490,13 +493,39 @@ export const SCENER = {
       lyssnar: 'Tyler blushes bright red across his cheeks, embarrassed, scratches the back of his head and laughs awkwardly',
     },
   ],
+  // Reklamfilmen som realistisk film (Carl 12-08: «helt realistisk film där karaktärerna rör munnen med läskig musik …
+  // tal som faktiskt skrämmer», «samma tema som innan … det blir reklamfilmen»): knackningarna ur kapitel 4, stående,
+  // närbild, en person per tagning. Körs med --real; inte i DELAR (går inte till spelet). Klipps av tools/film/reklam-real.mjs.
+  'reklam': [
+    { namn: 'reklam-1', plats: NATT_MORK, narbild: true, staende: true, fore: 0.8, svans: 1.2,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'frozen in the dark, eyes wide with fear, slowly turning his pale sweaty face toward the riveted metal hull wall beside him' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-02', satt: 'in a scared, shaky voice, staring at the wall' }], lyssnar: SKRAMD },
+    { namn: 'reklam-2', plats: NATT_MORK, narbild: true, staende: true, svans: 0.8,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'pressed close to the hull wall, pale, sweating, eyes wide with terror, breathing hard' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-04', satt: 'in a terrified, trembling voice, staring into the camera' }], lyssnar: SKRAMD },
+    { namn: 'reklam-3', plats: NATT, narbild: true, staende: true, svans: 1.0,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'pale and frightened in the cold blue glow of a monitor, eyes wide behind his glasses' }],
+      repliker: [{ vem: 'JUN', fil: 's13-07', satt: 'in a sharp, frightened voice' }], lyssnar: SKRAMD },
+    { namn: 'reklam-4', plats: NATT_MORK, narbild: true, staende: true, svans: 2.0,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'one trembling fist raised against the metal hull wall, about to knock, a terrified grimace, eyebrows pulled up in fear, eyes wide and wet, pale sweaty skin' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-08', satt: 'a tense, breathless whisper, then he knocks on the wall three times' }], lyssnar: SKRAMD },
+    { namn: 'reklam-5', plats: NATT_MORK, narbild: true, staende: true, svans: 0.8,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'backing away from the hull wall in panic, eyes following something moving along the wall, tears in his eyes, pale and sweating' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-09', satt: 'in panic, his voice cracking with fear' }], lyssnar: SKRAMD },
+    { namn: 'reklam-6', plats: NATT_MORK, narbild: true, staende: true, svans: 1.0,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'in the almost dark, terrified, tears on his cheeks, staring past the camera at the wall' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-11', satt: 'almost crying, his voice breaking' }], lyssnar: SKRAMD },
+    { namn: 'reklam-7', plats: NATT_MORK, narbild: true, staende: true, fore: 1.0, svans: 1.5,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'turning his head toward a dark sleeping bunk behind him, face frozen in horror, mouth falling open, eyes wide and wet, pale sweaty skin' }],
+      repliker: [{ vem: 'TYZ', fil: 's13-14', satt: 'in a horrified whisper, slowly realising something' }], lyssnar: SKRAMD },
+  ],
 };
 
 const DELAD = 'dramatic anime confrontation split screen: the frame is cut diagonally in two by a jagged glowing white-yellow lightning line from the top to the bottom';
 function stillText(tg) {
   if (tg.delad) { const [a, b] = tg.folk; return `${STILNU}. ${DELAD}. Left half: extreme close-up of ${FIGURER[a.vem]}, ${a.pose}, facing right toward the line, intense red and orange glow and sparks behind her. Right half: extreme close-up of ${FIGURER[b.vem]}, ${b.pose}, facing left toward the line, cold blue glow and crackling electricity behind him. Both faces large and clearly visible, mouths closed`; }
   const folk = tg.folk.map((f) => `${SIDA[f.sida]}, ${FIGURER[f.vem]}, ${f.pose}`).join('; ');
-  if (tg.folk.length === 1) return `${STILNU}. ${FIGURER[tg.folk[0].vem]}, ${tg.folk[0].pose}, in ${tg.plats}. Medium close-up, face clearly visible, mouth closed, eyes open`;
+  if (tg.folk.length === 1) return `${STILNU}. ${FIGURER[tg.folk[0].vem]}, ${tg.folk[0].pose}, in ${tg.plats}. ${tg.narbild ? 'Close-up portrait, the face fills most of the tall vertical frame' : 'Medium close-up'}, face clearly visible, mouth closed, eyes open`;
   return `${STILNU}. A medium shot of exactly ${tg.folk.length} people in ${tg.plats}: ${folk}. They are turned toward each other in three-quarter view, all faces clearly visible and the same size, mouths closed, eyes open`;
 }
 
@@ -504,6 +533,8 @@ function stillText(tg) {
 // undertexter i kryss-4 även med «no subtitles», Carl 12-08). Ljudet styr läpparna; prompten säger bara hur länge.
 const ord = (fil) => { const n = TEXT[fil].split(/\s+/).length; return n <= 4 ? 'a few short words' : n <= 10 ? 'one short sentence' : 'a couple of sentences'; };
 function videoText(tg) {
+  // --stum: munnen stängd hela tagningen, LatentSync ritar sedan munnen efter rösten (Carl 12-09: «rör sig inte munnen i synk»)
+  if (stum) return `${STILNU}. ${tg.plats}. ${tg.folk.map((f) => KORT[f.vem]).join('. ')}. ${NAMN[tg.folk[0].vem]} stares in silent terror, lips closed and relaxed, mouth shut the whole time, breathing fast through the nose. His face shows real fear: wide wet eyes, raised eyebrows, trembling chin, sweat on his skin. Natural blinking, small trembling head movements. Static camera.`;
   if (tg.delad) { const [a, b] = tg.folk; const [r1, r2] = tg.repliker;
     return `${STILNU}. ${DELAD}, the lightning flickers and crackles. Left half: extreme close-up of ${KORT[a.vem]} in red light. Right half: extreme close-up of ${KORT[b.vem]} in blue light. First ${NAMN[r1.vem]}, on the left, speaks ${r1.satt}. Then ${NAMN[r2.vem]}, on the right, answers ${r2.satt}. Only the person who is speaking moves their lips, in sync with every word; the other glares back silently with mouth closed. Their hair and the sparks move in the glow. Static camera.`; }
   const vem = tg.folk.map((f) => `${tg.folk.length > 1 ? SIDA[f.sida].replace(/^on/, 'On') + ' is ' : ''}${KORT[f.vem]}`).join('. ');
@@ -520,7 +551,7 @@ function videoText(tg) {
 
 // ljudet: replikerna efter varandra med kort paus
 function tidslinje(tg) {
-  let t = 0.3; const p = tg.paus ?? 0.35;
+  let t = tg.fore ?? 0.3; const p = tg.paus ?? 0.35;
   return tg.repliker.map((r) => { const d = langd(path.join(ROOT, 'audio', 'v', r.fil + '.mp3')); const o = { ...r, fran: t, till: t + d }; t += d + p; return o; });
 }
 function mix(tl, mapp, ut, slut) {
@@ -532,13 +563,18 @@ function mix(tl, mapp, ut, slut) {
 
 async function tagning(tg, bara, seed) {
   const tl = tidslinje(tg);
-  const slut = tl.at(-1).till + 0.6, bilder = Math.round((slut * 24) / 8) * 8 + 1, sek = (bilder - 1) / 24;
-  if (!bara || bara === 'bild') await ritaBild(tg.namn, stillText(tg), seed);
+  // svans: sekunder efter sista repliken (reaktion); staende: 576×1024 till reklamfilmen (Carl 12-08)
+  const slut = tl.at(-1).till + (tg.svans ?? 0.6), bilder = Math.round((slut * 24) / 8) * 8 + 1, sek = (bilder - 1) / 24;
+  const [w, h] = tg.staende ? [H, W] : [W, H];
+  if (!bara || bara === 'bild') await ritaBild(tg.namn, stillText(tg), seed, w, h);
   if (!bara || bara === 'video') {
     const wav = 'jupiter-prata-' + tg.namn + '.wav';
     mix(tl, 'v', path.join(INPUT, wav), sek);
+    // realistiskt: rösten jämnstark och stark, annars rör munnen sig knappt (Carl 12-08: «följer inte det han säger»)
+    if (stum) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', sek.toFixed(3), path.join(INPUT, wav)]);
+    else if (real) { const tmp = path.join(INPUT, 'tmp-' + wav); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(INPUT, wav), '-af', 'dynaudnorm=f=150:g=5:p=0.95,volume=1.5,alimiter=limit=0.95', '-ar', '48000', '-ac', '2', tmp]); fs.renameSync(tmp, path.join(INPUT, wav)); }
     console.log(videoText(tg));
-    await animera(tg.namn, videoText(tg), wav, bilder, seed);
+    await animera(tg.namn, videoText(tg), wav, bilder, seed, w, h);
   }
   if (!bara || bara === 'video' || bara === 'klipp') {
     const med = path.join(UT, tg.namn + '-bilder');
@@ -561,9 +597,12 @@ const arg = process.argv.slice(2), val = (n) => (arg.includes(n) ? arg[arg.index
 const bara = val('--bara'), bara1 = val('--tagning'), seed = +(val('--seed') || 2011), om = arg.includes('--om');
 const valda = arg.filter((a, i) => !a.startsWith('--') && !(arg[i - 1] || '').startsWith('--'));
 const scener = valda.length ? valda : Object.keys(SCENER);
-const real = arg.includes('--real'); if (real) STILNU = REAL;
+const real = arg.includes('--real') || arg.includes('--stum'), stum = arg.includes('--stum'); if (real) STILNU = REAL;
+// --stum: samma stillbild som real-<namn>, filerna heter real-stum-<namn>
 const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || bara1.split(',').includes(tg.namn))
-  .map((tg) => (real ? { ...tg, namn: 'real-' + tg.namn } : tg));
+  .map((tg) => (stum ? { ...tg, namn: 'real-stum-' + tg.namn } : real ? { ...tg, namn: 'real-' + tg.namn } : tg));
+if (stum) for (const tg of tagningar) { const fran = path.join(UT, tg.namn.replace('real-stum-', 'real-') + '.png'), till = path.join(UT, tg.namn + '.png'); if (!fs.existsSync(till) && fs.existsSync(fran)) fs.copyFileSync(fran, till);
+  const inn = path.join(INPUT, 'jupiter-prata-' + tg.namn + '.png'); if (fs.existsSync(till)) fs.copyFileSync(till, inn); }
 // Först alla stillbilder, sedan bildmodellen ur minnet, sedan videon. Annars ligger Z-Image och LTX-2 i RAM samtidigt
 // (≈ 40 GB) och datorn börjar swappa (12-07: LTX-2 laddade i 50 min utan att räkna).
 // --tider: film/del/tider.json åt spelet – för varje replik (sNN-MM) vilken tagning den ligger i och när den hörs

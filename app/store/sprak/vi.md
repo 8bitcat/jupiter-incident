@@ -12,7 +12,7 @@ Giải Mã Hộp Đen Sao Mộc
 
 **Promotional Text** (max 170)
 ```
-Năm 2011, buổi livestream đầu tiên rời Trái Đất đã tới Sao Mộc. Rồi khung chat bắt đầu trả lời trước khi có ai kịp gõ. Hãy giải mã hộp đen. Đừng chia sẻ nó.
+Năm 2011, buổi livestream đầu tiên rời Trái Đất đã tới Sao Mộc. Rồi khung chat trả lời trước khi có ai kịp gõ. Giờ là series hoạt hình kinh dị. Hãy giải mã hộp đen.
 ```
 
 **Description** (max 4,000)
@@ -23,11 +23,17 @@ Mười lăm năm sau, một tệp bắt đầu lan truyền trên mạng: HALCY
 
 Bạn tham gia một diễn đàn ẩn danh của những người săn tín hiệu, chọn một biệt danh và bắt đầu giải mã, từng đoạn một.
 
+MỘT GIÁ, TRỌN BỘ
+Đủ mười tám đoạn, mọi minigame, mọi tệp và cả hai kết thúc. Không mua trong ứng dụng, không thuê bao, không quảng cáo.
+
+XEM PHI HÀNH ĐOÀN
+Bản ghi được trình chiếu như một series hoạt hình: phi hành đoàn trò chuyện với nhau trên stream, cãi vã trong phòng radio và thì thầm suốt ca đêm trong khi có thứ gì đó gõ vào thân tàu. Những chương đầu đã có hoạt hình, và các chương tiếp theo sẽ đến qua các bản cập nhật miễn phí.
+
 GIẢI MÃ BẢN GHI
 Khóa sóng mang, sắp xếp lại các gói tin bị xáo trộn và tìm những con chữ ẩn trong tiếng nhiễu của phổ đồ. Mỗi câu đố bạn giải được sẽ mở khóa thêm một phần bản ghi.
 
-CHỨNG KIẾN MỌI CHUYỆN
-Mười hai đoạn: ngày phóng, hành trình dài, lần đầu Theo phát sóng radio của Sao Mộc trên stream, khoảnh khắc băng qua ống từ thông Io – khi bộ đếm người xem hiện bảy tỷ, cộng năm. Livestream, nhật ký riêng và một camera an ninh mà không hiểu sao lại có chat.
+MƯỜI TÁM ĐOẠN
+Ngày phóng, hành trình dài, lần đầu Theo phát sóng radio của Sao Mộc trên stream, đêm tiếng gõ bắt đầu, khoảnh khắc băng qua ống từ thông Io – khi bộ đếm người xem hiện bảy tỷ, cộng năm. Livestream, nhật ký riêng, một cuộc gọi tới 911 và một camera an ninh mà không hiểu sao lại có chat.
 
 ĐỌC CHỦ ĐỀ
 Sau mỗi đoạn, diễn đàn lại phản ứng. Có người kiểm tra dấu thời gian. Có người bắt đầu nghe thấy tiếng gõ cửa. Có người ngừng đăng bài.
@@ -35,10 +41,7 @@ Sau mỗi đoạn, diễn đàn lại phản ứng. Có người kiểm tra dấ
 MỘT TỆP, HAI KẾT THÚC
 Khi đã giải mã tất cả, bạn phải chọn: xóa sạch nó, hoặc nhân bản nó cho tất cả những người đang chờ.
 
-CHƠI MIỄN PHÍ
-Ba đoạn đầu miễn phí. Một lần mua sẽ mở khóa phần còn lại của tệp – thêm chín đoạn và cả hai kết thúc. Không thuê bao, không quảng cáo.
-
-– Một câu chuyện kinh dị found footage ngắn, khoảng 30–45 phút mỗi lượt chơi
+– Một câu chuyện kinh dị found footage cho một buổi tối dài
 – Phi hành đoàn được lồng tiếng đầy đủ, phụ đề 15 ngôn ngữ
 – Mọi âm thanh khác đều được tạo từ tiếng nhiễu radio – hãy đeo tai nghe
 – Không tài khoản, không quảng cáo, không thu thập dữ liệu cá nhân
@@ -49,4 +52,11 @@ Tác phẩm hư cấu. Halcyon, phi hành đoàn và tất cả mọi người t
 **Keywords** (max 100, commas without spaces)
 ```
 kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín hiệu,câu đố,cốt truyện,radio
+```
+
+**What's New** (max 4000)
+```
+Giờ đây mọi thứ đều đã bao gồm: một mức giá, đủ mười tám đoạn, không mua trong ứng dụng.
+
+Câu chuyện đã trở thành một series hoạt hình. Trong những chương đầu, phi hành đoàn trò chuyện với nhau trên stream, cãi vã trong phòng radio và thì thầm suốt đêm tiếng gõ bắt đầu. Các chương mới sẽ đến qua các bản cập nhật miễn phí.
 ```

@@ -28,8 +28,11 @@ Du går med i ett anonymt forum för signaljägare, väljer ett alias och börja
 DET HÄR ÄR DEN GRATIS LITE-VERSIONEN
 Avkoda inspelningens tre första segment – uppskjutningen, den långa resan och första gången Theo spelar upp Jupiters radio i streamen – genom att låsa bärvågen i signalen. Läs hur forumet reagerar efter varje segment.
 
+SE BESÄTTNINGEN
+De tre segmenten spelas upp som en animerad serie: besättningen pratar med varandra i streamen, i kabinen och i radiorummet.
+
 HELA SPELET
-Hela spelet, 2011 Jupiter Incident, har alla tolv segment, elva olika avkodningsminispel, passagen genom Io-flödesröret, luftslusskameran, de sista loggarna och två slut.
+Hela spelet, 2011 Jupiter Incident, har alla arton segment, elva olika avkodningsminispel, natten då knackningarna börjar, passagen genom Io-flödesröret, luftslusskameran, de sista loggarna och två slut.
 
 – En kort found footage-skräckberättelse
 – Hela besättningen har röster (på engelska), med undertexter på 15 språk
@@ -46,5 +49,5 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-Nya skrämslar mellan segmenten: en notis du inte väntade dig, och en logg över vad som knackade medan du var borta. Tyler streamar nu från Dayton, Ohio. Appen kan nu uppdatera sig själv med nytt innehåll.
+De tre första segmenten spelas nu upp som en animerad serie: besättningen pratar med varandra i streamen, i kabinen och i radiorummet. Rättningar och nya skrämslar.
 ```

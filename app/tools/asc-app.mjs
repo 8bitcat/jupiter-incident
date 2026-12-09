@@ -335,6 +335,48 @@ async function film() {
   throw new Error('filmen blev inte klar inom två minuter – kör koll senare');
 }
 
+// förhandsfilm (App Preview) för iPhone 6,5" (886×1920, 15–30 s) på alla språk – Carl 12-08: reklamfilmen som förhandsvisning
+//   node app/tools/asc-app.mjs forhand app/store/film/trailer.mp4 [--sprak en-US] [--om]
+async function forhand() {
+  const fil = args.find((a, i) => i > 0 && !a.startsWith('--') && a !== cmd && !(args[i - 1] || '').startsWith('--'));
+  if (!fil || !fs.existsSync(fil)) throw new Error('ange filen: node app/tools/asc-app.mjs forhand <fil.mp4>');
+  const app = await appen(), v = await versionAv(app);
+  const bara = opt('sprak', '') ? opt('sprak', '').split(',') : null;
+  const buf = fs.readFileSync(fil), fileName = path.basename(fil), md5 = crypto.createHash('md5').update(buf).digest('hex');
+  for (const l of await alla(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)) {
+    if (bara && !bara.includes(l.attributes.locale)) continue;
+    const sets = await alla(`/v1/appStoreVersionLocalizations/${l.id}/appPreviewSets`);
+    let set = sets.find((x) => x.attributes.previewType === 'IPHONE_65');
+    if (!set) set = (await call('POST', '/v1/appPreviewSets', { data: { type: 'appPreviewSets', attributes: { previewType: 'IPHONE_65' }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', l.id) } } })).data;
+    const gamla = await alla(`/v1/appPreviewSets/${set.id}/appPreviews`);
+    if (gamla.length && !args.includes('--om')) { console.log(`- ${l.attributes.locale}: förhandsfilm finns redan (--om byter)`); continue; }
+    for (const g of gamla) await call('DELETE', `/v1/appPreviews/${g.id}`);
+    const r = await call('POST', '/v1/appPreviews', { data: { type: 'appPreviews', attributes: { fileName, fileSize: buf.length, mimeType: 'video/mp4', previewFrameTimeCode: '00:00:05:00' }, relationships: { appPreviewSet: rel('appPreviewSets', set.id) } } });
+    for (const op of r.data.attributes.uploadOperations) {
+      const h = {}; for (const x of op.requestHeaders) h[x.name] = x.value;
+      const u = await fetch(op.url, { method: op.method, headers: h, body: buf.subarray(op.offset, op.offset + op.length) });
+      if (!u.ok) throw new Error(`uppladdningen: ${u.status} ${await u.text()}`);
+    }
+    await call('PATCH', `/v1/appPreviews/${r.data.id}`, { data: { type: 'appPreviews', id: r.data.id, attributes: { uploaded: true, sourceFileChecksum: md5 } } });
+    console.log(`✓ ${l.attributes.locale}: förhandsfilm uppladdad (${(buf.length / 1e6).toFixed(1)} MB), Apple bearbetar den`);
+  }
+}
+
+// läget för förhandsfilmerna: COMPLETE = klar, FAILED = Apple nekade filen
+async function forhandkoll() {
+  const app = await appen(), v = await versionAv(app), rakna = {};
+  for (const l of await alla(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)) {
+    for (const s of await alla(`/v1/appStoreVersionLocalizations/${l.id}/appPreviewSets`)) {
+      for (const p of await alla(`/v1/appPreviewSets/${s.id}/appPreviews`)) {
+        const st = p.attributes.assetDeliveryState?.state || '?';
+        rakna[st] = (rakna[st] || 0) + 1;
+        if (st !== 'COMPLETE') console.log(`  ${l.attributes.locale} ${p.attributes.fileName}: ${st} ${JSON.stringify(p.attributes.assetDeliveryState?.errors || [])}`);
+      }
+    }
+  }
+  console.log(`förhandsfilmer: ${JSON.stringify(rakna)}`);
+}
+
 // ny App Store-version (t.ex. 1.1) när den förra är ute – texterna och bilderna fylls sedan med version/bilder
 async function nyversion() {
   const app = await appen(), vs = opt('version', '');
@@ -360,6 +402,6 @@ async function autoslapp() {
   console.log(`✓ ${app.attributes.name} ${v.attributes.versionString} släpps automatiskt när den är godkänd`);
 }
 
-const K = { koll, info, version, bilder, granskning, film, pris, betalpris, bygge, skicka, slapp, autoslapp, nyversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Kvar före inskick: film från iPhone (node app/tools/asc-app.mjs film <fil>) och Carls ja (skicka).'); } };
+const K = { koll, info, version, bilder, granskning, film, forhand, forhandkoll, pris, betalpris, bygge, skicka, slapp, autoslapp, nyversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Kvar före inskick: film från iPhone (node app/tools/asc-app.mjs film <fil>) och Carls ja (skicka).'); } };
 if (!K[cmd]) { console.log('okänt kommando', cmd); process.exit(1); }
 await K[cmd]();

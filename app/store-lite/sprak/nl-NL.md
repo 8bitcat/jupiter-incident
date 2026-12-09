@@ -28,8 +28,11 @@ Je sluit je aan bij een anoniem forum van signaaljagers, kiest een naam en begin
 DIT IS DE GRATIS LITE-VERSIE
 Decodeer de eerste drie segmenten van de opname – de lanceringsdag, de lange overtocht en de eerste keer dat Theo de radio van Jupiter laat horen op de stream – door de draaggolf in het signaal te vergrendelen. Lees hoe het forum na elk segment reageert.
 
+ZIE DE BEMANNING
+De drie segmenten worden afgespeeld als animatieserie: de bemanning praat met elkaar op de stream, in de cabine en in de radiokamer.
+
 DE VOLLEDIGE GAME
-De volledige game, 2011 Jupiter Incident, heeft alle twaalf segmenten, elf verschillende decodeerminigames, het kruisen van de Io-fluxbuis, de luchtsluiscamera, de laatste logs en twee eindes.
+De volledige game, 2011 Jupiter Incident, heeft alle achttien segmenten, elf verschillende decodeerminigames, de nacht dat het geklop begint, het kruisen van de Io-fluxbuis, de luchtsluiscamera, de laatste logs en twee eindes.
 
 – Een kort found footage-horrorverhaal
 – Een volledig ingesproken bemanning, met ondertitels in 15 talen
@@ -46,5 +49,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-Nieuwe schrikmomenten tussen de segmenten: een melding die je niet verwachtte, en een log van wat er klopte terwijl je weg was. Tyler streamt nu vanuit Dayton, Ohio. De app kan zichzelf nu bijwerken met nieuwe inhoud.
+De eerste drie segmenten worden nu afgespeeld als animatieserie: de bemanning praat met elkaar op de stream, in de cabine en in de radiokamer. Verbeteringen en nieuwe schrikmomenten.
 ```

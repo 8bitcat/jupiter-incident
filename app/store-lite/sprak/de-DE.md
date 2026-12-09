@@ -28,8 +28,11 @@ Du trittst einem anonymen Board von Signaljägern bei, wählst einen Namen und b
 DAS IST DIE KOSTENLOSE LITE-VERSION
 Entschlüssle die ersten drei Segmente der Aufnahme – den Starttag, den langen Flug und das erste Mal, als Theo das Radiorauschen des Jupiter im Stream abspielt –, indem du die Trägerwelle im Signal einfängst. Lies, wie das Board nach jedem Segment reagiert.
 
+ERLEBE DIE CREW
+Die drei Segmente laufen als Animationsserie: Die Crew redet miteinander im Stream, in der Kabine und im Funkraum.
+
 DAS VOLLSTÄNDIGE SPIEL
-Das vollständige Spiel, 2011 Jupiter Incident, hat alle zwölf Segmente, elf verschiedene Entschlüsselungs-Minispiele, die Durchquerung der Io-Flussröhre, die Kamera in der Luftschleuse, die letzten Logbücher und zwei Enden.
+Das vollständige Spiel, 2011 Jupiter Incident, hat alle achtzehn Segmente, elf verschiedene Entschlüsselungs-Minispiele, die Nacht, in der das Klopfen beginnt, die Durchquerung der Io-Flussröhre, die Kamera in der Luftschleuse, die letzten Logbücher und zwei Enden.
 
 – Eine kurze Found-Footage-Horrorgeschichte
 – Vollständig vertonte Crew, mit Untertiteln in 15 Sprachen
@@ -46,5 +49,5 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-Neue Schockmomente zwischen den Segmenten: eine Mitteilung, mit der du nicht gerechnet hast, und ein Protokoll dessen, was geklopft hat, während du weg warst. Tyler streamt jetzt aus Dayton, Ohio. Die App kann sich jetzt selbst mit neuen Inhalten aktualisieren.
+Die ersten drei Segmente laufen jetzt als Animationsserie: Die Crew redet miteinander im Stream, in der Kabine und im Funkraum. Fehlerbehebungen und neue Schockmomente.
 ```

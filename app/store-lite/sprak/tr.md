@@ -28,8 +28,11 @@ Sinyal avcılarının toplandığı anonim bir foruma katılıyor, bir rumuz se�
 BU, ÜCRETSİZ LITE SÜRÜMÜ
 Sinyaldeki taşıyıcı dalgayı kilitleyerek kaydın ilk üç segmentini çöz: fırlatma günü, uzun yolculuk ve Theo'nun Jüpiter'in radyo sesini yayında ilk kez çaldığı an. Her segmentten sonra forumun nasıl tepki verdiğini oku.
 
+EKİBİ İZLE
+Üç segment, animasyonlu bir dizi olarak oynatılıyor: ekip yayında, kabinde ve telsiz odasında birbiriyle konuşuyor.
+
 TAM OYUN
-Tam oyun, 2011 Jupiter Incident, on iki segmentin tamamını, on bir farklı şifre çözme mini oyununu, Io akı tüpü geçişini, hava kilidi kamerasını, son günlükleri ve iki sonu içerir.
+Tam oyun, 2011 Jupiter Incident, on sekiz segmentin tamamını, on bir farklı şifre çözme mini oyununu, vuruşların başladığı geceyi, Io akı tüpü geçişini, hava kilidi kamerasını, son günlükleri ve iki sonu içerir.
 
 – Kısa bir found footage korku hikâyesi
 – Baştan sona seslendirilmiş bir ekip, 15 dilde altyazı
@@ -46,5 +49,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-Segmentler arasında yeni korkular: beklemediğin bir bildirim ve sen yokken neyin kapıyı çaldığının kaydı. Tyler artık Dayton, Ohio'dan yayın yapıyor. Uygulama artık yeni içerikle kendini güncelleyebiliyor.
+İlk üç segment artık animasyonlu bir dizi olarak oynatılıyor: ekip yayında, kabinde ve telsiz odasında birbiriyle konuşuyor. Düzeltmeler ve yeni korkular.
 ```

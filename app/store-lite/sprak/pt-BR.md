@@ -28,8 +28,11 @@ Você entra num fórum anônimo de caçadores de sinais, escolhe um nick e come�
 ESTA É A VERSÃO LITE GRATUITA
 Decodifique os três primeiros segmentos da gravação – o dia do lançamento, o longo cruzeiro e a primeira vez que o Theo toca o rádio de Júpiter na live – travando a onda portadora do sinal. Veja como o fórum reage depois de cada segmento.
 
+VEJA A TRIPULAÇÃO
+Os três segmentos viram uma série animada: a tripulação conversa entre si na live, na cabine e na sala de rádio.
+
 O JOGO COMPLETO
-O jogo completo, 2011 Jupiter Incident, tem os doze segmentos, onze minigames de decodificação diferentes, a travessia do tubo de fluxo de Io, a câmera da eclusa de ar, os últimos diários e dois finais.
+O jogo completo, 2011 Jupiter Incident, tem os dezoito segmentos, onze minigames de decodificação diferentes, a noite em que as batidas começam, a travessia do tubo de fluxo de Io, a câmera da eclusa de ar, os últimos diários e dois finais.
 
 – Uma história curta de terror found footage
 – Tripulação totalmente dublada, com legendas em 15 idiomas
@@ -46,5 +49,5 @@ terror,medo,mistério,espaço,alien,sinal,história,enigma,quebra-cabeça,rádio
 
 **What's New** (max 4000)
 ```
-Novos sustos entre os segmentos: uma notificação que você não esperava e um registro do que bateu enquanto você estava fora. Tyler agora transmite de Dayton, Ohio. O app agora pode se atualizar sozinho com conteúdo novo.
+Os três primeiros segmentos agora viram uma série animada: a tripulação conversa entre si na live, na cabine e na sala de rádio. Correções e novos sustos.
 ```

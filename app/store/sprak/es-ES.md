@@ -14,7 +14,7 @@ Decodifica la caja negra
 
 **Promotional Text** (max 170)
 ```
-En 2011, el primer stream fuera de la Tierra llegó a Júpiter. Y el chat empezó a responder antes de que nadie escribiera. Decodifica la caja negra. No la compartas.
+En 2011, el primer stream fuera de la Tierra llegó a Júpiter. El chat respondió antes de que nadie escribiera. Ahora, serie animada de terror. Decodifica la caja negra.
 ```
 
 **Description** (max 4,000)
@@ -25,11 +25,17 @@ Quince años después empieza a circular un archivo: HALCYON_FDR.bin. El registr
 
 Te unes a un foro anónimo de cazadores de señales, eliges un alias y empiezas a decodificarlo, segmento a segmento.
 
+UN PRECIO, TODO INCLUIDO
+Los dieciocho segmentos, todos los minijuegos, todos los archivos y los dos finales. Sin compras dentro de la app, sin suscripción, sin anuncios.
+
+MIRA A LA TRIPULACIÓN
+La grabación se reproduce como una serie animada: la tripulación habla entre sí en el stream, discute en la sala de radio y susurra durante el turno de noche mientras algo golpea el casco. Los primeros capítulos ya están animados y llegarán más con actualizaciones gratuitas.
+
 DECODIFICA LA GRABACIÓN
 Fija la onda portadora, vuelve a ordenar los paquetes desordenados y encuentra las palabras escondidas en el ruido de un espectrograma. Cada puzle que resuelves desbloquea un fragmento de la grabación.
 
-MIRA CÓMO SUCEDE
-Doce segmentos: el día del lanzamiento, el largo crucero, la primera vez que Theo pone la radio de Júpiter en el stream, el cruce del tubo de flujo de Io, cuando el contador de espectadores marca siete mil millones… más cinco. Streams en vivo, registros privados y una cámara de seguridad que, de algún modo, tiene chat.
+DIECIOCHO SEGMENTOS
+El día del lanzamiento, el largo crucero, la primera vez que Theo pone la radio de Júpiter en el stream, la noche en que empiezan los golpes, el cruce del tubo de flujo de Io, cuando el contador de espectadores marca siete mil millones… más cinco. Streams en vivo, registros privados, una llamada al 911 y una cámara de seguridad que, de algún modo, tiene chat.
 
 LEE EL HILO
 Después de cada segmento, el foro reacciona. Alguien revisa las marcas de tiempo. Alguien empieza a oír golpes. Alguien deja de publicar.
@@ -37,10 +43,7 @@ Después de cada segmento, el foro reacciona. Alguien revisa las marcas de tiemp
 UN ARCHIVO, DOS FINALES
 Cuando todo esté decodificado, tú decides: purgarlo o replicarlo para todos los que están esperando.
 
-EMPIEZA GRATIS
-Los tres primeros segmentos son gratis. Una sola compra desbloquea el resto del archivo: nueve segmentos más y los dos finales. Sin suscripción ni anuncios.
-
-– Una breve historia de terror found footage, de unos 30–45 minutos por partida
+– Una historia de terror found footage para una noche larga
 – Tripulación con voces completas y subtítulos en 15 idiomas
 – Todos los demás sonidos están hechos con ruido de radio: juega con auriculares
 – Sin cuentas, sin anuncios, sin recopilar datos personales
@@ -51,4 +54,11 @@ Obra de ficción. Halcyon, su tripulación y todos los usuarios del foro son inv
 **Keywords** (max 100, commas without spaces – words in the name and subtitle are indexed anyway)
 ```
 terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspenso,found footage
+```
+
+**What's New** (max 4000)
+```
+Ahora todo está incluido: un solo precio, los dieciocho segmentos y ninguna compra dentro de la app.
+
+La historia se ha convertido en una serie animada. En los primeros capítulos, la tripulación habla entre sí en el stream, discute en la sala de radio y susurra durante la noche en que empiezan los golpes. Llegarán más capítulos con actualizaciones gratuitas.
 ```

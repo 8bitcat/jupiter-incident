@@ -28,8 +28,11 @@ Vous rejoignez un forum anonyme de chasseurs de signaux, choisissez un pseudo et
 VOICI LA VERSION LITE GRATUITE
 Décodez les trois premiers segments de l'enregistrement – le jour du lancement, la longue croisière et la première fois que Theo diffuse en live la radio de Jupiter – en calant l'onde porteuse du signal. Lisez la réaction du forum après chaque segment.
 
+REGARDEZ L'ÉQUIPAGE
+Les trois segments se déroulent comme une série animée : l'équipage se parle en live, dans la cabine et dans la salle radio.
+
 LE JEU COMPLET
-Le jeu complet, 2011 Jupiter Incident, contient les douze segments, onze mini-jeux de décodage différents, la traversée du tube de flux d'Io, la caméra du sas, les derniers journaux et deux fins.
+Le jeu complet, 2011 Jupiter Incident, contient les dix-huit segments, onze mini-jeux de décodage différents, la nuit où les coups commencent, la traversée du tube de flux d'Io, la caméra du sas, les derniers journaux et deux fins.
 
 – Une courte histoire d'horreur found footage
 – Un équipage entièrement doublé, sous-titré en 15 langues
@@ -46,5 +49,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-De nouvelles frayeurs entre les segments : une notification inattendue, et un journal de ce qui a frappé pendant ton absence. Tyler diffuse désormais depuis Dayton, dans l'Ohio. L'app peut maintenant se mettre à jour toute seule avec du nouveau contenu.
+Les trois premiers segments se déroulent désormais comme une série animée : l'équipage se parle en live, dans la cabine et dans la salle radio. Corrections et nouvelles frayeurs.
 ```

@@ -12,7 +12,7 @@ Afkod den sorte boks
 
 **Promotional Text** (max 170)
 ```
-I 2011 nåede den første livestream, der forlod Jorden, frem til Jupiter. Så begyndte chatten at svare, før nogen havde skrevet. Afkod den sorte boks. Del den ikke.
+I 2011 nåede den første livestream fra Jorden frem til Jupiter. Så begyndte chatten at svare, før nogen havde skrevet. Nu som animeret gyserserie. Afkod den sorte boks.
 ```
 
 **Description** (max 4,000)
@@ -23,11 +23,17 @@ Femten år senere begynder en fil at gå rundt: HALCYON_FDR.bin. Flyverekorderen
 
 Du melder dig ind på et anonymt forum for signaljægere, vælger et brugernavn og begynder at afkode den, segment for segment.
 
+ÉN PRIS, ALT ER MED
+Alle atten segmenter, alle minispil, alle filer og begge slutninger. Ingen køb i appen, intet abonnement, ingen reklamer.
+
+SE BESÆTNINGEN
+Optagelsen afspilles som en animeret serie: besætningen taler med hinanden på streamen, skændes i radiorummet og hvisker sig gennem nattevagten, mens noget banker på skroget. De første kapitler er animeret nu, og flere kommer med gratis opdateringer.
+
 AFKOD OPTAGELSEN
 Lås bærebølgen, sæt forvanskede pakker i den rigtige rækkefølge, og find ordene, der gemmer sig i støjen på et spektrogram. Hver gåde, du løser, låser et stykke af optagelsen op.
 
-SE DET SKE
-Tolv segmenter: opsendelsesdagen, den lange overfart, første gang Theo spiller Jupiters radiostøj på streamen, krydsningen af Io-fluxrøret – da seertælleren viser syv milliarder plus fem. Livestreams, private logs og et overvågningskamera, der på en eller anden måde har en chat.
+ATTEN SEGMENTER
+Opsendelsesdagen, den lange overfart, første gang Theo spiller Jupiters radiostøj på streamen, natten hvor bankelydene begynder, krydsningen af Io-fluxrøret – da seertælleren viser syv milliarder plus fem. Livestreams, private logs, et opkald til 911 og et overvågningskamera, der på en eller anden måde har en chat.
 
 LÆS TRÅDEN
 Efter hvert segment reagerer forummet. Nogen tjekker tidsstemplerne. Nogen begynder at høre banken. Nogen holder op med at skrive.
@@ -35,10 +41,7 @@ Efter hvert segment reagerer forummet. Nogen tjekker tidsstemplerne. Nogen begyn
 ÉN FIL, TO SLUTNINGER
 Når alt er afkodet, vælger du: udslet den, eller spejl den til alle dem, der venter.
 
-GRATIS AT BEGYNDE
-De første tre segmenter er gratis. Ét køb låser resten af filen op – ni segmenter mere og begge slutninger. Intet abonnement, ingen reklamer.
-
-– En kort found footage-gyser, cirka 30–45 minutter pr. gennemspilning
+– En found footage-gyser til en lang aften
 – En besætning med fulde stemmer og undertekster på 15 sprog
 – Al anden lyd er lavet af radiostøj – spil med høretelefoner
 – Ingen konti, ingen reklamer, ingen indsamling af persondata
@@ -49,4 +52,11 @@ Fiktion. Halcyon, besætningen og alle på forummet er opdigtede.
 **Keywords** (max 100)
 ```
 gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,gåde,radio,thriller
+```
+
+**What's New** (max 4000)
+```
+Nu er alt med: én pris, alle atten segmenter, ingen køb i appen.
+
+Historien er blevet til en animeret serie. I de første kapitler taler besætningen med hinanden på streamen, skændes i radiorummet og hvisker sig gennem natten, hvor bankelydene begynder. Flere kapitler kommer med gratis opdateringer.
 ```

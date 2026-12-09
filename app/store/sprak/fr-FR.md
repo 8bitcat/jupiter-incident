@@ -12,7 +12,7 @@ Décodez la boîte noire
 
 **Promotional Text** (max 170)
 ```
-En 2011, le premier livestream à quitter la Terre atteignait Jupiter. Puis le chat s'est mis à répondre avant qu'on écrive. Décodez la boîte noire. Ne la partagez pas.
+En 2011, le premier livestream à quitter la Terre atteignait Jupiter. Puis le chat a répondu avant qu'on écrive. Désormais en série animée. Décodez la boîte noire.
 ```
 
 **Description** (max 4,000)
@@ -23,11 +23,17 @@ Quinze ans plus tard, un fichier se met à circuler : HALCYON_FDR.bin. L'enregis
 
 Vous rejoignez un forum anonyme de chasseurs de signaux, choisissez un pseudo et commencez à le décoder, segment après segment.
 
+UN SEUL PRIX, TOUT EST INCLUS
+Les dix-huit segments, tous les mini-jeux, tous les fichiers et les deux fins. Aucun achat intégré, pas d'abonnement, pas de pub.
+
+REGARDEZ L'ÉQUIPAGE
+L'enregistrement se déroule comme une série animée : l'équipage se parle en live, se dispute dans la salle radio et chuchote pendant le quart de nuit, tandis que quelque chose frappe contre la coque. Les premiers chapitres sont déjà animés, et d'autres arrivent avec des mises à jour gratuites.
+
 DÉCODEZ L'ENREGISTREMENT
 Calez l'onde porteuse, remettez dans l'ordre des paquets mélangés et trouvez les mots cachés dans le bruit d'un spectrogramme. Chaque énigme résolue libère un morceau de l'enregistrement.
 
-REGARDEZ LE DRAME SE DÉROULER
-Douze segments : le jour du lancement, la longue croisière, la première fois que Theo diffuse en live la radio de Jupiter, la traversée du tube de flux d'Io – quand le compteur de spectateurs affiche sept milliards. Plus cinq. Des lives, des journaux privés et une caméra de surveillance qui, on ne sait comment, a un chat.
+DIX-HUIT SEGMENTS
+Le jour du lancement, la longue croisière, la première fois que Theo diffuse en live la radio de Jupiter, la nuit où les coups commencent, la traversée du tube de flux d'Io – quand le compteur de spectateurs affiche sept milliards. Plus cinq. Des lives, des journaux privés, un appel au 911 et une caméra de surveillance qui, on ne sait comment, a un chat.
 
 LISEZ LE FIL
 Après chaque segment, le forum réagit. Quelqu'un vérifie les horodatages. Quelqu'un commence à entendre frapper. Quelqu'un arrête de poster.
@@ -35,10 +41,7 @@ Après chaque segment, le forum réagit. Quelqu'un vérifie les horodatages. Que
 UN FICHIER, DEUX FINS
 Quand tout est décodé, à vous de choisir : le purger, ou en faire un miroir pour tous ceux qui attendent.
 
-GRATUIT POUR COMMENCER
-Les trois premiers segments sont gratuits. Un seul achat débloque le reste du fichier – neuf segments de plus et les deux fins. Pas d'abonnement, pas de pub.
-
-– Une courte histoire d'horreur found footage, environ 30 à 45 minutes par partie
+– Une histoire d'horreur found footage pour une longue soirée
 – Un équipage entièrement doublé, sous-titré en 15 langues
 – Tous les autres sons sont faits de bruit radio – jouez avec un casque
 – Pas de compte, pas de pub, aucune donnée personnelle collectée
@@ -49,4 +52,11 @@ Les trois premiers segments sont gratuits. Un seul achat débloque le reste du f
 **Keywords** (max 100)
 ```
 horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigme,radio,thriller
+```
+
+**What's New** (max 4000)
+```
+Désormais, tout est inclus : un seul prix, les dix-huit segments, aucun achat intégré.
+
+L'histoire est devenue une série animée. Dans les premiers chapitres, l'équipage se parle en live, se dispute dans la salle radio et chuchote pendant la nuit où les coups commencent. D'autres chapitres arrivent avec des mises à jour gratuites.
 ```

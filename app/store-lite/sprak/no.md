@@ -28,8 +28,11 @@ Du blir med i et anonymt forum for signaljegere, velger et kallenavn og begynner
 DETTE ER DEN GRATIS LITE-VERSJONEN
 Dekod de tre første segmentene av opptaket – oppskytingen, den lange reisen og første gang Theo spiller av Jupiters radio på streamen – ved å låse bærebølgen i signalet. Les hvordan forumet reagerer etter hvert segment.
 
+SE MANNSKAPET
+De tre segmentene spilles av som en animert serie: mannskapet snakker med hverandre på streamen, i kabinen og i radiorommet.
+
 HELE SPILLET
-Hele spillet, 2011 Jupiter Incident, har alle tolv segmentene, elleve ulike dekodingsminispill, passeringen av Io-fluksrøret, luftslusekameraet, de siste loggene og to slutter.
+Hele spillet, 2011 Jupiter Incident, har alle atten segmentene, elleve ulike dekodingsminispill, natten da bankingen begynner, passeringen av Io-fluksrøret, luftslusekameraet, de siste loggene og to slutter.
 
 – En kort found footage-skrekkhistorie
 – Hele mannskapet har stemmer (på engelsk), med undertekster på 15 språk
@@ -46,5 +49,5 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-Nye skremmøyeblikk mellom segmentene: et varsel du ikke ventet, og en logg over hva som banket mens du var borte. Tyler strømmer nå fra Dayton, Ohio. Appen kan nå oppdatere seg selv med nytt innhold.
+De tre første segmentene spilles nå av som en animert serie: mannskapet snakker med hverandre på streamen, i kabinen og i radiorommet. Feilrettinger og nye skremmøyeblikk.
 ```

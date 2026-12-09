@@ -12,7 +12,7 @@ Pecahkan Kode Kotak Hitam
 
 **Promotional Text** (max 170)
 ```
-Tahun 2011, livestream pertama yang meninggalkan Bumi tiba di Jupiter. Lalu chat mulai menjawab sebelum ada yang mengetik. Dekode kotak hitamnya. Jangan disebarkan.
+Tahun 2011, livestream pertama dari Bumi tiba di Jupiter. Lalu chat mulai menjawab sebelum ada yang mengetik. Kini jadi serial animasi horor. Dekode kotak hitamnya.
 ```
 
 **Description** (max 4,000)
@@ -23,11 +23,17 @@ Lima belas tahun kemudian, sebuah file mulai beredar: HALCYON_FDR.bin. Perekam d
 
 Kamu bergabung dengan forum anonim para pemburu sinyal, memilih nama, lalu mulai mendekodenya, segmen demi segmen.
 
+SATU HARGA, SEMUA SUDAH TERMASUK
+Kedelapan belas segmen, semua minigame, semua file, dan kedua akhir cerita. Tanpa pembelian dalam aplikasi, tanpa langganan, tanpa iklan.
+
+SAKSIKAN PARA KRU
+Rekaman diputar sebagai serial animasi: para kru saling bicara di stream, bertengkar di ruang radio, dan berbisik sepanjang shift malam sementara sesuatu mengetuk lambung kapal. Bab-bab pertama sudah dianimasikan, dan bab berikutnya datang lewat pembaruan gratis.
+
 DEKODE REKAMANNYA
 Kunci gelombang pembawa, susun kembali paket yang teracak, dan temukan kata-kata yang tersembunyi di dalam derau spektrogram. Setiap teka-teki yang kamu pecahkan membuka sepotong rekaman.
 
-SAKSIKAN SEMUANYA TERJADI
-Dua belas segmen: hari peluncuran, perjalanan panjang, saat pertama kali Theo memutar suara radio Jupiter di stream, perlintasan tabung fluks Io – ketika penghitung penonton menunjukkan tujuh miliar, tambah lima. Livestream, log pribadi, dan kamera keamanan yang entah bagaimana punya chat.
+DELAPAN BELAS SEGMEN
+Hari peluncuran, perjalanan panjang, saat pertama kali Theo memutar suara radio Jupiter di stream, malam ketika ketukan dimulai, perlintasan tabung fluks Io – ketika penghitung penonton menunjukkan tujuh miliar, tambah lima. Livestream, log pribadi, panggilan ke 911, dan kamera keamanan yang entah bagaimana punya chat.
 
 BACA THREAD-NYA
 Setelah setiap segmen, forum bereaksi. Ada yang memeriksa cap waktu. Ada yang mulai mendengar ketukan. Ada yang berhenti posting.
@@ -35,10 +41,7 @@ Setelah setiap segmen, forum bereaksi. Ada yang memeriksa cap waktu. Ada yang mu
 SATU FILE, DUA AKHIR
 Setelah semuanya terdekode, kamu yang memilih: musnahkan file itu, atau gandakan untuk semua orang yang sedang menunggu.
 
-GRATIS UNTUK DIMULAI
-Tiga segmen pertama gratis. Satu kali pembelian membuka sisa file – sembilan segmen lagi dan kedua akhir cerita. Tanpa langganan, tanpa iklan.
-
-– Cerita horor found footage yang singkat, sekitar 30–45 menit sekali main
+– Cerita horor found footage untuk satu malam panjang
 – Kru dengan suara lengkap, subtitel dalam 15 bahasa
 – Semua suara lain dibuat dari derau radio – mainkan dengan headphone
 – Tanpa akun, tanpa iklan, tanpa pengumpulan data pribadi
@@ -49,4 +52,11 @@ Karya fiksi. Halcyon, krunya, dan semua orang di forum adalah rekaan.
 **Keywords** (max 100, commas without spaces)
 ```
 horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,thriller,hantu
+```
+
+**What's New** (max 4000)
+```
+Sekarang semuanya sudah termasuk: satu harga, kedelapan belas segmen, tanpa pembelian dalam aplikasi.
+
+Ceritanya kini menjadi serial animasi. Di bab-bab pertama, para kru saling bicara di stream, bertengkar di ruang radio, dan berbisik sepanjang malam ketika ketukan dimulai. Bab-bab berikutnya datang lewat pembaruan gratis.
 ```

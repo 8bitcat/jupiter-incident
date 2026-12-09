@@ -12,7 +12,7 @@ Avkoda svarta lådan
 
 **Promotional Text** (max 170)
 ```
-2011 nådde den första livestreamen som lämnat jorden fram till Jupiter. Sedan började chatten svara innan någon hunnit skriva. Avkoda svarta lådan. Dela den inte.
+2011 nådde den första livestreamen från jorden fram till Jupiter. Sedan började chatten svara innan någon skrivit. Nu som animerad skräckserie. Avkoda svarta lådan.
 ```
 
 **Description** (max 4,000)
@@ -23,11 +23,17 @@ Femton år senare börjar en fil gå runt på nätet: HALCYON_FDR.bin. Färdregi
 
 Du går med i ett anonymt forum för signaljägare, väljer ett alias och börjar avkoda den, segment för segment.
 
+ETT PRIS, ALLT INGÅR
+Alla arton segment, alla minispel, alla filer och båda sluten. Inga köp i appen, ingen prenumeration, ingen reklam.
+
+SE BESÄTTNINGEN
+Inspelningen spelas upp som en animerad serie: besättningen pratar med varandra i streamen, grälar i radiorummet och viskar sig igenom nattpasset medan något knackar på skrovet. De första kapitlen är animerade nu, och fler kommer med gratis uppdateringar.
+
 AVKODA INSPELNINGEN
 Lås bärvågen, lägg trasslade paket i rätt ordning och hitta orden som gömmer sig i bruset i ett spektrogram. Varje pussel du löser låser upp en bit av inspelningen.
 
-SE DET HÄNDA
-Tolv segment: uppskjutningen, den långa resan, första gången Theo spelar upp Jupiters radio i streamen, passagen genom Io-flödesröret – när tittarräknaren visar sju miljarder, plus fem. Livestreamar, privata loggar och en övervakningskamera som på något sätt har en chatt.
+ARTON SEGMENT
+Uppskjutningen, den långa resan, första gången Theo spelar upp Jupiters radio i streamen, natten då knackningarna börjar, passagen genom Io-flödesröret – när tittarräknaren visar sju miljarder, plus fem. Livestreamar, privata loggar, ett samtal till 911 och en övervakningskamera som på något sätt har en chatt.
 
 LÄS TRÅDEN
 Efter varje segment reagerar forumet. Någon kollar tidsstämplarna. Någon börjar höra knackningar. Någon slutar posta.
@@ -35,10 +41,7 @@ Efter varje segment reagerar forumet. Någon kollar tidsstämplarna. Någon bör
 EN FIL, TVÅ SLUT
 När allt är avkodat väljer du: radera den, eller spegla den åt alla som väntar.
 
-GRATIS ATT BÖRJA
-De tre första segmenten är gratis. Ett enda köp låser upp resten av filen – nio segment till och båda sluten. Ingen prenumeration, ingen reklam.
-
-– En kort found footage-skräckberättelse, cirka 30–45 minuter per genomspelning
+– En found footage-skräckberättelse för en lång kväll
 – Hela besättningen har röster (på engelska), med undertexter på 15 språk
 – Alla andra ljud är gjorda av radiobrus – spela med hörlurar
 – Inga konton, ingen reklam, inga personuppgifter samlas in
@@ -49,4 +52,11 @@ Ett fiktivt verk. Halcyon, besättningen och alla på forumet är påhittade.
 **Keywords** (max 100, commas without spaces – words in the name and subtitle are indexed anyway)
 ```
 skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berättelse,pussel,radio
+```
+
+**What's New** (max 4000)
+```
+Nu ingår allt: ett pris, alla arton segment, inga köp i appen.
+
+Berättelsen har blivit en animerad serie. I de första kapitlen pratar besättningen med varandra i streamen, grälar i radiorummet och viskar sig igenom natten då knackningarna börjar. Fler kapitel kommer med gratis uppdateringar.
 ```

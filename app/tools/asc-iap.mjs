@@ -5,6 +5,8 @@
 //   node app/tools/asc-iap.mjs lista          vad som finns
 //   node app/tools/asc-iap.mjs allt           skapa det som saknas: produkt, språk, pris, länder, bild, Review Notes
 //   node app/tools/asc-iap.mjs bild <fil>     byt granskningsbild
+//   node app/tools/asc-iap.mjs bort           ta köpet ur försäljning i alla länder (Carl 12-08: appen kostar $2.99 och allt ingår,
+//                                              «Köp i appar» ska bort ur butiken). Köpet finns kvar, Återställ fungerar.
 //   node app/tools/asc-iap.mjs pris           sätt om priset (USA bas, $1.99) – ersätter det gamla schemat
 import fs from 'fs';
 import crypto from 'crypto';
@@ -92,6 +94,9 @@ async function sattPris(id) {
 
 const cmd = process.argv[2] || 'lista';
 if (cmd === 'pris') { for (const iap of (await befintliga()).filter((x) => x.attributes.productId === P.sku)) { await sattPris(iap.id); console.log(await status(iap)); } }
+if (cmd === 'bort') { for (const iap of (await befintliga()).filter((x) => x.attributes.productId === P.sku)) {
+  await call('POST', '/v1/inAppPurchaseAvailabilities', { data: { type: 'inAppPurchaseAvailabilities', attributes: { availableInNewTerritories: false }, relationships: { inAppPurchase: { data: { type: 'inAppPurchases', id: iap.id } }, availableTerritories: { data: [] } } } });
+  console.log('✓ ur försäljning:', P.sku); console.log(await status(iap)); } }
 if (cmd === 'lista') { const l = await befintliga(); for (const iap of l) console.log(await status(iap)); if (!l.length) console.log('(inget köp än)'); }
 if (cmd === 'bild') {
   for (const iap of (await befintliga()).filter((x) => x.attributes.productId === P.sku)) {
