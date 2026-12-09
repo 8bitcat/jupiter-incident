@@ -46,6 +46,20 @@ const NATT_MORK = 'an almost completely dark cramped 2011 spaceship cabin at nig
 const IO = 'a cramped 2011 spaceship cabin, crew seats with harness straps, small glowing monitors, amber warning lights, through a small round window the yellow volcanic moon Io glows in front of Jupiter, filmed by a webcam, livestream';
 const LOGG = "a dark private commander's cabin on a spaceship late at night, a small desk with an old microphone and one desk lamp, a small round porthole with a tiny distant Jupiter, filmed by a small camera on the desk";
 const COCKPIT = 'a dark spaceship cockpit at night, rows of softly glowing switches and dials, a big black windshield full of stars, an old grey emergency telephone handset on a coiled cord, filmed by a webcam, livestream';
+// segment 6–12, 16–18 (12-09)
+const KOJ_NATT = 'a dark cramped spaceship sleeping bunk area at night, a small bunk with a crumpled blanket, lit only by the cold glow of a laptop and a tiny reading lamp, a closed metal cabin door in the background, filmed by a webcam, livestream';
+const LUFTSLUSS = 'a narrow dim spaceship airlock corridor at night, a heavy round inner hatch standing open, spinning red warning lights, an intercom panel on the wall, filmed from high on the wall by a grainy security camera';
+const NODLJUS = 'a cramped 2011 spaceship cabin in red emergency lighting, the main lights are off, an open wall panel with pulled cables hanging out, a laptop glowing cold white in the red dark, filmed by a webcam, livestream';
+const RADIO_NATT = 'a dark cramped spaceship radio room late at night, old radio receivers with softly glowing dials, coiled cables, a small desk microphone and one dim desk lamp, a round porthole with orange-striped Jupiter outside, filmed by a webcam on the console';
+const UPLINK = 'a dark cramped spaceship uplink console at night, a row of small monitors flickering with green light, a breaker panel with its handles pulled down, a desk microphone, filmed by a small camera on the console';
+const UPLINK_LARM = 'a dark cramped spaceship uplink console, a flashing red alarm light sweeps across the room, a row of small monitors flickering green, a breaker panel with its handles pulled down, filmed by a small camera on the console';
+const SISTA = 'a dim spaceship cockpit, rows of softly glowing switches and dials, a big black windshield full of stars, an old desk microphone on a bendy arm, amber engine warning lights, filmed by a small camera on the console';
+const EUROPA = 'a dark spaceship cockpit, through the big windshield the cracked white ice moon Europa fills the view and lights the room pale blue, rows of dim switches, an old desk microphone, filmed by a small camera on the console';
+const EUROPA_LJUS = 'a dark spaceship cockpit, through the big windshield the cracked white ice moon Europa fills the view and thousands of tiny warm golden lights glow deep inside the cracks of the ice, an eerie golden glow fills the room, filmed by a small camera on the console';
+const TYZ_NATT = 'an almost dark spaceship cockpit late at night, only the cold glow of a laptop lights the face, frost creeping over the black windshield behind, deep shadows, filmed by a webcam very close, livestream';
+const HEMKOMST = 'a dead dark spaceship cockpit in orbit, thin white frost on the switches and dials, the big blue Earth fills the windshield and lights the room cold blue, an old radio speaker and a microphone on the console desk, filmed by a small camera on the console';
+const TOM = 'an empty abandoned spaceship cabin drifting at Jupiter, a thin layer of white frost on everything, faint dust floating in the air, huge orange-striped Jupiter in the round window, old speakers on the wall, filmed by a forgotten webcam';
+const TOM_SLUSS = 'a dark frosted spaceship airlock hatch with a round window, beyond the glass black space and huge orange-striped Jupiter, old speakers on the wall, filmed by a forgotten webcam';
 // röster utan kropp i bild: rösten kommer ur högtalaren eller luren, den som syns lyssnar tyst
 const ROST = {
   MC: 'a crackling, slightly distorted male voice from Mission Control comes out of the radio speaker on the desk',
@@ -59,6 +73,8 @@ const ROST = {
 export const DELAR = {
   1: ['start'], 2: ['kryss-a', 'glad-strumpa', 'kryss-b'], 3: ['radio', 'gral-radio'],
   13: ['natt'], 4: ['io'], 5: ['logg'], 14: ['samtal'],
+  6: ['maya'], 7: ['sluss'], 8: ['stang'], 9: ['teori'], 16: ['paket'], 10: ['sista'], 17: ['europa'], 11: ['tyler'],
+  18: ['kestrel'], 12: ['dorrar'],
 };
 
 // realistisk skräck: rädslan och munnen måste stå uttryckligen, annars ser han «helt vanlig ut» (Carl 12-08)
@@ -520,6 +536,431 @@ export const SCENER = {
       folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'turning his head toward a dark sleeping bunk behind him, face frozen in horror, mouth falling open, eyes wide and wet, pale sweaty skin' }],
       repliker: [{ vem: 'TYZ', fil: 's13-14', satt: 'in a horrified whisper, slowly realising something' }], lyssnar: SKRAMD },
   ],
+  // SEGMENT 6 – MAYA: ensam i kojen på natten, knackningarna är mammans kod (knacken ligger mellan maya-2 och maya-3)
+  'maya': [
+    {
+      namn: 'maya-1', plats: KOJ_NATT,
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'sitting in her bunk with her knees pulled up and a blanket around her shoulders, close to the laptop webcam, tired eyes' }],
+      repliker: [{ vem: 'MAYA', fil: 's06-00', satt: 'quiet and tired, a small sad smile' },
+        { vem: 'MAYA', fil: 's06-01', satt: 'serious and uneasy, glancing away and then back into the camera' }],
+    },
+    {
+      namn: 'maya-2', plats: KOJ_NATT,
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'leaning close to the laptop screen, reading, hugging the blanket tighter' }],
+      repliker: [{ vem: 'MAYA', fil: 's06-02', satt: 'frustrated and a little hurt, rubbing her arm' },
+        { vem: 'MAYA', fil: 's06-03', satt: 'hopeful and vulnerable, leaning toward the screen, almost pleading' }],
+    },
+    {
+      namn: 'maya-3', plats: KOJ_NATT,
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'turned toward the closed cabin door, frozen, tears welling in her eyes, a trembling soft smile' }],
+      repliker: [{ vem: 'MAYA', fil: 's06-04', satt: 'softly, remembering, her voice catching, eyes on the door' }],
+    },
+    {
+      namn: 'maya-4', plats: KOJ_NATT,
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'looking back into the webcam, tears on her cheeks, the laptop light on her face' }],
+      repliker: [{ vem: 'MAYA', fil: 's06-05', satt: 'tender and tearful, a little smile through the tears' },
+        { vem: 'MAYA', fil: 's06-06', satt: 'a quiet whisper, eyes wide, the smile fading' }],
+      paus: 0.5,
+    },
+    {
+      namn: 'maya-5', plats: KOJ_NATT,
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'getting up from the bunk, wiping her eyes, glancing toward the dark cabin door' }],
+      repliker: [{ vem: 'MAYA', fil: 's06-07', satt: 'shaky, trying to be brave, breathing fast, half to herself' }],
+      svans: 1.0,
+    },
+  ],
+  // SEGMENT 7 – CAM 4 AIRLOCK: övervakningskameran, Ruth kommer för sent till slussen
+  'sluss': [
+    {
+      namn: 'sluss-1', plats: LUFTSLUSS,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'rushing into the corridor in a grey t-shirt, one hand reaching out toward the open hatch, the other slamming the intercom button, her face pale with fear' }],
+      repliker: [{ vem: 'RUTH', fil: 's07-00', satt: 'shouting, desperate and commanding, her voice breaking at the end' }],
+      svans: 1.0,
+    },
+  ],
+  // SEGMENT 8 – WE TRIED TO TURN IT OFF: nödljus, sändningen går fast allt är avstängt, Mayas konto skriver
+  'stang': [
+    {
+      namn: 'stang-1', plats: NODLJUS,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'staring at the laptop in the red light, pale, pulling his headset off one ear' }],
+      repliker: [{ vem: 'TYZ', fil: 's08-00', satt: 'confused and scared, his voice rising' }],
+    },
+    {
+      namn: 'stang-2', plats: NODLJUS,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'next to the open wall panel holding a pulled cable in his fist, sweating, glasses askew' }],
+      repliker: [{ vem: 'JUN', fil: 's08-01', satt: 'tense and fast, out of breath, shaking the cable' }],
+    },
+    {
+      namn: 'stang-3', plats: NODLJUS,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'slowly looking up from the laptop straight into the webcam, face drained of colour' }],
+      repliker: [{ vem: 'TYZ', fil: 's08-02', satt: 'a frightened whisper' }],
+    },
+    {
+      namn: 'stang-4', plats: NODLJUS,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'staring at the laptop, the cold glow reflected in his glasses, frozen' }],
+      repliker: [{ vem: 'JUN', fil: 's08-03', satt: 'flat and numb, very quietly' }],
+    },
+    {
+      namn: 'stang-5', plats: NODLJUS,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'floating by the wall hugging himself, haunted eyes with dark circles, red light on his glasses' }],
+      repliker: [{ vem: 'THEO', fil: 's08-04', satt: 'slow and haunted, shaking his head, his voice breaking' }],
+    },
+    {
+      namn: 'stang-6', plats: NODLJUS,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'lunging toward the laptop to slam it shut, panicked, eyes wide' }],
+      repliker: [{ vem: 'TYZ', fil: 's08-05', satt: 'urgent and panicking, begging' }],
+    },
+    {
+      namn: 'stang-7', plats: NODLJUS,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'staring at the laptop screen, tears in his eyes behind his glasses, a broken little smile' }],
+      repliker: [{ vem: 'JUN', fil: 's08-06', satt: 'quiet and heartbroken, a tearful little laugh' }],
+    },
+    {
+      namn: 'stang-8', plats: NODLJUS,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'pointing past the camera at a monitor off-screen, eyes wide, frozen in disbelief' }],
+      repliker: [{ vem: 'THEO', fil: 's08-07', satt: 'terrified disbelief, his voice shaking, turning his head to call to someone' }],
+    },
+    {
+      namn: 'stang-9', plats: NODLJUS,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'turning his face away from the screen, eyes squeezed shut, one hand raised to block the view' }],
+      repliker: [{ vem: 'JUN', fil: 's08-08', satt: 'panicked, almost crying, eyes squeezed shut' }],
+    },
+    {
+      namn: 'stang-10', plats: NODLJUS,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'floating into the middle of the red-lit cabin, one hand raised, commanding, sweat on her forehead' }],
+      repliker: [{ vem: 'RUTH', fil: 's08-09', satt: 'firm and calm on the surface, commanding, pointing two fingers at her own eyes' }],
+      svans: 1.0,
+    },
+  ],
+  // SEGMENT 9 – THEO'S THEORY: Theo ensam i radiorummet på natten (bursten, chatten mellan tagningarna)
+  'teori': [
+    {
+      namn: 'teori-1', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'sitting at the radio receivers, haggard and unshaven, dark circles under his eyes, leaning toward the desk microphone' }],
+      repliker: [{ vem: 'THEO', fil: 's09-00', satt: 'quiet and serious, for the record' },
+        { vem: 'THEO', fil: 's09-01', satt: 'awed and fearful, glancing out of the porthole at Jupiter' }],
+    },
+    {
+      namn: 'teori-2', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'at the radio receivers, a bitter crooked smile, looking into the camera' }],
+      repliker: [{ vem: 'THEO', fil: 's09-02', satt: 'bitter and dry, a joyless little laugh' }],
+    },
+    {
+      namn: 'teori-3', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'tapping a pencil on the desk in a slow rhythm, eyes on a glowing dial, slowly realising something' }],
+      repliker: [{ vem: 'THEO', fil: 's09-03', satt: 'eager at first, then slowing down, horrified as he understands' }],
+    },
+    {
+      namn: 'teori-4', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'his palm pressed flat against the cold metal wall beside the desk, staring at it' }],
+      repliker: [{ vem: 'THEO', fil: 's09-04', satt: 'quiet and tense' },
+        { vem: 'THEO', fil: 's09-05', satt: 'a shiver in his voice, almost a whisper' }],
+    },
+    {
+      namn: 'teori-5', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'leaning close to the camera, deadly serious, eyes wide behind his round glasses' }],
+      repliker: [{ vem: 'THEO', fil: 's09-06', satt: 'slow and grave' },
+        { vem: 'THEO', fil: 's09-07', satt: 'urgent, gesturing at the camera' }],
+      paus: 0.5,
+    },
+    {
+      namn: 'teori-6', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'looking down at his hands on the desk, nodding slowly' }],
+      repliker: [{ vem: 'THEO', fil: 's09-08', satt: 'resigned, quietly agreeing' }],
+    },
+    {
+      namn: 'teori-7', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'head bowed toward the radio receiver, eyes filling with tears, guilty' }],
+      repliker: [{ vem: 'THEO', fil: 's09-09', satt: 'a guilty whisper' },
+        { vem: 'THEO', fil: 's09-10', satt: 'tearful and ashamed, his voice cracking' }],
+      paus: 0.6,
+    },
+    {
+      namn: 'teori-8', plats: RADIO_NATT,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'slowly putting the big headphones over his ears, eyes glazed, a strange calm on his face' }],
+      repliker: [{ vem: 'THEO', fil: 's09-11', satt: 'a dreamy, empty whisper' }],
+      svans: 1.2,
+    },
+  ],
+  // SEGMENT 16 – JUN'S PACKETS: Jun loggar vid den döda upplänken (s16-07 har spelarens namn i sig – ingen film)
+  'paket': [
+    {
+      namn: 'paket-1', plats: UPLINK,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'sitting at the uplink console, leaning toward the desk microphone, tired, glasses pushed up on his nose' }],
+      repliker: [{ vem: 'JUN', fil: 's16-00', satt: 'flat and formal, tired' },
+        { vem: 'JUN', fil: 's16-01', satt: 'tense, pointing at the breaker panel' }],
+    },
+    {
+      namn: 'paket-2', plats: UPLINK,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'staring at the flickering monitors, green light reflected in his glasses' }],
+      repliker: [{ vem: 'JUN', fil: 's16-02', satt: 'stunned, reading off the monitor' },
+        { vem: 'JUN', fil: 's16-03', satt: 'uneasy, quietly' }],
+    },
+    {
+      namn: 'paket-3', plats: UPLINK,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'typing on a keyboard, frowning, leaning closer and closer to a monitor' }],
+      repliker: [{ vem: 'JUN', fil: 's16-04', satt: 'puzzled, frowning' },
+        { vem: 'JUN', fil: 's16-05', satt: 'confused, a short disbelieving breath' },
+        { vem: 'JUN', fil: 's16-06', satt: 'slow and stunned, almost to himself' }],
+    },
+    {
+      namn: 'paket-4', plats: UPLINK,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'looking straight into the camera, pale, deadly serious, gripping the edge of the desk' }],
+      repliker: [{ vem: 'JUN', fil: 's16-08', satt: 'urgent and pleading, talking directly to the viewer' }],
+    },
+    {
+      namn: 'paket-5', plats: UPLINK,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'turning his head toward the dark corridor behind him, confused' }],
+      repliker: [{ vem: 'JUN', fil: 's16-09', satt: 'confused, then worried' }],
+    },
+    {
+      namn: 'paket-6', plats: UPLINK_LARM,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'standing up from the console in the sweeping red alarm light, looking back at the camera, scared' }],
+      repliker: [{ vem: 'JUN', fil: 's16-10', satt: 'hurried and scared, a last urgent warning' }],
+      svans: 1.0,
+    },
+  ],
+  // SEGMENT 10 – COMMANDER'S FINAL LOG: Ruth i cockpit, Tyler utanför bild
+  'sista': [
+    {
+      namn: 'sista-1', plats: SISTA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the cockpit console, leaning toward the desk microphone, exhausted, red-rimmed eyes, her flight suit open at the collar' }],
+      repliker: [{ vem: 'RUTH', fil: 's10-00', satt: 'formal and exhausted, holding herself together' }],
+    },
+    {
+      namn: 'sista-2', plats: SISTA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'glancing to the side at someone off-screen, a tired, tender look' }],
+      repliker: [{ vem: 'RUTH', fil: 's10-01', satt: 'soft and sad, almost a small smile' }],
+    },
+    {
+      namn: 'sista-3', plats: SISTA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'holding a crumpled note in one hand, frowning at it, then looking up' }],
+      repliker: [{ vem: 'RUTH', fil: 's10-02', satt: 'puzzled and tired' },
+        { vem: 'RUTH', fil: 's10-03', satt: 'quiet and sincere, looking up into the camera, guilty' }],
+      paus: 0.6,
+    },
+    {
+      namn: 'sista-4', plats: SISTA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'reaching up to flip switches on the console, determined, amber light on her face' }],
+      repliker: [{ vem: 'RUTH', fil: 's10-04', satt: 'firm and determined' }],
+    },
+    {
+      namn: 'sista-5', plats: SISTA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'leaning close to the camera, grave and still' }],
+      repliker: [{ vem: 'RUTH', fil: 's10-05', satt: 'slow and grave, a warning' },
+        { vem: 'RUTH', fil: 's10-06', satt: 'quiet and deliberate, like telling a secret' }],
+    },
+    {
+      namn: 'sista-6', plats: SISTA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'sitting up straight, chin raised, tired and proud, one hand on the microphone' }],
+      repliker: [{ vem: 'RUTH', fil: 's10-07', satt: 'formal and steady, a final goodbye' }],
+      svans: 1.0,
+    },
+  ],
+  // SEGMENT 17 – EUROPA: Ruth och Tyler i cockpit, ljusen i isen (knackningarna mellan europa-11 och europa-12)
+  'europa': [
+    {
+      namn: 'europa-1', plats: EUROPA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the cockpit console with the desk microphone, calm and professional, pale blue light on her face' }],
+      repliker: [{ vem: 'RUTH', fil: 's17-00', satt: 'calm and formal' }],
+    },
+    {
+      namn: 'europa-2', plats: EUROPA,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'leaning toward the windshield, pointing out at the ice, his headset on' }],
+      repliker: [{ vem: 'TYZ', fil: 's17-01', satt: 'urgent and scared, pointing' }],
+    },
+    {
+      namn: 'europa-3', plats: EUROPA,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'staring out the windshield, her face hardening' }],
+      repliker: [{ vem: 'RUTH', fil: 's17-02', satt: 'quiet and grim' }],
+      svans: 1.0,
+    },
+    {
+      namn: 'europa-4', plats: EUROPA_LJUS,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'staring out at the glowing ice, golden light on his face, eyes wide' }],
+      repliker: [{ vem: 'TYZ', fil: 's17-03', satt: 'confused and frightened, his voice rising' }],
+    },
+    {
+      namn: 'europa-5', plats: EUROPA_LJUS,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'staring out at the glowing ice, insisting, but her hands tremble on the console' }],
+      repliker: [{ vem: 'RUTH', fil: 's17-04', satt: 'firm but unconvincing, trying to calm him' }],
+    },
+    {
+      namn: 'europa-6', plats: EUROPA_LJUS,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'looking over his shoulder toward the dark cabin behind him, listening, terrified' }],
+      repliker: [{ vem: 'TYZ', fil: 's17-05', satt: 'frightened and breathless' }],
+    },
+    {
+      namn: 'europa-7', plats: EUROPA_LJUS,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'staring at the thousands of lights in the ice, tears on her cheeks, a horrified calm' }],
+      repliker: [{ vem: 'RUTH', fil: 's17-06', satt: 'slow and quiet, a horrified realisation' }],
+    },
+    {
+      namn: 'europa-8', plats: EUROPA_LJUS,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'his face close to the windshield glass, golden lights reflected in his eyes' }],
+      repliker: [{ vem: 'TYZ', fil: 's17-07', satt: 'a horrified whisper' }],
+    },
+    {
+      namn: 'europa-9', plats: EUROPA_LJUS,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'turning to someone off-screen beside her, commanding but gentle' }],
+      repliker: [{ vem: 'RUTH', fil: 's17-08', satt: 'firm and protective, quick' }],
+    },
+    {
+      namn: 'europa-10', plats: EUROPA_LJUS,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'pulling his gaming headset over his ears, the cable hanging loose and unplugged, scared eyes' }],
+      repliker: [{ vem: 'TYZ', fil: 's17-09', satt: 'small and scared' }],
+      svans: 0.8,
+    },
+    {
+      namn: 'europa-11', plats: EUROPA_LJUS,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'turning back to the desk microphone, a tired brave half smile' }],
+      repliker: [{ vem: 'RUTH', fil: 's17-10', satt: 'quiet and calm, resigned' }],
+      svans: 0.8,
+    },
+    {
+      namn: 'europa-12', plats: EUROPA_LJUS,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the desk microphone, flinching at a sound behind her, eyes wet, holding her chin up' }],
+      repliker: [{ vem: 'RUTH', fil: 's17-11', satt: 'steady and formal, her voice trembling at the end' }],
+      svans: 1.0,
+    },
+  ],
+  // SEGMENT 11 – TYZ: Tyler ensam vid datorn, Ruth sitter orörlig utanför bild (s11-06, s11-09 har spelarens namn – ingen film)
+  'tyler': [
+    {
+      namn: 'tyler-1', plats: TYZ_NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'very close to the webcam, exhausted and pale, his headset on with the unplugged cable dangling, glancing to the side' }],
+      repliker: [{ vem: 'TYZ', fil: 's11-00', satt: 'a tired whisper' },
+        { vem: 'TYZ', fil: 's11-01', satt: 'whispering, glancing nervously to the side' }],
+    },
+    {
+      namn: 'tyler-2', plats: TYZ_NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'whispering close to the webcam, eyes flicking to something off-screen beside him, sweat on his skin' }],
+      repliker: [{ vem: 'TYZ', fil: 's11-02', satt: 'a scared whisper, eyes darting to the side' }],
+    },
+    {
+      namn: 'tyler-3', plats: TYZ_NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'pressing the headset to his ears with both hands, eyes half closed' }],
+      repliker: [{ vem: 'TYZ', fil: 's11-03', satt: 'calm and fragile, almost peaceful' }],
+    },
+    {
+      namn: 'tyler-4', plats: TYZ_NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'staring into the camera with hollow eyes, trembling, dark shadows under his eyes' }],
+      repliker: [{ vem: 'TYZ', fil: 's11-04', satt: 'flat and hollow, then fear creeping into his voice' }],
+    },
+    {
+      namn: 'tyler-5', plats: TYZ_NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'tears running down his cheeks, leaning close to the webcam' }],
+      repliker: [{ vem: 'TYZ', fil: 's11-05', satt: 'crying softly, begging' }],
+    },
+    {
+      namn: 'tyler-6', plats: TYZ_NATT,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'staring at the laptop screen in shock, so close that the glow turns his face white' }],
+      repliker: [{ vem: 'TYZ', fil: 's11-07', satt: 'stunned and confused' },
+        { vem: 'TYZ', fil: 's11-08', satt: 'urgent, searching the screen' }],
+      svans: 0.8,
+    },
+  ],
+  // SEGMENT 18 – KESTREL GROUND: marken hörs ur högtalaren i Halcyons frostiga cockpit, Ruth (och Theo) svarar lugnt
+  'kestrel': [
+    {
+      namn: 'kestrel-1', plats: HEMKOMST,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'sitting alone at the frosted console, perfectly still, pale grey skin, frost on her short hair and eyelashes, eyes open and calm' }],
+      repliker: [{ vem: 'MC', fil: 's18-00', satt: '' },
+        { vem: 'KESTREL', fil: 's18-01', satt: '' }],
+      lyssnar: 'Ruth never speaks: her mouth stays closed the whole time, she slowly raises her eyes toward the radio speaker',
+    },
+    {
+      namn: 'kestrel-2', plats: HEMKOMST,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'leaning toward the microphone on the frosted console, pale grey skin, frost on her short hair, eerily calm' }],
+      repliker: [{ vem: 'MC', fil: 's18-02', satt: '' },
+        { vem: 'RUTH', fil: 's18-03', satt: 'calm and clear, strangely gentle' }],
+    },
+    {
+      namn: 'kestrel-3', plats: HEMKOMST,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the microphone on the frosted console, pale grey skin, a faint smile that does not reach her eyes' }],
+      repliker: [{ vem: 'MC', fil: 's18-04', satt: '' },
+        { vem: 'RUTH', fil: 's18-05', satt: 'warm and calm, an empty smile' }],
+    },
+    {
+      namn: 'kestrel-4', plats: HEMKOMST,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the microphone on the frosted console, pale grey skin, a serene empty smile, frost glittering on her eyelashes' }],
+      repliker: [{ vem: 'MC', fil: 's18-06', satt: '' },
+        { vem: 'RUTH', fil: 's18-07', satt: 'peaceful and soft, serene' }],
+      paus: 0.8,
+    },
+    {
+      namn: 'kestrel-5', plats: HEMKOMST,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'floating behind the frosted console, pale grey skin, frost in his ginger beard and on his round glasses, a calm empty smile' }],
+      repliker: [{ vem: 'THEO', fil: 's18-08', satt: 'soft and dreamy, eerily calm' }],
+    },
+    {
+      namn: 'kestrel-6', plats: HEMKOMST,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'at the frosted console, pale grey skin, looking straight into the camera with calm empty eyes' }],
+      repliker: [{ vem: 'MC', fil: 's18-09', satt: '' },
+        { vem: 'RUTH', fil: 's18-10', satt: 'slow and serene, looking straight into the camera' }],
+      paus: 0.8, svans: 1.2,
+    },
+    {
+      namn: 'kestrel-7', plats: HEMKOMST,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'sitting perfectly still at the frosted console, pale grey skin, head tilted toward the radio speaker' }],
+      repliker: [{ vem: 'KESTREL', fil: 's18-11', satt: '' },
+        { vem: 'MC', fil: 's18-12', satt: '' },
+        { vem: 'KESTREL', fil: 's18-13', satt: '' }],
+      lyssnar: 'Ruth never speaks: her mouth stays closed the whole time, she slowly smiles at the radio speaker',
+    },
+    {
+      namn: 'kestrel-8', plats: HEMKOMST,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'raising one frosted hand toward the camera with her knuckles forward, pale grey skin, a calm empty smile' }],
+      repliker: [{ vem: 'MC', fil: 's18-14', satt: '' }],
+      lyssnar: 'Ruth never speaks: her mouth stays closed, she softly knocks her knuckles against the camera lens',
+      svans: 1.5,
+    },
+  ],
+  // SEGMENT 12 – UNDATED: tomt skepp vid Jupiter, viskrösten ur högtalarna medan besättningen tittar tyst; sist Ruths dolda inspelning
+  // (s12-06 har spelarens namn i sig – ingen film)
+  'dorrar': [
+    {
+      namn: 'dorrar-1', plats: TOM,
+      folk: [{ vem: 'TYZ', sida: 'mitt', pose: 'sitting motionless in the empty frosted cabin, pale grey skin, frost on his hoodie and hair, headset on, staring straight into the camera with calm empty eyes' }],
+      repliker: [{ vem: 'HALCYON', fil: 's12-00', satt: '' },
+        { vem: 'HALCYON', fil: 's12-01', satt: '' }],
+      lyssnar: 'Tyler never speaks: his mouth stays closed the whole time, he only blinks slowly',
+    },
+    {
+      namn: 'dorrar-2', plats: TOM_SLUSS,
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'floating outside the round hatch window, seen through the frosted glass, pale grey skin, no spacesuit, her ponytail drifting, a sweet faint smile' }],
+      repliker: [{ vem: 'HALCYON', fil: 's12-02', satt: '' },
+        { vem: 'HALCYON', fil: 's12-03', satt: '' }],
+      lyssnar: 'Maya never speaks: her mouth stays closed the whole time, she tilts her head and waves slowly',
+    },
+    {
+      namn: 'dorrar-3', plats: TOM,
+      folk: [{ vem: 'JUN', sida: 'mitt', pose: 'sitting at a dead console in the frosted cabin, pale grey skin, frost on his glasses, perfectly still, eyes open' }],
+      repliker: [{ vem: 'HALCYON', fil: 's12-04', satt: '' },
+        { vem: 'HALCYON', fil: 's12-05', satt: '' }],
+      lyssnar: 'Jun never speaks: his mouth stays closed the whole time, he slowly turns his eyes to the camera',
+    },
+    {
+      namn: 'dorrar-4', plats: TOM,
+      folk: [{ vem: 'THEO', sida: 'mitt', pose: 'his palm flat on the frosted metal hull wall, head tilted as if listening, pale grey skin, frost in his ginger beard' }],
+      repliker: [{ vem: 'HALCYON', fil: 's12-07', satt: '' }],
+      lyssnar: 'Theo never speaks: his mouth stays closed the whole time, he slowly knocks on the wall with his knuckles',
+      svans: 1.0,
+    },
+    {
+      namn: 'dorrar-5', plats: LOGG,
+      folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'leaning close to the desk microphone, urgent, tired fierce eyes, alive and warm-skinned' }],
+      repliker: [{ vem: 'RUTH', fil: 's12-08', satt: 'urgent and low, holding the viewer\'s eyes' },
+        { vem: 'RUTH', fil: 's12-09', satt: 'firm and pleading, a warning' }],
+    },
+    {
+      namn: 'dorrar-6', plats: TOM,
+      folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'floating close to the webcam in the frosted cabin, pale grey skin, frost on her eyelashes, smiling sweetly into the camera' }],
+      repliker: [{ vem: 'HALCYON', fil: 's12-10', satt: '' }],
+      lyssnar: 'Maya never speaks: her mouth stays closed the whole time, her smile slowly widens',
+      svans: 1.5,
+    },
+  ],
 };
 
 const DELAD = 'dramatic anime confrontation split screen: the frame is cut diagonally in two by a jagged glowing white-yellow lightning line from the top to the bottom';
@@ -601,12 +1042,13 @@ const valda = arg.filter((a, i) => !a.startsWith('--') && !(arg[i - 1] || '').st
 const scener = valda.length ? valda : Object.keys(SCENER);
 // --ltx25: video med LTX-2.5 (tools/film/ltx25.mjs, ComfyUI på 8189) i stället för LTX-2; filerna heter real25-<namn>
 const ltx25 = arg.includes('--ltx25');
-const real = arg.includes('--real') || arg.includes('--stum') || ltx25, stum = arg.includes('--stum'); if (real) STILNU = REAL;
-// --stum: samma stillbild som real-<namn>, filerna heter real-stum-<namn>
-const pre = ltx25 ? 'real25-' : stum ? 'real-stum-' : real ? 'real-' : '';
+const real = arg.includes('--real') || arg.includes('--stum'), stum = arg.includes('--stum'); if (real) STILNU = REAL;
+// --stum: samma stillbild som real-<namn>, filerna heter real-stum-<namn>; --ltx25 utan --real: anime, filerna a25-<namn>
+const pre = ltx25 ? (real ? 'real25-' : 'a25-') : stum ? 'real-stum-' : real ? 'real-' : '';
+const bas = real ? 'real-' : '';
 const tagningar = scener.flatMap((sc) => SCENER[sc]).filter((tg) => !bara1 || bara1.split(',').includes(tg.namn))
   .map((tg) => ({ ...tg, namn: pre + tg.namn }));
-if (stum || ltx25) for (const tg of tagningar) { const fran = path.join(UT, tg.namn.replace(pre, 'real-') + '.png'), till = path.join(UT, tg.namn + '.png'); if (!fs.existsSync(till) && fs.existsSync(fran)) fs.copyFileSync(fran, till);
+if (stum || ltx25) for (const tg of tagningar) { const fran = path.join(UT, tg.namn.replace(pre, bas) + '.png'), till = path.join(UT, tg.namn + '.png'); if (!fs.existsSync(till) && fs.existsSync(fran)) fs.copyFileSync(fran, till);
   const inn = path.join(INPUT, 'jupiter-prata-' + tg.namn + '.png'); if (fs.existsSync(till)) fs.copyFileSync(till, inn); }
 // Först alla stillbilder, sedan bildmodellen ur minnet, sedan videon. Annars ligger Z-Image och LTX-2 i RAM samtidigt
 // (≈ 40 GB) och datorn börjar swappa (12-07: LTX-2 laddade i 50 min utan att räkna).
@@ -646,7 +1088,7 @@ for (const steg of bara ? [bara] : ['bild', 'video']) {
     if (steg === 'bild' && !om && fs.existsSync(path.join(UT, tg.namn + '.png'))) { console.log(tg.namn, 'bild finns redan'); continue; }
     const t0 = Date.now(); await tagning(tg, steg, seed); console.log(tg.namn, steg, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
     // klar tagning → spelets version med brus direkt (film/del/<namn>.mp4)
-    if (steg === 'video' && !real) execFileSync('node', [path.join(ROOT, 'tools', 'film', 'brus.mjs'), '--mapp', 'prata', '--spel', tg.namn], { stdio: 'inherit' });
+    if (steg === 'video' && !real && !ltx25) execFileSync('node', [path.join(ROOT, 'tools', 'film', 'brus.mjs'), '--mapp', 'prata', '--spel', tg.namn], { stdio: 'inherit' });
     // töm ComfyUI mellan tagningarna: förra tagningens bilder och modellerna ligger annars kvar i RAM (12-08: vakten stoppade vid 2 GB)
     if (steg === 'video') { await frigor().catch(() => {}); await new Promise((r) => setTimeout(r, 3000)); }
   }
