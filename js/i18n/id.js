@@ -703,5 +703,11 @@ export default {
   "are you still up, {handle}? someone is knocking on your door too.": "masih bangun, {handle}? ada yang mengetuk pintumu juga.",
   "Mom": "Mama",
   "are you awake? someone is at the door. they say you invited them.": "kamu bangun? ada orang di pintu. katanya kamu yang mengundang mereka.",
-  "now": "sekarang"
+  "now": "sekarang",
+  "doors need keys": "pintu butuh kunci",
+  "you are the keys": "kalian kuncinya",
+  "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "versi tiktok ada kunci emas kecil berkaki wkwk. \"keis\". itu asalnya dari mana sih",
+  "Not from this file. Nothing in here has legs.": "Bukan dari file ini. Tidak ada yang berkaki di sini.",
+  "KEIS?": "KEIS?",
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[sisa halaman kosong. Penanya tembus ke kertas.]"
 };

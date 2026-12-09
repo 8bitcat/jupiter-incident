@@ -572,7 +572,7 @@ export const SCENER = {
   // SEGMENT 7 – CAM 4 AIRLOCK: övervakningskameran, Ruth kommer för sent till slussen
   'sluss': [
     {
-      namn: 'sluss-1', plats: LUFTSLUSS,
+      namn: 'sluss-1', plats: LUFTSLUSS + ', a small old golden key lying on the floor right by the open hatch, catching the red light',
       folk: [{ vem: 'RUTH', sida: 'mitt', pose: 'rushing into the corridor in a grey t-shirt, one hand reaching out toward the open hatch, the other slamming the intercom button, her face pale with fear' }],
       repliker: [{ vem: 'RUTH', fil: 's07-00', satt: 'shouting, desperate and commanding, her voice breaking at the end' }],
       svans: 1.0,
@@ -927,7 +927,7 @@ export const SCENER = {
       lyssnar: 'Tyler never speaks: his mouth stays closed the whole time, he only blinks slowly',
     },
     {
-      namn: 'dorrar-2', plats: TOM_SLUSS,
+      namn: 'dorrar-2', plats: TOM_SLUSS + ', a small old golden key frozen to the frosty floor below the hatch',
       folk: [{ vem: 'MAYA', sida: 'mitt', pose: 'floating outside the round hatch window, seen through the frosted glass, pale grey skin, no spacesuit, her ponytail drifting, a sweet faint smile' }],
       repliker: [{ vem: 'HALCYON', fil: 's12-02', satt: '' },
         { vem: 'HALCYON', fil: 's12-03', satt: '' }],

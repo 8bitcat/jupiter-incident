@@ -703,5 +703,11 @@ export default {
   "are you still up, {handle}? someone is knocking on your door too.": "هل ما زلت مستيقظًا يا {handle}؟ أحدهم يطرق بابك أيضًا.",
   "Mom": "أمي",
   "are you awake? someone is at the door. they say you invited them.": "هل أنت مستيقظ؟ هناك أحد عند الباب. يقولون إنك دعوتهم.",
-  "now": "الآن"
+  "now": "الآن",
+  "doors need keys": "الأبواب تحتاج إلى مفاتيح",
+  "you are the keys": "أنتم المفاتيح",
+  "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "نسخة تيك توك فيها مفاتيح ذهبية صغيرة بأرجل هههه. \"keis\". من أين جاء هذا أصلاً",
+  "Not from this file. Nothing in here has legs.": "ليس من هذا الملف. لا شيء هنا له أرجل.",
+  "KEIS?": "KEIS؟",
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[بقية الصفحة فارغة. القلم اخترق الورقة.]"
 };

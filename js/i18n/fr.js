@@ -703,5 +703,11 @@ export default {
   "are you still up, {handle}? someone is knocking on your door too.": "t'es encore debout, {handle} ? quelqu'un frappe à ta porte aussi.",
   "Mom": "Maman",
   "are you awake? someone is at the door. they say you invited them.": "tu dors ? il y a quelqu'un à la porte. ils disent que tu les as invités.",
-  "now": "maintenant"
+  "now": "maintenant",
+  "doors need keys": "les portes ont besoin de clés",
+  "you are the keys": "vous êtes les clés",
+  "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "la version tiktok a des petites clés dorées avec des jambes mdr. \"keis\". ça vient d'où ça",
+  "Not from this file. Nothing in here has legs.": "Pas de ce fichier. Rien ici n'a de jambes.",
+  "KEIS?": "KEIS ?",
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[le reste de la page est vide. Le stylo a traversé le papier.]"
 };

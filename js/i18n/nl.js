@@ -703,5 +703,11 @@ export default {
   "are you still up, {handle}? someone is knocking on your door too.": "ben je nog wakker, {handle}? er klopt ook iemand op jouw deur.",
   "Mom": "Mam",
   "are you awake? someone is at the door. they say you invited them.": "ben je wakker? er staat iemand aan de deur. ze zeggen dat jij ze hebt uitgenodigd.",
-  "now": "nu"
+  "now": "nu",
+  "doors need keys": "deuren hebben sleutels nodig",
+  "you are the keys": "jullie zijn de sleutels",
+  "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "de tiktok-versie heeft kleine gouden sleutels met pootjes lol. \"keis\". waar komt dat eigenlijk vandaan",
+  "Not from this file. Nothing in here has legs.": "Niet uit dit bestand. Niets hierin heeft benen.",
+  "KEIS?": "KEIS?",
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[de rest van de pagina is leeg. De pen is door het papier gegaan.]"
 };

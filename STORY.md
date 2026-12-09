@@ -2,7 +2,10 @@
 
 Our own story built on the *theme* of the viral "Jupiter Incident of 2011" (a supposed black box recording from a
 Jupiter mission whose crew of streamers-turned-astronauts was lost). Everything below – crew, ship, company, entity,
-plot – is original to this game. We do **not** use the viral story's alien ("the Keis") or its recording.
+plot – is original to this game. We do **not** use the viral story's alien ("the Keis") or its recording – only
+small hints to it (Carl 2026-12-09): the Chorus says "doors need keys / you are the keys" (seg 9), lurker_77 asks
+where the TikTok "keis" came from (seg 10 posts), Theo's notebook page "KEIS?" (doc `keis`), and a small golden key
+on the floor by the airlock in the films (sluss-1, dorrar-2). Keys fit our own rule: every listener is a door.
 The game opens with: *"A work of fiction. Any resemblance to real missions or people is coincidental."*
 
 ## Hook

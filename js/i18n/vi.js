@@ -703,5 +703,11 @@ export default {
   "are you still up, {handle}? someone is knocking on your door too.": "bạn vẫn còn thức à, {handle}? cũng có ai đó đang gõ cửa phòng bạn.",
   "Mom": "Mẹ",
   "are you awake? someone is at the door. they say you invited them.": "con còn thức không? có ai đó ở cửa. họ nói con đã mời họ vào.",
-  "now": "bây giờ"
+  "now": "bây giờ",
+  "doors need keys": "cửa cần chìa khóa",
+  "you are the keys": "các người là chìa khóa",
+  "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "bản tiktok có mấy chiếc chìa khóa vàng nhỏ có chân lol. \"keis\". cái đó ở đâu ra vậy",
+  "Not from this file. Nothing in here has legs.": "Không phải từ tệp này. Không có gì ở đây có chân cả.",
+  "KEIS?": "KEIS?",
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[phần còn lại của trang để trống. Bút đã xuyên thủng giấy.]"
 };

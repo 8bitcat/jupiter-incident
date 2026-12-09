@@ -493,6 +493,8 @@ export const SEGMENTS = [
       W(900),
       C('hollow_hour', 'theo'),
       C('hollow_hour', 'you were the first to listen'),
+      C('hollow_hour', 'doors need keys'),
+      C('hollow_hour', 'you are the keys'),
       W(1100),
       S('THEO', '...I know.'),
       S('THEO', "I'm sorry. I just wanted to hear what it sounded like."),
@@ -568,6 +570,8 @@ export const SEGMENTS = [
     posts: [
       ['orbitalgrief', "I'm going to repeat what Ruth said. Don't share this file. I'm taking down every mirror I can find."],
       ['lurker_77', 'too late man. its on tiktok. 40 million views. "2011 jupiter incident"'],
+      ['lurker_77', 'the tiktok version has little gold keys with legs lol. "keis". where did that even come from'],
+      ['orbitalgrief', 'Not from this file. Nothing in here has legs.'],
       ['TYZFAN_2011', 'there are two more pieces after this. one is tyler. one has no date on it at all.'],
       ['orbitalgrief', 'She apologised. In 2011. To us.'],
     ],
@@ -822,6 +826,12 @@ export const DOCS = [
     '05:30  INNER HATCH  request OPEN from outside (crew: TORRES)  – DENIED',
     '05:30  INNER HATCH  request OPEN from outside (crew: TORRES)  – DENIED',
     '05:31  INNER HATCH  request OPEN from outside (crew: TORRES)  – DENIED',
+  ] },
+  // Keis: blinkning till TikTok-originalets nycklar (Carl 12-09: «det ska finnas en hint till dem»)
+  { id: 'keis', after: 9, name: 'theo_notebook_p31.scan.txt', lines: [
+    '[handwritten page – scanned]',
+    'KEIS?',
+    '[the rest of the page is empty. The pen has gone through the paper.]',
   ] },
   { id: 'receiver', after: 9, name: 'theo_receiver_tag.txt', lines: [
     '[tape on the back of Theo\'s receiver]',

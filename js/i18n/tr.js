@@ -703,5 +703,11 @@ export default {
   "are you still up, {handle}? someone is knocking on your door too.": "hâlâ uyanık mısın, {handle}? biri senin kapını da çalıyor.",
   "Mom": "Anne",
   "are you awake? someone is at the door. they say you invited them.": "uyanık mısın? kapıda biri var. onları senin davet ettiğini söylüyorlar.",
-  "now": "şimdi"
+  "now": "şimdi",
+  "doors need keys": "kapıların anahtara ihtiyacı var",
+  "you are the keys": "anahtarlar sizsiniz",
+  "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "tiktok versiyonunda bacaklı küçük altın anahtarlar var lol. \"keis\". bu nereden çıktı ki",
+  "Not from this file. Nothing in here has legs.": "Bu dosyadan değil. Burada hiçbir şeyin bacağı yok.",
+  "KEIS?": "KEIS?",
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[sayfanın geri kalanı boş. Kalem kâğıdı delmiş.]"
 };

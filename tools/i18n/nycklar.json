@@ -1264,6 +1264,14 @@
   "ctx": "live chat message by hollow_hour in segment 9"
  },
  {
+  "k": "doors need keys",
+  "ctx": "live chat message by hollow_hour in segment 9"
+ },
+ {
+  "k": "you are the keys",
+  "ctx": "live chat message by hollow_hour in segment 9"
+ },
+ {
   "k": "...I know.",
   "ctx": "spoken line by THEO in segment 9 \"THEO'S THEORY\" (subtitle of a 2011 livestream/log)"
  },
@@ -1434,6 +1442,14 @@
  {
   "k": "too late man. its on tiktok. 40 million views. \"2011 jupiter incident\"",
   "ctx": "forum post by lurker_77, 2026, after segment 10"
+ },
+ {
+  "k": "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from",
+  "ctx": "forum post by lurker_77, 2026, after segment 10"
+ },
+ {
+  "k": "Not from this file. Nothing in here has legs.",
+  "ctx": "forum post by orbitalgrief, 2026, after segment 10"
  },
  {
   "k": "there are two more pieces after this. one is tyler. one has no date on it at all.",
@@ -2098,6 +2114,14 @@
  {
   "k": "05:31  INNER HATCH  request OPEN from outside (crew: TORRES)  – DENIED",
   "ctx": "line in a recovered document \"power_bus_events.log\" (keep log/CSV layout, numbers, handles and file names as they are)"
+ },
+ {
+  "k": "KEIS?",
+  "ctx": "line in a recovered document \"theo_notebook_p31.scan.txt\" (keep log/CSV layout, numbers, handles and file names as they are)"
+ },
+ {
+  "k": "[the rest of the page is empty. The pen has gone through the paper.]",
+  "ctx": "line in a recovered document \"theo_notebook_p31.scan.txt\" (keep log/CSV layout, numbers, handles and file names as they are)"
  },
  {
   "k": "[tape on the back of Theo's receiver]",

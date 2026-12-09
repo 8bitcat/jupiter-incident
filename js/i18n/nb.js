@@ -703,5 +703,11 @@ export default {
   "are you still up, {handle}? someone is knocking on your door too.": "er du fortsatt våken, {handle}? noen banker på døren din også.",
   "Mom": "Mamma",
   "are you awake? someone is at the door. they say you invited them.": "er du våken? det står noen ved døra. de sier at du inviterte dem.",
-  "now": "nå"
+  "now": "nå",
+  "doors need keys": "dører trenger nøkler",
+  "you are the keys": "dere er nøklene",
+  "the tiktok version has little gold keys with legs lol. \"keis\". where did that even come from": "tiktok-versjonen har små gullnøkler med bein lol. \"keis\". hvor kommer det i det hele tatt fra",
+  "Not from this file. Nothing in here has legs.": "Ikke fra denne filen. Ingenting her inne har bein.",
+  "KEIS?": "KEIS?",
+  "[the rest of the page is empty. The pen has gone through the paper.]": "[resten av siden er tom. Pennen har gått gjennom papiret.]"
 };
