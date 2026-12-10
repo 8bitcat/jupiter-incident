@@ -339,8 +339,9 @@ function samtal() {
 
 // ---------- köpet ----------
 async function paywall(after) {
+  // Lite: köpknappen bara när App Store har produkten (före godkännandet finns den inte) – annars länken till fullversionen
+  const app = K.iApp() && (!LITE || !!(await K.hamtaPris()));
   ov.hidden = false;
-  const app = K.iApp();
   ov.innerHTML = `<div class="ov-top"><span>HALCYON_FDR.bin</span><button class="x">✕</button></div>
     <div class="end paywall">
       <div class="counter">🔒</div>

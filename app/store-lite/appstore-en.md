@@ -16,7 +16,7 @@ Decode the Black Box
 
 **Promotional Text** (max 170)
 ```
-The free Lite version of the found-footage horror game: decode the first three segments of the Halcyon black box. The 2011 livestream from Jupiter is waiting.
+Decode the Halcyon black box. The first three segments are free; one purchase unlocks all eighteen, the animated series and both endings.
 ```
 
 **Description** (max 4,000)
@@ -27,19 +27,19 @@ Fifteen years later a file starts going around: HALCYON_FDR.bin. The flight data
 
 You join an anonymous board of signal hunters, pick a handle and start decoding it.
 
-THIS IS THE FREE LITE VERSION
-Decode the first three segments of the recording – launch day, the long cruise and the first time Theo plays Jupiter's radio on stream – by locking the carrier wave in the signal. Read how the board reacts after every segment.
+FREE TO START
+Decode the first three segments of the recording for free – launch day, the long cruise and the first time Theo plays Jupiter's radio on stream – by locking the carrier wave in the signal. Read how the board reacts after every segment.
+
+THE WHOLE FILE
+One in-app purchase unlocks segments 4–18: eleven different decoding minigames, the night the knocking starts, the Io flux tube crossing, the airlock camera, the last logs and two endings. You keep your progress and carry on in the same app.
 
 WATCH THE CREW
-The three segments play as an animated series: the crew talk to each other on the stream, in the cabin and in the radio room.
-
-THE FULL GAME
-The full game, 2011 Jupiter Incident, has all eighteen segments, eleven different decoding minigames, the night the knocking starts, the Io flux tube crossing, the airlock camera, the last logs and two endings.
+Every segment plays as an animated series: the crew talk to each other on the stream, in the cabin, in the radio room and in the airlock.
 
 – A short found-footage horror story
 – A fully voiced crew, with subtitles in 15 languages
 – All other sound made from radio noise – play with headphones
-– Free: no purchases, no ads, no accounts, no personal data collected
+– Free to start, one purchase for the whole story: no ads, no accounts, no personal data collected
 
 A work of fiction. Halcyon, its crew and everyone on the board are invented.
 ```
@@ -66,15 +66,15 @@ https://8bitcat.github.io/jupiter-incident/
 
 **Notes** (App Review, max 4,000)
 ```
-1) What changed in 1.2: the three segments now play short animated scenes in which the crew talk to each other. Everything in the app is free; there are no in-app purchases.
-2) Purpose and audience: the free Lite version of our narrative horror game 2011 Jupiter Incident, for teens and adults (12+). The player decodes the first three segments of a fictional "black box" recording from an invented 2011 space mission and reads reactions on an invented message board. Everything in it is free and complete; the later segments are only in the full game, which the locked segment links to in the App Store. It is entirely fiction; no real people, companies or agencies appear.
+1) What changed in 1.4: the rest of the recording (segments 4–18) can now be unlocked in the app with a one-time non-consumable in-app purchase, "Full File" (io.eightbitcat.jupiterincident.lite.fullfile). Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" and "RESTORE PURCHASE"; Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA. It also includes the optional local notifications from 1.3.
+2) Purpose and audience: the free Lite version of our narrative horror game 2011 Jupiter Incident, for teens and adults (12+). The player decodes the first three segments of a fictional "black box" recording from an invented 2011 space mission and reads reactions on an invented message board. Segments 1–3 are free; segments 4–18 are unlocked with the one-time in-app purchase. It is entirely fiction; no real people, companies or agencies appear.
 3) How to use: tap "Tap to connect", choose any handle (just a name stored on the device), open the file and drag the two sliders until the waves match to unlock each segment. No login, no account.
-4) External services: the app checks a small file on our own website (8bitcat.github.io) for content updates of the story (text, animated scenes and fixes); no personal data is sent. No in-app purchases, no analytics, no ads, no accounts. Progress is saved on the device only.
+4) External services: the app checks a small file on our own website (8bitcat.github.io) for content updates of the story (text, animated scenes and fixes); no personal data is sent. One in-app purchase through StoreKit; no analytics, no ads, no accounts. Progress is saved on the device only.
 5) Regional differences: none. The interface and subtitles are in 15 languages (chosen from the device language, changeable in Settings); the spoken dialogue is in English.
 6) Third-party content: none. All text, characters, graphics and sound were made by us. The character voices were generated from our own script with open-source text-to-speech models (Kokoro-82M, Apache 2.0, and Chatterbox, MIT). The animated scenes were generated on our own computer from our own script and character designs with open models (Z-Image Turbo, Apache 2.0, and LTX-2, under its community license). Other sounds are synthesised in code.
 ```
 
 **What's New** (max 4000)
 ```
-New: Lite can tell you when something new comes out, and remind you if you leave the story halfway. You decide whether to allow notifications after the first file.
+The whole story is now in Lite: segments 1–3 are still free, and one purchase unlocks all eighteen segments, the animated series and both endings – you keep your progress. Lite can also tell you when something new comes out.
 ```

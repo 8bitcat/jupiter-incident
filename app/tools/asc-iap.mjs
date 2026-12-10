@@ -8,13 +8,16 @@
 //   node app/tools/asc-iap.mjs bort           ta köpet ur försäljning i alla länder (Carl 12-08: appen kostar $2.99 och allt ingår,
 //                                              «Köp i appar» ska bort ur butiken). Köpet finns kvar, Återställ fungerar.
 //   node app/tools/asc-iap.mjs pris           sätt om priset (USA bas, $1.99) – ersätter det gamla schemat
+//   … --variant lite                          Lite-appens eget köp (Carl 2026-12-10: «lägga in alla i lite och låta det kosta 2.99
+//                                              att köpa resten av kapitlen»): io.eightbitcat.jupiterincident.lite.fullfile, $2.99, segment 4–18
 import fs from 'fs';
 import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR, '..', 'store');
-const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6843643256';
+const LITEV = process.argv.includes('--variant') && process.argv[process.argv.indexOf('--variant') + 1] === 'lite';
+const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = LITEV ? '6843678986' : '6843643256';
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.png');   // node tools/skarmbilder.mjs --iap tar den
 const key = fs.readFileSync(KEYFILE, 'utf8');
@@ -36,12 +39,14 @@ async function call(method, p, body) {
 async function alla(p) { const out = []; let next = p; while (next) { const j = await call('GET', next); out.push(...(j.data || [])); next = j.links?.next || null; } return out; }
 const tyst404 = (p) => p.catch((e) => { if (e.status === 404) return null; throw e; });
 
-const REVIEW = 'Segments 1–3 of the recording are free. Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" (StoreKit price) and "RESTORE PURCHASE". The purchase is a one-time non-consumable that unlocks segments 4–12 and both endings. Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA.';
-const P = { namn: 'Full File', sku: 'io.eightbitcat.jupiterincident.fullfile', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Full File', 'Unlock segments 4–12 and both endings.'] } };
+const REVIEW = LITEV ? 'Segments 1–3 of the recording are free. Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" (StoreKit price) and "RESTORE PURCHASE". The purchase is a one-time non-consumable that unlocks segments 4–18 and both endings. Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA.' : 'Segments 1–3 of the recording are free. Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" (StoreKit price) and "RESTORE PURCHASE". The purchase is a one-time non-consumable that unlocks segments 4–12 and both endings. Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA.';
+const P = LITEV
+  ? { namn: 'Full File (Lite)', sku: 'io.eightbitcat.jupiterincident.lite.fullfile', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Full File', 'Unlock segments 4–18 and both endings.'] } }
+  : { namn: 'Full File', sku: 'io.eightbitcat.jupiterincident.fullfile', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Full File', 'Unlock segments 4–12 and both endings.'] } };
 // övriga språk: app/store/iap/<locale>.json = { name, description } (översättarna skriver dem)
 if (fs.existsSync(path.join(STORE, 'iap'))) {
   for (const f of fs.readdirSync(path.join(STORE, 'iap')).filter((x) => x.endsWith('.json'))) {
-    const j = JSON.parse(fs.readFileSync(path.join(STORE, 'iap', f), 'utf8')); P.loc[f.slice(0, -5)] = [j.name, j.description];
+    const j = JSON.parse(fs.readFileSync(path.join(STORE, 'iap', f), 'utf8')); P.loc[f.slice(0, -5)] = [j.name, LITEV ? j.description.replace('4–12', '4–18') : j.description];
   }
 }
 for (const [l, [n, d]] of Object.entries(P.loc)) { if (!n || !d || n.length > 30 || d.length > 45) throw new Error(`fel längd (${l}): "${n}" ${n?.length}/30, "${d}" ${d?.length}/45`); }
@@ -92,7 +97,7 @@ async function sattPris(id) {
   console.log(`  + pris $${pt.pris} (USA bas)`);
 }
 
-const cmd = process.argv[2] || 'lista';
+const cmd = process.argv.slice(2).find((a, i, l) => !a.startsWith('--') && l[i - 1] !== '--variant') || 'lista';
 if (cmd === 'pris') { for (const iap of (await befintliga()).filter((x) => x.attributes.productId === P.sku)) { await sattPris(iap.id); console.log(await status(iap)); } }
 if (cmd === 'bort') { for (const iap of (await befintliga()).filter((x) => x.attributes.productId === P.sku)) {
   await call('POST', '/v1/inAppPurchaseAvailabilities', { data: { type: 'inAppPurchaseAvailabilities', attributes: { availableInNewTerritories: false }, relationships: { inAppPurchase: { data: { type: 'inAppPurchases', id: iap.id } }, availableTerritories: { data: [] } } } });

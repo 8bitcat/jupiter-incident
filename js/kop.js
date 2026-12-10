@@ -6,18 +6,20 @@ import { t } from './i18n.js';
 import { LITE } from './variant.js';
 
 export const FREE = 3;
-export const SKU = 'io.eightbitcat.jupiterincident.fullfile';
+// Lite har ett eget köp (köp hör till en app): $2.99 för segment 4–18 (Carl 2026-12-10: «lägga in alla i lite och låta det
+// kosta 2.99 att köpa resten av kapitlen»; fullversionen fick inga nedladdningar som betald app).
+export const SKU = LITE ? 'io.eightbitcat.jupiterincident.lite.fullfile' : 'io.eightbitcat.jupiterincident.fullfile';
 export const APPSTORE = 'https://apps.apple.com/app/id6843643256';
 const NYCKEL = 'jupiter2011:kop';
 
-const plugg = () => { if (LITE) return null; try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.NativePurchases || null : null; } catch { return null; } };
+const plugg = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.NativePurchases || null : null; } catch { return null; } };
 export const iApp = () => !!plugg();
 let agd = false;
 try { agd = JSON.parse(localStorage.getItem(NYCKEL) || '{}').full === true; } catch { /* ok */ }
 const spara = () => { try { localStorage.setItem(NYCKEL, JSON.stringify({ full: agd })); } catch { /* ok */ } };
 // Fullversionen kostar $2.99 i App Store och allt ingår (Carl 2026-12-08: «$2.99, allt ingår», priset ändras samma dag).
 // I iPhone-appen (inte Lite) är hela filen därför alltid öppen; köpet finns kvar i butiken men visas aldrig.
-// Webben behåller spärren vid segment 4 (länk till App Store), Lite likaså (länk till fullversionen).
+// Webben behåller spärren vid segment 4 (länk till App Store). Lite låses upp med sitt eget köp.
 export const betald = () => { if (LITE) return false; try { return !!window.Capacitor?.isNativePlatform?.(); } catch { return false; } };
 export const ager = () => betald() || agd || window.__jup?.opp === true;
 export const last = (segId) => segId > FREE && !ager();

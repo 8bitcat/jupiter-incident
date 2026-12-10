@@ -2,7 +2,7 @@
   "name": "jupiter-incident-app",
   "private": true,
   "appVersion": "1.2",
-  "liteVersion": "1.3",
+  "liteVersion": "1.4",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
