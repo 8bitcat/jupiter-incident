@@ -56,7 +56,7 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-Sekarang semuanya sudah termasuk: satu harga, kedelapan belas segmen, tanpa pembelian dalam aplikasi.
+Kedelapan belas bab kini menjadi serial animasi, dari peluncuran hingga pintu-pintu di bagian paling akhir.
 
-Ceritanya kini menjadi serial animasi. Di bab-bab pertama, para kru saling bicara di stream, bertengkar di ruang radio, dan berbisik sepanjang malam ketika ketukan dimulai. Bab-bab berikutnya datang lewat pembaruan gratis.
+Baru: aplikasi bisa memberi tahu saat bab baru keluar dan mengingatkanmu jika kamu meninggalkan cerita di tengah jalan. Setelah file pertama, kamu yang memutuskan apakah notifikasi diizinkan.
 ```

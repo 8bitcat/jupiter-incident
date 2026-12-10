@@ -49,5 +49,5 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-De tre første segmentene spilles nå av som en animert serie: mannskapet snakker med hverandre på streamen, i kabinen og i radiorommet. Feilrettinger og nye skremmøyeblikk.
+Nytt: Lite kan si fra når noe nytt kommer, og minne deg på det hvis du forlater historien halvveis. Du velger selv om du vil ha varsler etter den første filen.
 ```

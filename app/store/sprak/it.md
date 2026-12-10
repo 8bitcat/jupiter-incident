@@ -56,7 +56,7 @@ horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquieta
 
 **What's New** (max 4000)
 ```
-Ora è tutto incluso: un solo prezzo, tutti e diciotto i segmenti, nessun acquisto in-app.
+Tutti i diciotto capitoli ora sono una serie animata, dal lancio fino alle porte alla fine.
 
-La storia è diventata una serie animata. Nei primi capitoli i membri dell'equipaggio parlano tra loro in diretta, litigano nella sala radio e sussurrano per tutta la notte in cui qualcosa inizia a bussare. Altri capitoli arriveranno con aggiornamenti gratuiti.
+Novità: l’app può avvisarti quando escono nuovi capitoli e ricordartelo se lasci la storia a metà. Dopo il primo file scegli tu se consentire le notifiche.
 ```

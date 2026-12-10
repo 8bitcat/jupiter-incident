@@ -49,5 +49,5 @@ terror,medo,mistério,espaço,alien,sinal,história,enigma,quebra-cabeça,rádio
 
 **What's New** (max 4000)
 ```
-Os três primeiros segmentos agora viram uma série animada: a tripulação conversa entre si na live, na cabine e na sala de rádio. Correções e novos sustos.
+Novo: o Lite pode avisar quando sair algo novo e lembrar você se deixar a história pela metade. Depois do primeiro arquivo, você decide se permite notificações.
 ```

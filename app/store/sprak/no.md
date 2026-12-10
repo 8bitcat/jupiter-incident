@@ -56,7 +56,7 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-Nå er alt med: én pris, alle atten segmentene, ingen kjøp i appen.
+Alle atten kapitlene er nå en animert serie, fra oppskytingen til dørene helt til slutt.
 
-Historien har blitt en animert serie. I de første kapitlene snakker mannskapet med hverandre på streamen, krangler i radiorommet og hvisker seg gjennom natten da bankingen begynner. Flere kapitler kommer med gratis oppdateringer.
+Nytt: appen kan si fra når nye kapitler kommer, og minne deg på det hvis du forlater historien halvveis. Du velger selv om du vil ha varsler etter den første filen.
 ```

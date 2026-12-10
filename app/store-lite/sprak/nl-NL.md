@@ -49,5 +49,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-De eerste drie segmenten worden nu afgespeeld als animatieserie: de bemanning praat met elkaar op de stream, in de cabine en in de radiokamer. Verbeteringen en nieuwe schrikmomenten.
+Nieuw: Lite kan je laten weten wanneer er iets nieuws uitkomt en je eraan herinneren als je het verhaal halverwege verlaat. Na het eerste bestand kies je zelf of je meldingen toestaat.
 ```

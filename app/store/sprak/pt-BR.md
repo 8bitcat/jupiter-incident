@@ -58,7 +58,7 @@ terror,medo,mistério,espaço,alien,sinal,história,enigma,quebra-cabeça,rádio
 
 **What's New** (max 4000)
 ```
-Agora está tudo incluído: um preço só, os dezoito segmentos, nenhuma compra no app.
+Os dezoito capítulos agora são uma série animada, do lançamento até as portas no final.
 
-A história virou uma série animada. Nos primeiros capítulos, a tripulação conversa entre si na live, discute na sala de rádio e sussurra durante a noite em que as batidas começam. Outros capítulos chegam em atualizações gratuitas.
+Novo: o app pode avisar quando saírem novos capítulos e lembrar você se deixar a história pela metade. Depois do primeiro arquivo, você decide se permite notificações.
 ```

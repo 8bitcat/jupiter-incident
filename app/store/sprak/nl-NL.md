@@ -56,7 +56,7 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-Alles is nu inbegrepen: één prijs, alle achttien segmenten, geen in-app-aankopen.
+Alle achttien hoofdstukken zijn nu een animatieserie, van de lancering tot de deuren helemaal aan het eind.
 
-Het verhaal is een animatieserie geworden. In de eerste hoofdstukken praat de bemanning met elkaar op de stream, maakt ruzie in de radiokamer en fluistert de nacht door waarin het geklop begint. Meer hoofdstukken komen met gratis updates.
+Nieuw: de app kan je laten weten wanneer er nieuwe hoofdstukken uitkomen en je eraan herinneren als je het verhaal halverwege verlaat. Na het eerste bestand kies je zelf of je meldingen toestaat.
 ```

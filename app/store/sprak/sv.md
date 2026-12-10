@@ -56,7 +56,7 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-Nu ingår allt: ett pris, alla arton segment, inga köp i appen.
+Alla arton kapitel är nu en animerad serie, från uppskjutningen till dörrarna allra sist.
 
-Berättelsen har blivit en animerad serie. I de första kapitlen pratar besättningen med varandra i streamen, grälar i radiorummet och viskar sig igenom natten då knackningarna börjar. Fler kapitel kommer med gratis uppdateringar.
+Nytt: appen kan säga till när nya kapitel kommer ut och påminna dig om du lämnar berättelsen halvvägs. Du väljer själv om du vill ha notiser efter första filen.
 ```

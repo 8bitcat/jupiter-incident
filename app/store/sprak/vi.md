@@ -56,7 +56,7 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-Giờ đây mọi thứ đều đã bao gồm: một mức giá, đủ mười tám đoạn, không mua trong ứng dụng.
+Cả mười tám chương giờ đã thành một loạt phim hoạt hình, từ lúc phóng tàu đến những cánh cửa ở cuối cùng.
 
-Câu chuyện đã trở thành một series hoạt hình. Trong những chương đầu, phi hành đoàn trò chuyện với nhau trên stream, cãi vã trong phòng radio và thì thầm suốt đêm tiếng gõ bắt đầu. Các chương mới sẽ đến qua các bản cập nhật miễn phí.
+Mới: ứng dụng có thể báo cho bạn khi có chương mới và nhắc bạn nếu bạn bỏ dở câu chuyện giữa chừng. Sau tệp đầu tiên, bạn tự chọn có cho phép thông báo hay không.
 ```

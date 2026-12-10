@@ -49,5 +49,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-Les trois premiers segments se déroulent désormais comme une série animée : l'équipage se parle en live, dans la cabine et dans la salle radio. Corrections et nouvelles frayeurs.
+Nouveau : Lite peut te prévenir quand quelque chose de nouveau sort, et te le rappeler si tu quittes l’histoire en cours de route. Après le premier fichier, tu choisis d’autoriser ou non les notifications.
 ```

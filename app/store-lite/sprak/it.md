@@ -49,5 +49,5 @@ horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquieta
 
 **What's New** (max 4000)
 ```
-I primi tre segmenti ora scorrono come una serie animata: i membri dell'equipaggio parlano tra loro in diretta, in cabina e nella sala radio. Correzioni e nuovi spaventi.
+Novità: Lite può avvisarti quando esce qualcosa di nuovo e ricordartelo se lasci la storia a metà. Dopo il primo file scegli tu se consentire le notifiche.
 ```

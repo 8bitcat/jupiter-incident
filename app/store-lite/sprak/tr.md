@@ -49,5 +49,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-İlk üç segment artık animasyonlu bir dizi olarak oynatılıyor: ekip yayında, kabinde ve telsiz odasında birbiriyle konuşuyor. Düzeltmeler ve yeni korkular.
+Yeni: Lite yeni bir şey çıktığında haber verebilir ve hikâyeyi yarıda bırakırsan sana hatırlatabilir. Bildirimlere izin verip vermeyeceğine ilk dosyadan sonra sen karar verirsin.
 ```

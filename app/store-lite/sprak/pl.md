@@ -49,5 +49,5 @@ horror,straszne,strach,tajemnica,kosmos,obcy,sygnał,historia,zagadki,radio,thri
 
 **What's New** (max 4000)
 ```
-Pierwsze trzy segmenty ożywają teraz jako serial animowany: załoga rozmawia ze sobą na streamie, w kabinie i w pomieszczeniu radiowym. Poprawki i nowe straszne momenty.
+Nowość: Lite może dać znać, gdy pojawi się coś nowego, i przypomnieć, jeśli porzucisz historię w połowie. Po pierwszym pliku sam decydujesz, czy zezwolić na powiadomienia.
 ```

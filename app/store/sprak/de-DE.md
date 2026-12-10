@@ -56,7 +56,7 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-Jetzt ist alles enthalten: ein Preis, alle achtzehn Segmente, keine In-App-Käufe.
+Alle achtzehn Kapitel sind jetzt eine Animationsserie, vom Start bis zu den Türen ganz am Ende.
 
-Die Geschichte ist jetzt eine Animationsserie. In den ersten Kapiteln redet die Crew im Stream miteinander, streitet im Funkraum und flüstert sich durch die Nacht, in der das Klopfen beginnt. Weitere Kapitel kommen mit kostenlosen Updates.
+Neu: Die App kann dir Bescheid geben, wenn neue Kapitel erscheinen, und dich erinnern, wenn du die Geschichte mittendrin verlässt. Nach der ersten Datei entscheidest du, ob du Mitteilungen erlaubst.
 ```

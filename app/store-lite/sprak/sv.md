@@ -49,5 +49,5 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-De tre första segmenten spelas nu upp som en animerad serie: besättningen pratar med varandra i streamen, i kabinen och i radiorummet. Rättningar och nya skrämslar.
+Nytt: Lite kan säga till när något nytt kommer ut och påminna dig om du lämnar berättelsen halvvägs. Du väljer själv om du vill ha notiser efter första filen.
 ```

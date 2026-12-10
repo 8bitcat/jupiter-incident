@@ -49,5 +49,5 @@ terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspens
 
 **What's New** (max 4000)
 ```
-Los tres primeros segmentos ahora se reproducen como una serie animada: la tripulación habla entre sí en el stream, en la cabina y en la sala de radio. Correcciones y nuevos sustos.
+Novedad: Lite puede avisarte cuando salga algo nuevo y recordártelo si dejas la historia a medias. Después del primer archivo decides si permites las notificaciones.
 ```

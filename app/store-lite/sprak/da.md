@@ -49,5 +49,5 @@ gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,g
 
 **What's New** (max 4000)
 ```
-De første tre segmenter afspilles nu som en animeret serie: besætningen taler med hinanden på streamen, i kabinen og i radiorummet. Rettelser og nye skræmmeøjeblikke.
+Nyt: Lite kan give besked, når der kommer noget nyt, og minde dig om det, hvis du forlader historien halvvejs. Du vælger selv, om du vil have notifikationer efter den første fil.
 ```

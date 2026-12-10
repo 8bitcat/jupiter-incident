@@ -56,7 +56,7 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-Artık her şey dahil: tek fiyat, on sekiz segmentin tamamı, uygulama içi satın alma yok.
+On sekiz bölümün tamamı artık bir animasyon dizisi, fırlatmadan en sondaki kapılara kadar.
 
-Hikâye animasyonlu bir diziye dönüştü. İlk bölümlerde ekip yayında birbiriyle konuşuyor, telsiz odasında tartışıyor ve vuruşların başladığı gece boyunca fısıldaşıyor. Yeni bölümler ücretsiz güncellemelerle gelecek.
+Yeni: uygulama yeni bölümler çıktığında haber verebilir ve hikâyeyi yarıda bırakırsan sana hatırlatabilir. Bildirimlere izin verip vermeyeceğine ilk dosyadan sonra sen karar verirsin.
 ```

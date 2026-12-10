@@ -49,5 +49,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-Tiga segmen pertama kini diputar sebagai serial animasi: para kru saling bicara di stream, di kabin, dan di ruang radio. Perbaikan dan kejutan seram baru.
+Baru: Lite bisa memberi tahu saat ada sesuatu yang baru dan mengingatkanmu jika kamu meninggalkan cerita di tengah jalan. Setelah file pertama, kamu yang memutuskan apakah notifikasi diizinkan.
 ```

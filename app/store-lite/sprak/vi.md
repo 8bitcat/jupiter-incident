@@ -49,5 +49,5 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-Ba đoạn đầu giờ được trình chiếu như một series hoạt hình: phi hành đoàn trò chuyện với nhau trên stream, trong cabin và trong phòng radio. Sửa lỗi và thêm những khoảnh khắc rùng rợn mới.
+Mới: Lite có thể báo cho bạn khi có nội dung mới và nhắc bạn nếu bạn bỏ dở câu chuyện giữa chừng. Sau tệp đầu tiên, bạn tự chọn có cho phép thông báo hay không.
 ```

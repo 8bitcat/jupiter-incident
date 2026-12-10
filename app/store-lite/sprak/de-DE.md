@@ -49,5 +49,5 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-Die ersten drei Segmente laufen jetzt als Animationsserie: Die Crew redet miteinander im Stream, in der Kabine und im Funkraum. Fehlerbehebungen und neue Schockmomente.
+Neu: Lite kann dir Bescheid geben, wenn etwas Neues erscheint, und dich erinnern, wenn du die Geschichte mittendrin verlässt. Nach der ersten Datei entscheidest du, ob du Mitteilungen erlaubst.
 ```

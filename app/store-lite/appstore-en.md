@@ -76,5 +76,5 @@ https://8bitcat.github.io/jupiter-incident/
 
 **What's New** (max 4000)
 ```
-The first three segments now play as an animated series: the crew talk to each other on the stream, in the cabin and in the radio room. Fixes and new scares.
+New: Lite can tell you when something new comes out, and remind you if you leave the story halfway. You decide whether to allow notifications after the first file.
 ```

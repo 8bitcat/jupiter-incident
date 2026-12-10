@@ -56,7 +56,7 @@ gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,g
 
 **What's New** (max 4000)
 ```
-Nu er alt med: én pris, alle atten segmenter, ingen køb i appen.
+Alle atten kapitler er nu en animeret serie, fra opsendelsen til dørene helt til sidst.
 
-Historien er blevet til en animeret serie. I de første kapitler taler besætningen med hinanden på streamen, skændes i radiorummet og hvisker sig gennem natten, hvor bankelydene begynder. Flere kapitler kommer med gratis opdateringer.
+Nyt: appen kan give besked, når nye kapitler udkommer, og minde dig om det, hvis du forlader historien halvvejs. Du vælger selv, om du vil have notifikationer efter den første fil.
 ```

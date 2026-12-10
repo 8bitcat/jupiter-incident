@@ -56,7 +56,7 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-Désormais, tout est inclus : un seul prix, les dix-huit segments, aucun achat intégré.
+Les dix-huit chapitres forment désormais une série animée, du lancement jusqu’aux portes tout à la fin.
 
-L'histoire est devenue une série animée. Dans les premiers chapitres, l'équipage se parle en live, se dispute dans la salle radio et chuchote pendant la nuit où les coups commencent. D'autres chapitres arrivent avec des mises à jour gratuites.
+Nouveau : l’app peut te prévenir quand de nouveaux chapitres sortent, et te le rappeler si tu quittes l’histoire en cours de route. Après le premier fichier, tu choisis d’autoriser ou non les notifications.
 ```
