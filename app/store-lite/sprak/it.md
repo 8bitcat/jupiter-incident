@@ -14,7 +14,7 @@ Decodifica la scatola nera
 
 **Promotional Text** (max 170)
 ```
-La versione Lite gratuita dell'horror found footage: decodifica i primi tre segmenti della scatola nera di Halcyon. La diretta del 2011 da Giove ti aspetta.
+Decodifica la scatola nera di Halcyon. I primi tre segmenti sono gratis; un solo acquisto sblocca tutti e diciotto, la serie animata ed entrambi i finali.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Quindici anni dopo, in rete inizia a girare un file: HALCYON_FDR.bin. Il registr
 
 Entri in una board anonima di cacciatori di segnali, scegli un nickname e inizi a decodificarlo.
 
-QUESTA È LA VERSIONE LITE GRATUITA
-Decodifica i primi tre segmenti della registrazione – il giorno del lancio, la lunga traversata e la prima volta che Theo fa ascoltare in diretta la radio di Giove – agganciando l'onda portante del segnale. Leggi come reagisce la board dopo ogni segmento.
+INIZIA GRATIS
+Decodifica gratis i primi tre segmenti della registrazione – il giorno del lancio, la lunga traversata e la prima volta che Theo fa ascoltare in diretta la radio di Giove – agganciando l'onda portante del segnale. Leggi come reagisce la board dopo ogni segmento.
+
+IL FILE COMPLETO
+Un solo acquisto in-app sblocca i segmenti 4–18: undici minigiochi di decodifica diversi, la notte in cui qualcosa inizia a bussare, l'attraversamento del tubo di flusso di Io, la telecamera della camera stagna, gli ultimi diari e due finali. Mantieni i tuoi progressi e continui nella stessa app.
 
 GUARDA L'EQUIPAGGIO
-I tre segmenti scorrono come una serie animata: i membri dell'equipaggio parlano tra loro in diretta, in cabina e nella sala radio.
-
-IL GIOCO COMPLETO
-Il gioco completo, 2011 Jupiter Incident, ha tutti e diciotto i segmenti, undici minigiochi di decodifica diversi, la notte in cui qualcosa inizia a bussare, l'attraversamento del tubo di flusso di Io, la telecamera della camera stagna, gli ultimi diari e due finali.
+Ogni segmento scorre come una serie animata: i membri dell'equipaggio parlano tra loro in diretta, in cabina, nella sala radio e nella camera stagna.
 
 – Una breve storia horror found footage
 – Equipaggio interamente doppiato (in inglese), con sottotitoli in 15 lingue
 – Tutti gli altri suoni sono creati dal rumore radio: gioca con le cuffie
-– Gratis: nessun acquisto, nessuna pubblicità, nessun account, nessun dato personale raccolto
+– Gratis per iniziare, un solo acquisto per tutta la storia: nessuna pubblicità, nessun account, nessun dato personale raccolto
 
 Un'opera di fantasia. Halcyon, il suo equipaggio e tutti gli utenti della board sono inventati.
 ```
@@ -49,5 +49,5 @@ horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquieta
 
 **What's New** (max 4000)
 ```
-Novità: Lite può avvisarti quando esce qualcosa di nuovo e ricordartelo se lasci la storia a metà. Dopo il primo file scegli tu se consentire le notifiche.
+Ora tutta la storia è in Lite: i segmenti 1–3 restano gratuiti e un solo acquisto sblocca tutti e diciotto i segmenti, la serie animata ed entrambi i finali; mantieni i tuoi progressi. Lite può anche avvisarti quando esce qualcosa di nuovo.
 ```

@@ -14,7 +14,7 @@ Pecahkan Kode Kotak Hitam
 
 **Promotional Text** (max 170)
 ```
-Versi Lite gratis dari game horor found footage: dekode tiga segmen pertama kotak hitam Halcyon. Livestream tahun 2011 dari Jupiter sedang menunggu.
+Dekode kotak hitam Halcyon. Tiga segmen pertama gratis; satu kali pembelian membuka kedelapan belas segmen, serial animasi, dan kedua akhir cerita.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Lima belas tahun kemudian, sebuah file mulai beredar: HALCYON_FDR.bin. Perekam d
 
 Kamu bergabung dengan forum anonim para pemburu sinyal, memilih nama, lalu mulai mendekodenya.
 
-INI VERSI LITE GRATIS
-Dekode tiga segmen pertama rekaman – hari peluncuran, perjalanan panjang, dan saat pertama kali Theo memutar suara radio Jupiter di stream – dengan mengunci gelombang pembawa pada sinyal. Baca bagaimana forum bereaksi setelah setiap segmen.
+MULAI GRATIS
+Dekode tiga segmen pertama rekaman secara gratis – hari peluncuran, perjalanan panjang, dan saat pertama kali Theo memutar suara radio Jupiter di stream – dengan mengunci gelombang pembawa pada sinyal. Baca bagaimana forum bereaksi setelah setiap segmen.
+
+FILE LENGKAPNYA
+Satu kali pembelian dalam aplikasi membuka segmen 4–18: sebelas minigame dekode yang berbeda, malam ketika ketukan dimulai, perlintasan tabung fluks Io, kamera airlock, log terakhir, dan dua akhir cerita. Progresmu tetap tersimpan dan kamu lanjut di aplikasi yang sama.
 
 SAKSIKAN PARA KRU
-Ketiga segmen diputar sebagai serial animasi: para kru saling bicara di stream, di kabin, dan di ruang radio.
-
-GAME LENGKAPNYA
-Game lengkapnya, 2011 Jupiter Incident, punya kedelapan belas segmen, sebelas minigame dekode yang berbeda, malam ketika ketukan dimulai, perlintasan tabung fluks Io, kamera airlock, log terakhir, dan dua akhir cerita.
+Setiap segmen diputar sebagai serial animasi: para kru saling bicara di stream, di kabin, di ruang radio, dan di airlock.
 
 – Cerita horor found footage yang singkat
 – Kru dengan suara lengkap, subtitel dalam 15 bahasa
 – Semua suara lain dibuat dari derau radio – mainkan dengan headphone
-– Gratis: tanpa pembelian, tanpa iklan, tanpa akun, tanpa pengumpulan data pribadi
+– Gratis untuk memulai, satu kali pembelian untuk seluruh cerita: tanpa iklan, tanpa akun, tanpa pengumpulan data pribadi
 
 Karya fiksi. Halcyon, krunya, dan semua orang di forum adalah rekaan.
 ```
@@ -49,5 +49,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-Baru: Lite bisa memberi tahu saat ada sesuatu yang baru dan mengingatkanmu jika kamu meninggalkan cerita di tengah jalan. Setelah file pertama, kamu yang memutuskan apakah notifikasi diizinkan.
+Kini seluruh cerita ada di Lite: segmen 1–3 tetap gratis, dan satu kali pembelian membuka kedelapan belas segmen, serial animasi, dan kedua akhir cerita – progresmu tetap tersimpan. Lite juga bisa memberi tahu saat ada sesuatu yang baru.
 ```

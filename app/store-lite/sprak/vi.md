@@ -14,7 +14,7 @@ Giải Mã Hộp Đen Sao Mộc
 
 **Promotional Text** (max 170)
 ```
-Phiên bản Lite miễn phí của game kinh dị found footage: giải mã ba đoạn đầu tiên trong hộp đen của Halcyon. Buổi livestream năm 2011 từ Sao Mộc đang chờ bạn.
+Giải mã hộp đen của Halcyon. Ba đoạn đầu tiên miễn phí; chỉ một lần mua là mở khóa cả mười tám đoạn, series hoạt hình và cả hai kết thúc.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Mười lăm năm sau, một tệp bắt đầu lan truyền trên mạng: HALCY
 
 Bạn tham gia một diễn đàn ẩn danh của những người săn tín hiệu, chọn một biệt danh và bắt đầu giải mã.
 
-ĐÂY LÀ PHIÊN BẢN LITE MIỄN PHÍ
-Giải mã ba đoạn đầu tiên của bản ghi – ngày phóng, hành trình dài và lần đầu Theo phát sóng radio của Sao Mộc trên stream – bằng cách khóa sóng mang trong tín hiệu. Đọc phản ứng của diễn đàn sau mỗi đoạn.
+BẮT ĐẦU MIỄN PHÍ
+Giải mã miễn phí ba đoạn đầu tiên của bản ghi – ngày phóng, hành trình dài và lần đầu Theo phát sóng radio của Sao Mộc trên stream – bằng cách khóa sóng mang trong tín hiệu. Đọc phản ứng của diễn đàn sau mỗi đoạn.
+
+TOÀN BỘ TỆP
+Chỉ một lần mua trong ứng dụng là mở khóa các đoạn 4–18: mười một minigame giải mã khác nhau, đêm tiếng gõ bắt đầu, khoảnh khắc băng qua ống từ thông Io, camera khoang điều áp, những nhật ký cuối cùng và hai kết thúc. Tiến trình của bạn được giữ nguyên và bạn chơi tiếp ngay trong ứng dụng này.
 
 XEM PHI HÀNH ĐOÀN
-Ba đoạn này được trình chiếu như một series hoạt hình: phi hành đoàn trò chuyện với nhau trên stream, trong cabin và trong phòng radio.
-
-BẢN ĐẦY ĐỦ
-Bản đầy đủ, 2011 Jupiter Incident, có trọn mười tám đoạn, mười một minigame giải mã khác nhau, đêm tiếng gõ bắt đầu, khoảnh khắc băng qua ống từ thông Io, camera khoang điều áp, những nhật ký cuối cùng và hai kết thúc.
+Mỗi đoạn được trình chiếu như một series hoạt hình: phi hành đoàn trò chuyện với nhau trên stream, trong cabin, trong phòng radio và trong khoang điều áp.
 
 – Một câu chuyện kinh dị found footage ngắn
 – Phi hành đoàn được lồng tiếng đầy đủ, phụ đề 15 ngôn ngữ
 – Mọi âm thanh khác đều được tạo từ tiếng nhiễu radio – hãy đeo tai nghe
-– Miễn phí: không mua hàng, không quảng cáo, không tài khoản, không thu thập dữ liệu cá nhân
+– Miễn phí để bắt đầu, một lần mua cho cả câu chuyện: không quảng cáo, không tài khoản, không thu thập dữ liệu cá nhân
 
 Tác phẩm hư cấu. Halcyon, phi hành đoàn và tất cả mọi người trên diễn đàn đều là hư cấu.
 ```
@@ -49,5 +49,5 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-Mới: Lite có thể báo cho bạn khi có nội dung mới và nhắc bạn nếu bạn bỏ dở câu chuyện giữa chừng. Sau tệp đầu tiên, bạn tự chọn có cho phép thông báo hay không.
+Giờ đây toàn bộ câu chuyện đã có trong Lite: đoạn 1–3 vẫn miễn phí, và chỉ một lần mua là mở khóa cả mười tám đoạn, series hoạt hình và cả hai kết thúc – tiến trình của bạn được giữ nguyên. Lite cũng có thể báo cho bạn khi có nội dung mới.
 ```

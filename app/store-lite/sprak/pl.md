@@ -14,7 +14,7 @@ Odkoduj czarną skrzynkę
 
 **Promotional Text** (max 170)
 ```
-Darmowa wersja Lite horroru found footage: odkoduj pierwsze trzy segmenty czarnej skrzynki statku Halcyon. Transmisja z Jowisza z 2011 roku czeka.
+Odkoduj czarną skrzynkę statku Halcyon. Pierwsze trzy segmenty są darmowe; jeden zakup odblokowuje wszystkie osiemnaście, serial animowany i oba zakończenia.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Piętnaście lat później w sieci zaczyna krążyć plik: HALCYON_FDR.bin. Reje
 
 Dołączasz do anonimowego forum łowców sygnałów, wybierasz nick i zaczynasz go odkodowywać.
 
-TO JEST DARMOWA WERSJA LITE
-Odkoduj pierwsze trzy segmenty nagrania – dzień startu, długą podróż i pierwszy raz, gdy Theo puszcza na streamie radio Jowisza – łapiąc falę nośną w sygnale. Czytaj, jak forum reaguje po każdym segmencie.
+ZACZNIJ ZA DARMO
+Odkoduj za darmo pierwsze trzy segmenty nagrania – dzień startu, długą podróż i pierwszy raz, gdy Theo puszcza na streamie radio Jowisza – łapiąc falę nośną w sygnale. Czytaj, jak forum reaguje po każdym segmencie.
+
+CAŁY PLIK
+Jeden zakup w aplikacji odblokowuje segmenty 4–18: jedenaście różnych minigier dekodujących, noc, w której zaczyna się pukanie, przejście przez tubę strumienia Io, kamerę w śluzie, ostatnie dzienniki i dwa zakończenia. Zachowujesz postępy i grasz dalej w tej samej aplikacji.
 
 ZOBACZ ZAŁOGĘ
-Te trzy segmenty ożywają jako serial animowany: załoga rozmawia ze sobą na streamie, w kabinie i w pomieszczeniu radiowym.
-
-PEŁNA GRA
-Pełna gra, 2011 Jupiter Incident, ma wszystkie osiemnaście segmentów, jedenaście różnych minigier dekodujących, noc, w której zaczyna się pukanie, przejście przez tubę strumienia Io, kamerę w śluzie, ostatnie dzienniki i dwa zakończenia.
+Każdy segment ożywa jako serial animowany: załoga rozmawia ze sobą na streamie, w kabinie, w pomieszczeniu radiowym i w śluzie.
 
 – Krótki horror found footage
 – Cała załoga ma głosy (po angielsku), napisy w 15 językach
 – Wszystkie inne dźwięki powstały z szumu radiowego – graj w słuchawkach
-– Za darmo: bez zakupów, bez reklam, bez kont, bez zbierania danych osobowych
+– Za darmo na start, jeden zakup odblokowuje całą historię: bez reklam, bez kont, bez zbierania danych osobowych
 
 Fikcja. Halcyon, jego załoga i wszyscy użytkownicy forum są zmyśleni.
 ```
@@ -49,5 +49,5 @@ horror,straszne,strach,tajemnica,kosmos,obcy,sygnał,historia,zagadki,radio,thri
 
 **What's New** (max 4000)
 ```
-Nowość: Lite może dać znać, gdy pojawi się coś nowego, i przypomnieć, jeśli porzucisz historię w połowie. Po pierwszym pliku sam decydujesz, czy zezwolić na powiadomienia.
+Cała historia jest teraz w Lite: segmenty 1–3 nadal są darmowe, a jeden zakup odblokowuje wszystkie osiemnaście segmentów, serial animowany i oba zakończenia – postępy zostają zachowane. Lite może też dać znać, gdy pojawi się coś nowego.
 ```

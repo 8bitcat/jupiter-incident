@@ -14,7 +14,7 @@ Decodeer de zwarte doos
 
 **Promotional Text** (max 170)
 ```
-De gratis Lite-versie van de found footage-horrorgame: decodeer de eerste drie segmenten van de zwarte doos van de Halcyon. De livestream van Jupiter uit 2011 wacht.
+Decodeer de zwarte doos van de Halcyon. De eerste drie segmenten zijn gratis; één aankoop ontgrendelt alle achttien, de animatieserie en beide eindes.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Vijftien jaar later duikt er een bestand op: HALCYON_FDR.bin. De vluchtrecorder.
 
 Je sluit je aan bij een anoniem forum van signaaljagers, kiest een naam en begint het te decoderen.
 
-DIT IS DE GRATIS LITE-VERSIE
-Decodeer de eerste drie segmenten van de opname – de lanceringsdag, de lange overtocht en de eerste keer dat Theo de radio van Jupiter laat horen op de stream – door de draaggolf in het signaal te vergrendelen. Lees hoe het forum na elk segment reageert.
+GRATIS BEGINNEN
+Decodeer gratis de eerste drie segmenten van de opname – de lanceringsdag, de lange overtocht en de eerste keer dat Theo de radio van Jupiter laat horen op de stream – door de draaggolf in het signaal te vergrendelen. Lees hoe het forum na elk segment reageert.
+
+HET HELE BESTAND
+Eén in-app-aankoop ontgrendelt segment 4–18: elf verschillende decodeerminigames, de nacht dat het geklop begint, het kruisen van de Io-fluxbuis, de luchtsluiscamera, de laatste logs en twee eindes. Je houdt je voortgang en speelt verder in dezelfde app.
 
 ZIE DE BEMANNING
-De drie segmenten worden afgespeeld als animatieserie: de bemanning praat met elkaar op de stream, in de cabine en in de radiokamer.
-
-DE VOLLEDIGE GAME
-De volledige game, 2011 Jupiter Incident, heeft alle achttien segmenten, elf verschillende decodeerminigames, de nacht dat het geklop begint, het kruisen van de Io-fluxbuis, de luchtsluiscamera, de laatste logs en twee eindes.
+Elk segment wordt afgespeeld als animatieserie: de bemanning praat met elkaar op de stream, in de cabine, in de radiokamer en in de luchtsluis.
 
 – Een kort found footage-horrorverhaal
 – Een volledig ingesproken bemanning, met ondertitels in 15 talen
 – Alle andere geluiden zijn gemaakt van radioruis – speel met een koptelefoon
-– Gratis: geen aankopen, geen advertenties, geen accounts, geen persoonsgegevens verzameld
+– Gratis beginnen, één aankoop voor het hele verhaal: geen advertenties, geen accounts, geen persoonsgegevens verzameld
 
 Fictie. De Halcyon, de bemanning en iedereen op het forum zijn verzonnen.
 ```
@@ -49,5 +49,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-Nieuw: Lite kan je laten weten wanneer er iets nieuws uitkomt en je eraan herinneren als je het verhaal halverwege verlaat. Na het eerste bestand kies je zelf of je meldingen toestaat.
+Het hele verhaal zit nu in Lite: segment 1–3 blijft gratis en één aankoop ontgrendelt alle achttien segmenten, de animatieserie en beide eindes – je houdt je voortgang. Lite kan je ook laten weten wanneer er iets nieuws uitkomt.
 ```

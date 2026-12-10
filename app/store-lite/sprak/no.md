@@ -14,7 +14,7 @@ Knekk den svarte boksen
 
 **Promotional Text** (max 170)
 ```
-Gratisversjonen av found footage-skrekkspillet: dekod de tre første segmentene av Halcyons svarte boks. Livestreamen fra Jupiter i 2011 venter.
+Dekod Halcyons svarte boks. De tre første segmentene er gratis; ett kjøp låser opp alle atten, den animerte serien og begge sluttene.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Femten år senere begynner en fil å gå rundt på nettet: HALCYON_FDR.bin. Ferd
 
 Du blir med i et anonymt forum for signaljegere, velger et kallenavn og begynner å dekode den.
 
-DETTE ER DEN GRATIS LITE-VERSJONEN
-Dekod de tre første segmentene av opptaket – oppskytingen, den lange reisen og første gang Theo spiller av Jupiters radio på streamen – ved å låse bærebølgen i signalet. Les hvordan forumet reagerer etter hvert segment.
+KOM GRATIS I GANG
+Dekod de tre første segmentene av opptaket gratis – oppskytingen, den lange reisen og første gang Theo spiller av Jupiters radio på streamen – ved å låse bærebølgen i signalet. Les hvordan forumet reagerer etter hvert segment.
+
+HELE FILEN
+Ett kjøp i appen låser opp segment 4–18: elleve ulike dekodingsminispill, natten da bankingen begynner, passeringen av Io-fluksrøret, luftslusekameraet, de siste loggene og to slutter. Du beholder fremgangen din og fortsetter i samme app.
 
 SE MANNSKAPET
-De tre segmentene spilles av som en animert serie: mannskapet snakker med hverandre på streamen, i kabinen og i radiorommet.
-
-HELE SPILLET
-Hele spillet, 2011 Jupiter Incident, har alle atten segmentene, elleve ulike dekodingsminispill, natten da bankingen begynner, passeringen av Io-fluksrøret, luftslusekameraet, de siste loggene og to slutter.
+Hvert segment spilles av som en animert serie: mannskapet snakker med hverandre på streamen, i kabinen, i radiorommet og i luftslusen.
 
 – En kort found footage-skrekkhistorie
 – Hele mannskapet har stemmer (på engelsk), med undertekster på 15 språk
 – Alle andre lyder er laget av radiostøy – spill med hodetelefoner
-– Gratis: ingen kjøp, ingen reklame, ingen kontoer, ingen personopplysninger samles inn
+– Gratis å begynne, ett kjøp for hele historien: ingen reklame, ingen kontoer, ingen personopplysninger samles inn
 
 Et fiktivt verk. Halcyon, mannskapet og alle på forumet er oppdiktet.
 ```
@@ -49,5 +49,5 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-Nytt: Lite kan si fra når noe nytt kommer, og minne deg på det hvis du forlater historien halvveis. Du velger selv om du vil ha varsler etter den første filen.
+Nå er hele historien i Lite: segment 1–3 er fortsatt gratis, og ett kjøp låser opp alle atten segmentene, den animerte serien og begge sluttene – du beholder fremgangen din. Lite kan også si fra når noe nytt kommer.
 ```

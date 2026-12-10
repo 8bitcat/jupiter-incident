@@ -14,7 +14,7 @@ Kara Kutuyu Çöz
 
 **Promotional Text** (max 170)
 ```
-Found footage korku oyununun ücretsiz Lite sürümü: Halcyon'un kara kutusunun ilk üç segmentini çöz. 2011'deki Jüpiter canlı yayını seni bekliyor.
+Halcyon'un kara kutusunu çöz. İlk üç segment ücretsiz; tek bir satın alma on sekiz segmentin tamamını, animasyonlu diziyi ve iki sonu da açar.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ On beş yıl sonra bir dosya elden ele dolaşmaya başlar: HALCYON_FDR.bin. Uçu
 
 Sinyal avcılarının toplandığı anonim bir foruma katılıyor, bir rumuz seçiyor ve dosyayı çözmeye başlıyorsun.
 
-BU, ÜCRETSİZ LITE SÜRÜMÜ
-Sinyaldeki taşıyıcı dalgayı kilitleyerek kaydın ilk üç segmentini çöz: fırlatma günü, uzun yolculuk ve Theo'nun Jüpiter'in radyo sesini yayında ilk kez çaldığı an. Her segmentten sonra forumun nasıl tepki verdiğini oku.
+ÜCRETSİZ BAŞLA
+Sinyaldeki taşıyıcı dalgayı kilitleyerek kaydın ilk üç segmentini ücretsiz çöz: fırlatma günü, uzun yolculuk ve Theo'nun Jüpiter'in radyo sesini yayında ilk kez çaldığı an. Her segmentten sonra forumun nasıl tepki verdiğini oku.
+
+DOSYANIN TAMAMI
+Tek bir uygulama içi satın alma 4–18. segmentleri açar: on bir farklı şifre çözme mini oyunu, vuruşların başladığı gece, Io akı tüpü geçişi, hava kilidi kamerası, son günlükler ve iki son. İlerlemen korunur ve aynı uygulamada devam edersin.
 
 EKİBİ İZLE
-Üç segment, animasyonlu bir dizi olarak oynatılıyor: ekip yayında, kabinde ve telsiz odasında birbiriyle konuşuyor.
-
-TAM OYUN
-Tam oyun, 2011 Jupiter Incident, on sekiz segmentin tamamını, on bir farklı şifre çözme mini oyununu, vuruşların başladığı geceyi, Io akı tüpü geçişini, hava kilidi kamerasını, son günlükleri ve iki sonu içerir.
+Her segment animasyonlu bir dizi olarak oynatılıyor: ekip yayında, kabinde, telsiz odasında ve hava kilidinde birbiriyle konuşuyor.
 
 – Kısa bir found footage korku hikâyesi
 – Baştan sona seslendirilmiş bir ekip, 15 dilde altyazı
 – Diğer tüm sesler radyo gürültüsünden üretildi – kulaklıkla oyna
-– Ücretsiz: satın alma yok, reklam yok, hesap yok, kişisel veri toplanmaz
+– Ücretsiz başla, tüm hikâye için tek satın alma: reklam yok, hesap yok, kişisel veri toplanmaz
 
 Bir kurgu eseridir. Halcyon, ekibi ve forumdaki herkes hayal ürünüdür.
 ```
@@ -49,5 +49,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-Yeni: Lite yeni bir şey çıktığında haber verebilir ve hikâyeyi yarıda bırakırsan sana hatırlatabilir. Bildirimlere izin verip vermeyeceğine ilk dosyadan sonra sen karar verirsin.
+Hikâyenin tamamı artık Lite'ta: 1–3. segmentler hâlâ ücretsiz, tek bir satın alma ise on sekiz segmentin tamamını, animasyonlu diziyi ve iki sonu açar – ilerlemen korunur. Lite ayrıca yeni bir şey çıktığında sana haber verebilir.
 ```

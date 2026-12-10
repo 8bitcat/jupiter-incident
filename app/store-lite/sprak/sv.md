@@ -14,7 +14,7 @@ Avkoda svarta lådan
 
 **Promotional Text** (max 170)
 ```
-Gratisversionen av found footage-skräckspelet: avkoda de tre första segmenten av Halcyons svarta låda. Livestreamen från Jupiter 2011 väntar.
+Avkoda Halcyons svarta låda. De tre första segmenten är gratis – ett köp låser upp alla arton, den animerade serien och båda sluten.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Femton år senare börjar en fil gå runt på nätet: HALCYON_FDR.bin. Färdregi
 
 Du går med i ett anonymt forum för signaljägare, väljer ett alias och börjar avkoda den.
 
-DET HÄR ÄR DEN GRATIS LITE-VERSIONEN
-Avkoda inspelningens tre första segment – uppskjutningen, den långa resan och första gången Theo spelar upp Jupiters radio i streamen – genom att låsa bärvågen i signalen. Läs hur forumet reagerar efter varje segment.
+BÖRJA GRATIS
+Avkoda inspelningens tre första segment gratis – uppskjutningen, den långa resan och första gången Theo spelar upp Jupiters radio i streamen – genom att låsa bärvågen i signalen. Läs hur forumet reagerar efter varje segment.
+
+HELA FILEN
+Ett köp i appen låser upp segment 4–18: elva olika avkodningsminispel, natten då knackningarna börjar, passagen genom Io-flödesröret, luftslusskameran, de sista loggarna och två slut. Du behåller dina framsteg och fortsätter i samma app.
 
 SE BESÄTTNINGEN
-De tre segmenten spelas upp som en animerad serie: besättningen pratar med varandra i streamen, i kabinen och i radiorummet.
-
-HELA SPELET
-Hela spelet, 2011 Jupiter Incident, har alla arton segment, elva olika avkodningsminispel, natten då knackningarna börjar, passagen genom Io-flödesröret, luftslusskameran, de sista loggarna och två slut.
+Varje segment spelas upp som en animerad serie: besättningen pratar med varandra i streamen, i kabinen, i radiorummet och i luftslussen.
 
 – En kort found footage-skräckberättelse
 – Hela besättningen har röster (på engelska), med undertexter på 15 språk
 – Alla andra ljud är gjorda av radiobrus – spela med hörlurar
-– Gratis: inga köp, ingen reklam, inga konton, inga personuppgifter samlas in
+– Gratis att börja, ett köp för hela berättelsen: ingen reklam, inga konton, inga personuppgifter samlas in
 
 Ett fiktivt verk. Halcyon, besättningen och alla på forumet är påhittade.
 ```
@@ -49,5 +49,5 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-Nytt: Lite kan säga till när något nytt kommer ut och påminna dig om du lämnar berättelsen halvvägs. Du väljer själv om du vill ha notiser efter första filen.
+Nu finns hela berättelsen i Lite: segment 1–3 är fortfarande gratis, och ett köp låser upp alla arton segment, den animerade serien och båda sluten – du behåller dina framsteg. Lite kan också säga till när något nytt kommer ut.
 ```

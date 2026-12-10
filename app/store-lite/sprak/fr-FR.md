@@ -14,7 +14,7 @@ Décodez la boîte noire
 
 **Promotional Text** (max 170)
 ```
-La version Lite gratuite du jeu d'horreur found footage : décodez les trois premiers segments de la boîte noire de Halcyon. Le live de 2011 depuis Jupiter vous attend.
+Décodez la boîte noire de Halcyon. Les trois premiers segments sont gratuits ; un seul achat débloque les dix-huit, la série animée et les deux fins.
 ```
 
 **Description** (max 4,000)
@@ -25,19 +25,19 @@ Quinze ans plus tard, un fichier se met à circuler : HALCYON_FDR.bin. L'enregis
 
 Vous rejoignez un forum anonyme de chasseurs de signaux, choisissez un pseudo et commencez à le décoder.
 
-VOICI LA VERSION LITE GRATUITE
-Décodez les trois premiers segments de l'enregistrement – le jour du lancement, la longue croisière et la première fois que Theo diffuse en live la radio de Jupiter – en calant l'onde porteuse du signal. Lisez la réaction du forum après chaque segment.
+GRATUIT POUR COMMENCER
+Décodez gratuitement les trois premiers segments de l'enregistrement – le jour du lancement, la longue croisière et la première fois que Theo diffuse en live la radio de Jupiter – en calant l'onde porteuse du signal. Lisez la réaction du forum après chaque segment.
+
+LE FICHIER COMPLET
+Un seul achat intégré débloque les segments 4 à 18 : onze mini-jeux de décodage différents, la nuit où les coups commencent, la traversée du tube de flux d'Io, la caméra du sas, les derniers journaux et deux fins. Vous gardez votre progression et continuez dans la même app.
 
 REGARDEZ L'ÉQUIPAGE
-Les trois segments se déroulent comme une série animée : l'équipage se parle en live, dans la cabine et dans la salle radio.
-
-LE JEU COMPLET
-Le jeu complet, 2011 Jupiter Incident, contient les dix-huit segments, onze mini-jeux de décodage différents, la nuit où les coups commencent, la traversée du tube de flux d'Io, la caméra du sas, les derniers journaux et deux fins.
+Chaque segment se déroule comme une série animée : l'équipage se parle en live, dans la cabine, dans la salle radio et dans le sas.
 
 – Une courte histoire d'horreur found footage
 – Un équipage entièrement doublé, sous-titré en 15 langues
 – Tous les autres sons sont faits de bruit radio – jouez avec un casque
-– Gratuit : aucun achat, pas de pub, pas de compte, aucune donnée personnelle collectée
+– Gratuit pour commencer, un seul achat pour toute l'histoire : pas de pub, pas de compte, aucune donnée personnelle collectée
 
 Œuvre de fiction. Halcyon, son équipage et tous les membres du forum sont inventés.
 ```
@@ -49,5 +49,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-Nouveau : Lite peut te prévenir quand quelque chose de nouveau sort, et te le rappeler si tu quittes l’histoire en cours de route. Après le premier fichier, tu choisis d’autoriser ou non les notifications.
+Toute l'histoire est maintenant dans Lite : les segments 1 à 3 restent gratuits, et un seul achat débloque les dix-huit segments, la série animée et les deux fins – vous gardez votre progression. Lite peut aussi vous prévenir quand quelque chose de nouveau sort.
 ```
