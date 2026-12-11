@@ -29,7 +29,10 @@ const NSEG = SEGMENTS.length;
 const fresh = () => ({ v: 1, handle: '', decoded: {}, played: {}, read: {}, scares: {}, seen: 0, ending: null, endings: {}, sound: true, voices: true, fast: false, runs: 0 });
 let S;
 try { S = { ...fresh(), ...JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') }; } catch { S = fresh(); }
-const save = () => { S.sedd = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} };
+// anonym statistik (js/stats8.js, stats.8bitcat.io): Lite räknas som en egen app; befintlig = sparfil fanns redan
+try { window.stats8?.start(LITE ? 'jupiter-incident-lite' : 'jupiter-incident', { version: VERSION, befintlig: !!localStorage.getItem(SAVE_KEY) }); } catch { /* ok */ }
+const stat = (namn) => { try { window.stats8?.h(namn); } catch { /* ok */ } };
+const save =() => { S.sedd = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch {} };
 const forraBesoket = S.sedd || 0;   // «medan du var borta» på startskärmen
 document.addEventListener('visibilitychange', () => { if (document.hidden && S.handle) save(); });
 A.setMuted(!S.sound);
@@ -132,7 +135,7 @@ function askHandle() {
   const ok = () => {
     const v = $('#h').value.trim().replace(/[^A-Za-z0-9_]/g, '').slice(0, 16);
     if (v.length < 2) { $('#h').classList.add('shake'); setTimeout(() => $('#h').classList.remove('shake'), 300); return; }
-    S.handle = v; save(); A.blip(990, 0.06, 0.06); show('thread');
+    S.handle = v; save(); stat('intro_klar'); A.blip(990, 0.06, 0.06); show('thread');
   };
   $('#ok').onclick = ok; $('#h').onkeydown = (e) => { if (e.key === 'Enter') ok(); };
 }
@@ -561,7 +564,9 @@ async function play(s) {
     else if (e.k === 'fx') doFx(e.name, e.arg);
   }
   if (my !== runId) return;
+  const forsta = !S.played[s.id];
   S.played[s.id] = true; save(); updateBadge();
+  if (forsta) { const n = SEGMENTS.filter((x) => S.played[x.id]).length; if (n === 1) stat('forsta_vinst'); else if (n === 3) stat('fil3_klar'); }
   fragaOmNotiser();   // en gång, efter första spelade filen
   cap.innerHTML = `<span class="note">[ ${esc(t('END OF SEGMENT'))} ]</span>`;
   $('.skiphint', ov).hidden = true;

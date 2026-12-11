@@ -59,6 +59,8 @@ async function aviserat() {
 // spel = () => ({ spelade, totalt, slut }) från main.js
 export function startaNotiser(spel) {
   if (!LN) return;
+  // statistik: appen öppnad genom ett tryck på en notis (pluginet håller kvar händelsen tills lyssnaren finns)
+  try { LN.addListener('localNotificationActionPerformed', () => { try { window.stats8?.h('notis_oppnad'); } catch { /* ok */ } }); } catch { /* ok */ }
   (async () => { await tillstand(); await berattaForRunner(); if (pa) aviserat(); })();
   document.addEventListener('visibilitychange', async () => {
     if (!document.hidden) { try { await LN.cancel({ notifications: [{ id: ID_TILLBAKA }] }); } catch { /* ok */ } tillstand().then(berattaForRunner); return; }
@@ -73,7 +75,10 @@ export async function fragaOmNotiser() {
   if (!LN) return;
   try { if (localStorage.getItem(FRAGAT)) return; localStorage.setItem(FRAGAT, '1'); } catch { return; }
   try {
-    if ((await LN.checkPermissions())?.display === 'prompt') await LN.requestPermissions();
+    if ((await LN.checkPermissions())?.display === 'prompt') {
+      const svar = (await LN.requestPermissions())?.display;
+      try { window.stats8?.h(svar === 'granted' ? 'notis_ja' : 'notis_nej'); } catch { /* ok */ }
+    }
   } catch { /* ok */ }
   await tillstand(); await berattaForRunner(); if (pa) aviserat();
 }

@@ -40,9 +40,12 @@ function bokfor(tx) {
 // → 'ok' | 'avbrutet' | 'vantar' | 'fel' | 'webb'
 export async function kopa() {
   const P = plugg(); if (!P) return 'webb';
+  const fore = agd;
   try {
     const tx = await P.purchaseProduct({ productIdentifier: SKU, productType: 'inapp', quantity: 1, isConsumable: false });
-    bokfor(tx); return agd ? 'ok' : 'fel';
+    bokfor(tx);
+    if (agd && !fore) { try { window.stats8?.h('kop'); } catch { /* ok */ } }   // statistik (stats8.js)
+    return agd ? 'ok' : 'fel';
   } catch (e) {
     const m = String(e?.message || e || '');
     return /pending/i.test(m) ? 'vantar' : /cancel/i.test(m) ? 'avbrutet' : 'fel';
