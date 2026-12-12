@@ -2548,6 +2548,22 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "Rate the game",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "RATE",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "More games from 8bitcat",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "SHOW",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "Erase all progress",
   "ctx": "user interface text in main.js"
  },
@@ -2577,6 +2593,14 @@
  },
  {
   "k": "Erase all progress and your handle?",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "MORE GAMES FROM 8BITCAT",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Other signals from the same studio. Tap one to open it in the App Store.",
   "ctx": "user interface text in main.js"
  },
  {
@@ -2666,6 +2690,10 @@
  {
   "k": "LINK COPIED",
   "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "There are still files left on HALCYON_FDR.bin. You were the first to listen.",
+  "ctx": "user interface text in notiser.js"
  },
  {
   "k": "DECODE · SEG {0}",

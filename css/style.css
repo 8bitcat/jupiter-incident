@@ -214,3 +214,13 @@ body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 .morker .m-txt { color: var(--red); letter-spacing: 6px; font-size: 16px; animation: flimmer 0.5s steps(2) infinite; }
 .rumtxt { padding: 22px 14px; text-align: center; color: var(--red); letter-spacing: 6px; font-size: 15px; }
 .docline.spoklinje { color: var(--red); }
+
+/* «Fler spel från 8bitcat» (inställningarna): studions andra signaler som filrader, ikonen med bildrör-linjer */
+.flerspel .fs-intro { font-size: 12px; color: var(--dim); margin: 0 0 12px; line-height: 1.5; }
+.seg.fs { text-decoration: none; color: var(--text); }
+.seg.fs .s { color: var(--cyan); }
+.seg.fs .t div { white-space: normal; line-height: 1.35; }
+.fs-ik { position: relative; width: 48px; height: 48px; flex: none; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: #000; }
+.fs-ik img { width: 100%; height: 100%; display: block; }
+.fs-ik::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); pointer-events: none; }
+#rate { text-decoration: none; color: var(--amber); }

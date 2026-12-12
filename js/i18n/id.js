@@ -710,5 +710,11 @@ export default {
   "Not from this file. Nothing in here has legs.": "Bukan dari file ini. Tidak ada yang berkaki di sini.",
   "KEIS?": "KEIS?",
   "[the rest of the page is empty. The pen has gone through the paper.]": "[sisa halaman kosong. Penanya tembus ke kertas.]",
-  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Masih ada file tersisa di HALCYON_FDR.bin. Kamu yang pertama mendengarkan."
+  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Masih ada file tersisa di HALCYON_FDR.bin. Kamu yang pertama mendengarkan.",
+  "Rate the game": "Beri nilai game ini",
+  "RATE": "NILAI",
+  "More games from 8bitcat": "Game lain dari 8bitcat",
+  "SHOW": "LIHAT",
+  "MORE GAMES FROM 8BITCAT": "GAME LAIN DARI 8BITCAT",
+  "Other signals from the same studio. Tap one to open it in the App Store.": "Sinyal lain dari studio yang sama. Ketuk salah satu untuk membukanya di App Store."
 };

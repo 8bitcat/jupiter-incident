@@ -710,5 +710,11 @@ export default {
   "Not from this file. Nothing in here has legs.": "Niet uit dit bestand. Niets hierin heeft benen.",
   "KEIS?": "KEIS?",
   "[the rest of the page is empty. The pen has gone through the paper.]": "[de rest van de pagina is leeg. De pen is door het papier gegaan.]",
-  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Er staan nog bestanden op HALCYON_FDR.bin. Jij was de eerste die luisterde."
+  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Er staan nog bestanden op HALCYON_FDR.bin. Jij was de eerste die luisterde.",
+  "Rate the game": "Beoordeel het spel",
+  "RATE": "BEOORDELEN",
+  "More games from 8bitcat": "Meer games van 8bitcat",
+  "SHOW": "TONEN",
+  "MORE GAMES FROM 8BITCAT": "MEER GAMES VAN 8BITCAT",
+  "Other signals from the same studio. Tap one to open it in the App Store.": "Andere signalen van dezelfde studio. Tik op een om hem in de App Store te openen."
 };

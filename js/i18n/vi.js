@@ -710,5 +710,11 @@ export default {
   "Not from this file. Nothing in here has legs.": "Không phải từ tệp này. Không có gì ở đây có chân cả.",
   "KEIS?": "KEIS?",
   "[the rest of the page is empty. The pen has gone through the paper.]": "[phần còn lại của trang để trống. Bút đã xuyên thủng giấy.]",
-  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Vẫn còn tệp trên HALCYON_FDR.bin. Bạn là người đầu tiên lắng nghe."
+  "There are still files left on HALCYON_FDR.bin. You were the first to listen.": "Vẫn còn tệp trên HALCYON_FDR.bin. Bạn là người đầu tiên lắng nghe.",
+  "Rate the game": "Đánh giá trò chơi",
+  "RATE": "ĐÁNH GIÁ",
+  "More games from 8bitcat": "Thêm trò chơi từ 8bitcat",
+  "SHOW": "XEM",
+  "MORE GAMES FROM 8BITCAT": "THÊM TRÒ CHƠI TỪ 8BITCAT",
+  "Other signals from the same studio. Tap one to open it in the App Store.": "Những tín hiệu khác từ cùng một studio. Chạm vào một tín hiệu để mở trong App Store."
 };
