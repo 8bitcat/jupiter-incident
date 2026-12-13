@@ -83,7 +83,5 @@ https://8bitcat.github.io/jupiter-incident/
 
 **What's New** (max 4000)
 ```
-All eighteen chapters are now an animated series, from the launch to the doors at the very end.
-
-New: the app can tell you when new chapters come out, and remind you if you leave the story halfway. You decide whether to allow notifications after the first file.
+New in Settings: "More games from 8bitcat" shows the studio's other games, and you can rate the game from there. Small fixes.
 ```

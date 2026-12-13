@@ -49,5 +49,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-Toute l'histoire est maintenant dans Lite : les segments 1 à 3 restent gratuits, et un seul achat débloque les dix-huit segments, la série animée et les deux fins – vous gardez votre progression. Lite peut aussi vous prévenir quand quelque chose de nouveau sort.
+Nouveau dans les réglages : « Plus de jeux de 8bitcat » présente les autres jeux du studio, et tu peux aussi y noter le jeu. Petites corrections.
 ```

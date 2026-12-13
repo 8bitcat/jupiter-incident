@@ -49,5 +49,5 @@ horror,straszne,strach,tajemnica,kosmos,obcy,sygnał,historia,zagadki,radio,thri
 
 **What's New** (max 4000)
 ```
-Cała historia jest teraz w Lite: segmenty 1–3 nadal są darmowe, a jeden zakup odblokowuje wszystkie osiemnaście segmentów, serial animowany i oba zakończenia – postępy zostają zachowane. Lite może też dać znać, gdy pojawi się coś nowego.
+Nowość w ustawieniach: „Więcej gier od 8bitcat” pokazuje inne gry studia, a stamtąd możesz też ocenić grę. Drobne poprawki.
 ```

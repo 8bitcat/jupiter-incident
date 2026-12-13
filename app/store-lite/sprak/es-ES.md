@@ -49,5 +49,5 @@ terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspens
 
 **What's New** (max 4000)
 ```
-Ahora toda la historia está en Lite: los segmentos 1–3 siguen siendo gratis y una sola compra desbloquea los dieciocho segmentos, la serie animada y los dos finales; conservas tu progreso. Lite también puede avisarte cuando salga algo nuevo.
+Novedad en Ajustes: «Más juegos de 8bitcat» muestra los otros juegos del estudio, y desde ahí también puedes valorar el juego. Pequeñas correcciones.
 ```

@@ -49,5 +49,5 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-Die ganze Geschichte ist jetzt in Lite: Die Segmente 1–3 bleiben kostenlos, und ein Kauf schaltet alle achtzehn Segmente, die Animationsserie und beide Enden frei – dein Fortschritt bleibt erhalten. Außerdem kann Lite dir Bescheid geben, wenn etwas Neues erscheint.
+Neu in den Einstellungen: „Mehr Spiele von 8bitcat“ zeigt die anderen Spiele des Studios, und dort kannst du das Spiel auch bewerten. Kleine Korrekturen.
 ```

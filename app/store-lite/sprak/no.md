@@ -49,5 +49,5 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-Nå er hele historien i Lite: segment 1–3 er fortsatt gratis, og ett kjøp låser opp alle atten segmentene, den animerte serien og begge sluttene – du beholder fremgangen din. Lite kan også si fra når noe nytt kommer.
+Nytt i innstillingene: «Flere spill fra 8bitcat» viser studioets andre spill, og der kan du også gi spillet en vurdering. Små rettelser.
 ```

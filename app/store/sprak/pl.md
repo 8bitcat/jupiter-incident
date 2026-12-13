@@ -56,7 +56,5 @@ horror,straszne,strach,tajemnica,kosmos,obcy,sygnał,historia,zagadki,radio,thri
 
 **What's New** (max 4000)
 ```
-Wszystkie osiemnaście rozdziałów to teraz serial animowany, od startu aż po drzwi na samym końcu.
-
-Nowość: aplikacja może dać znać, gdy pojawią się nowe rozdziały, i przypomnieć, jeśli porzucisz historię w połowie. Po pierwszym pliku sam decydujesz, czy zezwolić na powiadomienia.
+Nowość w ustawieniach: „Więcej gier od 8bitcat” pokazuje inne gry studia, a stamtąd możesz też ocenić grę. Drobne poprawki.
 ```

@@ -49,5 +49,5 @@ gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,g
 
 **What's New** (max 4000)
 ```
-Hele historien er nu i Lite: segment 1–3 er stadig gratis, og ét køb låser op for alle atten segmenter, den animerede serie og begge slutninger – du beholder dine fremskridt. Lite kan også give besked, når der kommer noget nyt.
+Nyt i indstillingerne: «Flere spil fra 8bitcat» viser studiets andre spil, og derfra kan du også bedømme spillet. Små rettelser.
 ```

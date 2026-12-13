@@ -49,5 +49,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-Hikâyenin tamamı artık Lite'ta: 1–3. segmentler hâlâ ücretsiz, tek bir satın alma ise on sekiz segmentin tamamını, animasyonlu diziyi ve iki sonu açar – ilerlemen korunur. Lite ayrıca yeni bir şey çıktığında sana haber verebilir.
+Ayarlarda yeni: "8bitcat'ten daha fazla oyun" stüdyonun diğer oyunlarını gösteriyor ve oyunu oradan da puanlayabilirsin. Küçük düzeltmeler.
 ```

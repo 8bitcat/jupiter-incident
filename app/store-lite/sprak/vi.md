@@ -49,5 +49,5 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-Giờ đây toàn bộ câu chuyện đã có trong Lite: đoạn 1–3 vẫn miễn phí, và chỉ một lần mua là mở khóa cả mười tám đoạn, series hoạt hình và cả hai kết thúc – tiến trình của bạn được giữ nguyên. Lite cũng có thể báo cho bạn khi có nội dung mới.
+Mới trong Cài đặt: "Thêm trò chơi từ 8bitcat" giới thiệu các trò chơi khác của studio, và bạn cũng có thể đánh giá trò chơi tại đó. Sửa lỗi nhỏ.
 ```

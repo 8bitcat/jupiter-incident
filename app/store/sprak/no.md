@@ -56,7 +56,5 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-Alle atten kapitlene er nå en animert serie, fra oppskytingen til dørene helt til slutt.
-
-Nytt: appen kan si fra når nye kapitler kommer, og minne deg på det hvis du forlater historien halvveis. Du velger selv om du vil ha varsler etter den første filen.
+Nytt i innstillingene: «Flere spill fra 8bitcat» viser studioets andre spill, og der kan du også gi spillet en vurdering. Små rettelser.
 ```

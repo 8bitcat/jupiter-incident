@@ -56,7 +56,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-Kedelapan belas bab kini menjadi serial animasi, dari peluncuran hingga pintu-pintu di bagian paling akhir.
-
-Baru: aplikasi bisa memberi tahu saat bab baru keluar dan mengingatkanmu jika kamu meninggalkan cerita di tengah jalan. Setelah file pertama, kamu yang memutuskan apakah notifikasi diizinkan.
+Baru di Pengaturan: "Game lain dari 8bitcat" menampilkan game lain dari studio, dan dari sana kamu juga bisa menilai game ini. Perbaikan kecil.
 ```

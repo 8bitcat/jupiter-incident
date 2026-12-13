@@ -56,7 +56,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-Les dix-huit chapitres forment désormais une série animée, du lancement jusqu’aux portes tout à la fin.
-
-Nouveau : l’app peut te prévenir quand de nouveaux chapitres sortent, et te le rappeler si tu quittes l’histoire en cours de route. Après le premier fichier, tu choisis d’autoriser ou non les notifications.
+Nouveau dans les réglages : « Plus de jeux de 8bitcat » présente les autres jeux du studio, et tu peux aussi y noter le jeu. Petites corrections.
 ```

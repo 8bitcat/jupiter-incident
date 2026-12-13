@@ -56,7 +56,5 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-Alla arton kapitel är nu en animerad serie, från uppskjutningen till dörrarna allra sist.
-
-Nytt: appen kan säga till när nya kapitel kommer ut och påminna dig om du lämnar berättelsen halvvägs. Du väljer själv om du vill ha notiser efter första filen.
+Nytt i inställningarna: «Fler spel från 8bitcat» visar studions andra spel, och där kan du också betygsätta spelet. Små rättelser.
 ```

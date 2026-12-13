@@ -56,7 +56,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-On sekiz bölümün tamamı artık bir animasyon dizisi, fırlatmadan en sondaki kapılara kadar.
-
-Yeni: uygulama yeni bölümler çıktığında haber verebilir ve hikâyeyi yarıda bırakırsan sana hatırlatabilir. Bildirimlere izin verip vermeyeceğine ilk dosyadan sonra sen karar verirsin.
+Ayarlarda yeni: "8bitcat'ten daha fazla oyun" stüdyonun diğer oyunlarını gösteriyor ve oyunu oradan da puanlayabilirsin. Küçük düzeltmeler.
 ```

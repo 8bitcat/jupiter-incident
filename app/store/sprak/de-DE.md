@@ -56,7 +56,5 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-Alle achtzehn Kapitel sind jetzt eine Animationsserie, vom Start bis zu den Türen ganz am Ende.
-
-Neu: Die App kann dir Bescheid geben, wenn neue Kapitel erscheinen, und dich erinnern, wenn du die Geschichte mittendrin verlässt. Nach der ersten Datei entscheidest du, ob du Mitteilungen erlaubst.
+Neu in den Einstellungen: „Mehr Spiele von 8bitcat“ zeigt die anderen Spiele des Studios, und dort kannst du das Spiel auch bewerten. Kleine Korrekturen.
 ```

@@ -49,5 +49,5 @@ terror,medo,mistério,espaço,alien,sinal,história,enigma,quebra-cabeça,rádio
 
 **What's New** (max 4000)
 ```
-A história inteira agora está no Lite: os segmentos 1–3 continuam grátis, e uma única compra desbloqueia os dezoito segmentos, a série animada e os dois finais – você mantém seu progresso. O Lite também pode avisar quando sair algo novo.
+Novo nos Ajustes: "Mais jogos da 8bitcat" mostra os outros jogos do estúdio, e ali você também pode avaliar o jogo. Pequenas correções.
 ```

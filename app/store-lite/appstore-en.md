@@ -76,5 +76,5 @@ https://8bitcat.github.io/jupiter-incident/
 
 **What's New** (max 4000)
 ```
-The whole story is now in Lite: segments 1–3 are still free, and one purchase unlocks all eighteen segments, the animated series and both endings – you keep your progress. Lite can also tell you when something new comes out.
+New in Settings: "More games from 8bitcat" shows the studio's other games, and you can rate the game from there. Small fixes.
 ```

@@ -49,5 +49,5 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-Nu finns hela berättelsen i Lite: segment 1–3 är fortfarande gratis, och ett köp låser upp alla arton segment, den animerade serien och båda sluten – du behåller dina framsteg. Lite kan också säga till när något nytt kommer ut.
+Nytt i inställningarna: «Fler spel från 8bitcat» visar studions andra spel, och där kan du också betygsätta spelet. Små rättelser.
 ```

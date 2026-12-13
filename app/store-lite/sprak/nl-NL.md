@@ -49,5 +49,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-Het hele verhaal zit nu in Lite: segment 1–3 blijft gratis en één aankoop ontgrendelt alle achttien segmenten, de animatieserie en beide eindes – je houdt je voortgang. Lite kan je ook laten weten wanneer er iets nieuws uitkomt.
+Nieuw in de instellingen: „Meer games van 8bitcat” toont de andere games van de studio, en daar kun je de game ook beoordelen. Kleine verbeteringen.
 ```

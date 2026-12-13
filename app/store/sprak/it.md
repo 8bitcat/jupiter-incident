@@ -56,7 +56,5 @@ horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquieta
 
 **What's New** (max 4000)
 ```
-Tutti i diciotto capitoli ora sono una serie animata, dal lancio fino alle porte alla fine.
-
-Novità: l’app può avvisarti quando escono nuovi capitoli e ricordartelo se lasci la storia a metà. Dopo il primo file scegli tu se consentire le notifiche.
+Novità nelle impostazioni: «Altri giochi di 8bitcat» mostra gli altri giochi dello studio, e da lì puoi anche valutare il gioco. Piccole correzioni.
 ```

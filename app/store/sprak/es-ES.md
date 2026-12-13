@@ -58,7 +58,5 @@ terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspens
 
 **What's New** (max 4000)
 ```
-Los dieciocho capítulos ya son una serie animada, desde el lanzamiento hasta las puertas del final.
-
-Novedad: la app puede avisarte cuando salgan capítulos nuevos y recordártelo si dejas la historia a medias. Después del primer archivo decides si permites las notificaciones.
+Novedad en Ajustes: «Más juegos de 8bitcat» muestra los otros juegos del estudio, y desde ahí también puedes valorar el juego. Pequeñas correcciones.
 ```

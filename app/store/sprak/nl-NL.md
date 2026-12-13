@@ -56,7 +56,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-Alle achttien hoofdstukken zijn nu een animatieserie, van de lancering tot de deuren helemaal aan het eind.
-
-Nieuw: de app kan je laten weten wanneer er nieuwe hoofdstukken uitkomen en je eraan herinneren als je het verhaal halverwege verlaat. Na het eerste bestand kies je zelf of je meldingen toestaat.
+Nieuw in de instellingen: „Meer games van 8bitcat” toont de andere games van de studio, en daar kun je de game ook beoordelen. Kleine verbeteringen.
 ```

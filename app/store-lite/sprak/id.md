@@ -49,5 +49,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-Kini seluruh cerita ada di Lite: segmen 1–3 tetap gratis, dan satu kali pembelian membuka kedelapan belas segmen, serial animasi, dan kedua akhir cerita – progresmu tetap tersimpan. Lite juga bisa memberi tahu saat ada sesuatu yang baru.
+Baru di Pengaturan: "Game lain dari 8bitcat" menampilkan game lain dari studio, dan dari sana kamu juga bisa menilai game ini. Perbaikan kecil.
 ```

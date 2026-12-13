@@ -56,7 +56,5 @@ gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,g
 
 **What's New** (max 4000)
 ```
-Alle atten kapitler er nu en animeret serie, fra opsendelsen til dørene helt til sidst.
-
-Nyt: appen kan give besked, når nye kapitler udkommer, og minde dig om det, hvis du forlader historien halvvejs. Du vælger selv, om du vil have notifikationer efter den første fil.
+Nyt i indstillingerne: «Flere spil fra 8bitcat» viser studiets andre spil, og derfra kan du også bedømme spillet. Små rettelser.
 ```
