@@ -1,0 +1,12 @@
+version: 1
+# Mall: forbered.sh fyller i bundle-id och produktnamn (variant.sh).
+bundleID: @BUNDLE@
+product: @APPNAMN@
+infoPath: Info.plist
+entitlementsPath: App.entitlements
+# Läggs i appens rot. public/ = spelet (app/www via cap sync; bakgrundskollen läser public/runners/kolla.js),
+# capacitor.config.json läses också av BackgroundRunner.
+resources:
+  - res/public
+  - res/capacitor.config.json
+  - res/config.xml
