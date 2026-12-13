@@ -88,8 +88,15 @@ if [ $WINDOWS = 1 ]; then
   APPW=$(wslpath -w "$REPO/app")
   # Jupiter: variant.mjs byter bundle-id/namn/ikon i Xcode-projektet, APPVARIANT=lite ger LITE = true i spelet.
   # Efteråt: node app/tools/variant.mjs full + git checkout -- app/ios/App/App/Assets.xcassets (repots standard är full).
-  (cd /mnt/c && cmd.exe /c "pushd $APPW && npm ci && node tools/variant.mjs $VARIANT && set \"APPVARIANT=$VARIANT\" && node build.mjs && npx cap sync ios") \
+  # APPVARIANT går över till Windows via WSLENV (ett «set» inuti cmd /c kom inte fram, Lite 1.5 13 dec fick LITE = false).
+  (cd /mnt/c && APPVARIANT=$VARIANT WSLENV="${WSLENV:+$WSLENV:}APPVARIANT" \
+     cmd.exe /c "pushd $APPW && npm ci && node tools/variant.mjs $VARIANT && node build.mjs && npx cap sync ios") \
     || stopp "Windows-stegen misslyckades (se utskriften ovan)"
+  if [ "$VARIANT" = lite ]; then
+    grep -q 'LITE = true' "$REPO/app/ios/App/App/public/js/variant.js" || stopp "Lite-bygget fick inte LITE = true i public/js/variant.js"
+  else
+    grep -q 'LITE = false' "$REPO/app/ios/App/App/public/js/variant.js" || stopp "fullbygget har LITE = true i public/js/variant.js"
+  fi
 else
   steg "1/8 Windows-stegen hoppas över (--hoppa-over-windows)"
 fi
