@@ -4,6 +4,7 @@
 // Skickas in med appversionen: asc-app.mjs skickar versionen, och `skicka <reviewSubmissionId>` här lägger till eventet.
 //   node app/tools/asc-handelse.mjs lista|allt [--variant lite]
 //   node app/tools/asc-handelse.mjs skicka <reviewSubmissionId> [--variant lite]
+//   node app/tools/asc-handelse.mjs skicka-ensam [--variant lite]       eget inskick med bara eventet
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DIR = path.join(HERE, '..', 'store', 'handelse');
@@ -85,4 +86,11 @@ else if (cmd === 'skicka' && arg) {
   const ev = await eventet(false); if (!ev) throw new Error('inget event');
   await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', arg), appEvent: rel('appEvents', ev.id) } } });
   console.log(`+ event ${ev.id} i inskicket ${arg}`);
-} else { console.log('kommandon: lista | allt | skicka <reviewSubmissionId>  [--variant lite]'); process.exit(1); }
+} else if (cmd === 'skicka-ensam') {
+  // eget inskick med bara eventet (när appversionen redan granskas eller är ute)
+  const ev = await eventet(false); if (!ev) throw new Error('inget event');
+  const rs = (await call('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: rel('apps', APP) } } })).data;
+  await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', rs.id), appEvent: rel('appEvents', ev.id) } } });
+  await call('PATCH', `/v1/reviewSubmissions/${rs.id}`, { data: { type: 'reviewSubmissions', id: rs.id, attributes: { submitted: true } } });
+  console.log(`✓ event ${ev.id} inskickat för granskning (inskick ${rs.id})`);
+} else { console.log('kommandon: lista | allt | skicka <reviewSubmissionId> | skicka-ensam  [--variant lite]'); process.exit(1); }
