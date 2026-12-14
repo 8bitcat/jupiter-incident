@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Caja negra decodificada",
+      "before": "Recupera los doce segmentos de la caja negra de Halcyon.",
+      "after": "Recuperaste los doce segmentos de la caja negra de Halcyon."
+    },
+    "file2": {
+      "name": "Sobreviviste al turno de noche",
+      "before": "Recupera los seis segmentos de GROUND_SHIFT.bin.",
+      "after": "Recuperaste todo el turno de noche de Ground Station 4."
+    },
+    "reel15": {
+      "name": "Cinta 15",
+      "before": "Reúne todas las evidencias para desbloquear la cinta oculta.",
+      "after": "Encontraste la cinta 15. Alguien siguió contando."
+    },
+    "ending.silence": {
+      "name": "Silencio",
+      "before": "Un final oculto.",
+      "after": "Elegiste el silencio."
+    },
+    "ending.chorus": {
+      "name": "Coro",
+      "before": "Un final oculto.",
+      "after": "Te uniste al coro."
+    },
+    "ending.one": {
+      "name": "Uno",
+      "before": "Un final oculto.",
+      "after": "Sellaste la cinta. Tres, luego uno."
+    },
+    "ending.onshift": {
+      "name": "De turno",
+      "before": "Un final oculto.",
+      "after": "Abriste la puerta. Ahora es tu turno."
+    },
+    "evidence.first": {
+      "name": "Algo parpadeó",
+      "before": "Captura tu primera evidencia antes de que se desvanezca.",
+      "after": "Capturaste tu primera evidencia."
+    },
+    "evidence.all": {
+      "name": "Cadena de evidencias",
+      "before": "Captura las seis evidencias de Ground Station 4.",
+      "after": "Capturaste las seis evidencias."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Turno de noche: mejor tiempo"
+    }
+  }
+}

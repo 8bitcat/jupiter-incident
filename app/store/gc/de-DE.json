@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Blackbox dekodiert",
+      "before": "Birg alle zwölf Segmente der Blackbox der Halcyon.",
+      "after": "Du hast alle zwölf Segmente der Blackbox der Halcyon geborgen."
+    },
+    "file2": {
+      "name": "Nachtschicht überlebt",
+      "before": "Birg alle sechs Segmente von GROUND_SHIFT.bin.",
+      "after": "Du hast die ganze Nachtschicht auf Ground Station 4 geborgen."
+    },
+    "reel15": {
+      "name": "Band 15",
+      "before": "Sammle alle Beweise, um das versteckte Band freizuschalten.",
+      "after": "Du hast Band 15 gefunden. Jemand hat weitergezählt."
+    },
+    "ending.silence": {
+      "name": "Stille",
+      "before": "Ein verborgenes Ende.",
+      "after": "Du hast die Stille gewählt."
+    },
+    "ending.chorus": {
+      "name": "Chor",
+      "before": "Ein verborgenes Ende.",
+      "after": "Du hast dich dem Chor angeschlossen."
+    },
+    "ending.one": {
+      "name": "Eins",
+      "before": "Ein verborgenes Ende.",
+      "after": "Du hast das Band versiegelt. Drei, dann eins."
+    },
+    "ending.onshift": {
+      "name": "Im Dienst",
+      "before": "Ein verborgenes Ende.",
+      "after": "Du hast die Tür geöffnet. Jetzt ist es deine Schicht."
+    },
+    "evidence.first": {
+      "name": "Etwas flackerte",
+      "before": "Sichere deinen ersten Beweis, bevor er verblasst.",
+      "after": "Du hast deinen ersten Beweis gesichert."
+    },
+    "evidence.all": {
+      "name": "Beweiskette",
+      "before": "Sichere alle sechs Beweise auf Ground Station 4.",
+      "after": "Du hast alle sechs Beweise gesichert."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Nachtschicht: Bestzeit"
+    }
+  }
+}

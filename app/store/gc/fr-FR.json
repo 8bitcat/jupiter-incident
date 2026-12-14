@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Boîte noire décodée",
+      "before": "Récupérez les douze segments de la boîte noire de Halcyon.",
+      "after": "Vous avez récupéré les douze segments de la boîte noire de Halcyon."
+    },
+    "file2": {
+      "name": "Survivant de l'équipe de nuit",
+      "before": "Récupérez les six segments de GROUND_SHIFT.bin.",
+      "after": "Vous avez reconstitué toute la nuit de garde à Ground Station 4."
+    },
+    "reel15": {
+      "name": "Bobine 15",
+      "before": "Rassemblez toutes les preuves pour débloquer la bobine cachée.",
+      "after": "Vous avez trouvé la bobine 15. Quelqu'un a continué de compter."
+    },
+    "ending.silence": {
+      "name": "Silence",
+      "before": "Une fin cachée.",
+      "after": "Vous avez choisi le silence."
+    },
+    "ending.chorus": {
+      "name": "Chœur",
+      "before": "Une fin cachée.",
+      "after": "Vous avez rejoint le chœur."
+    },
+    "ending.one": {
+      "name": "Un",
+      "before": "Une fin cachée.",
+      "after": "Vous avez scellé la bobine. Trois, puis un."
+    },
+    "ending.onshift": {
+      "name": "De garde",
+      "before": "Une fin cachée.",
+      "after": "Vous avez ouvert la porte. C'est votre tour de garde."
+    },
+    "evidence.first": {
+      "name": "Quelque chose a vacillé",
+      "before": "Capturez votre première preuve avant qu'elle ne s'efface.",
+      "after": "Vous avez capturé votre première preuve."
+    },
+    "evidence.all": {
+      "name": "Chaîne de preuves",
+      "before": "Capturez les six preuves de Ground Station 4.",
+      "after": "Vous avez capturé les six preuves."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Équipe de nuit : record"
+    }
+  }
+}

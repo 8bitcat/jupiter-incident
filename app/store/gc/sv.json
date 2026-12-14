@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Svarta lådan avkodad",
+      "before": "Återställ alla tolv segment av Halcyons svarta låda.",
+      "after": "Du återställde alla tolv segment av Halcyons svarta låda."
+    },
+    "file2": {
+      "name": "Överlevde nattskiftet",
+      "before": "Återställ alla sex segment av GROUND_SHIFT.bin.",
+      "after": "Du återställde hela nattskiftet på Ground Station 4."
+    },
+    "reel15": {
+      "name": "Rulle 15",
+      "before": "Samla alla bevis för att låsa upp den dolda rullen.",
+      "after": "Du hittade rulle 15. Någon fortsatte räkna."
+    },
+    "ending.silence": {
+      "name": "Tystnad",
+      "before": "Ett dolt slut.",
+      "after": "Du valde tystnaden."
+    },
+    "ending.chorus": {
+      "name": "Kören",
+      "before": "Ett dolt slut.",
+      "after": "Du anslöt dig till kören."
+    },
+    "ending.one": {
+      "name": "Ett",
+      "before": "Ett dolt slut.",
+      "after": "Du förseglade rullen. Tre, sedan ett."
+    },
+    "ending.onshift": {
+      "name": "I tjänst",
+      "before": "Ett dolt slut.",
+      "after": "Du öppnade dörren. Nu är det ditt skift."
+    },
+    "evidence.first": {
+      "name": "Något flimrade",
+      "before": "Fånga ditt första bevis innan det bleknar.",
+      "after": "Du fångade ditt första bevis."
+    },
+    "evidence.all": {
+      "name": "Beviskedjan",
+      "before": "Fånga alla sex bevis på Ground Station 4.",
+      "after": "Du fångade alla sex bevis."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Nattskiftet: snabbast avkodat"
+    }
+  }
+}

@@ -56,5 +56,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-Ayarlarda yeni: "8bitcat'ten daha fazla oyun" stüdyonun diğer oyunlarını gösteriyor ve oyunu oradan da puanlayabilirsin. Küçük düzeltmeler.
+YENİ DOSYA: GROUND_SHIFT.bin. 2011 Noel arifesi, Kestrel Yer İstasyonu 4: Halcyon'u dinlemeyi sürdüren gece vardiyasından altı yeni segment. Yeni insanlar, titreyip kaybolmadan yakalaman gereken altı kanıt, gizli bir makara ve iki yeni son. İlk segment ücretsiz. Ayrıca yeni: Game Center başarıları ve gece vardiyası liderlik tablosu.
 ```

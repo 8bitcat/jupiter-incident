@@ -49,5 +49,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-Nouveau dans les réglages : « Plus de jeux de 8bitcat » présente les autres jeux du studio, et tu peux aussi y noter le jeu. Petites corrections.
+NOUVEAU FICHIER : GROUND_SHIFT.bin. Réveillon de Noël 2011, station au sol Kestrel 4 : six nouveaux segments de l'équipe de nuit qui n'a jamais cessé d'écouter Halcyon. De nouveaux visages, six preuves à saisir avant qu'elles ne s'effacent dans un grésillement, une bobine cachée et deux nouvelles fins. Le premier segment est gratuit. Nouveau aussi : des succès Game Center et un classement de l'équipe de nuit.
 ```

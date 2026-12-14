@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "menghitung: {0}",
   "headcount: {0}": "hitung kepala: {0}",
   "One.": "Satu.",
-  "Night shift leaderboard": "Papan peringkat: shift malam"
+  "Night shift leaderboard": "Papan peringkat: shift malam",
+  "CAM 2  CONTROL RM.": "KAM 2  R. KENDALI",
+  "CAM 1  DISH FIELD": "KAM 1  LADANG ANTENA",
+  "CAM 3  CORRIDOR B": "KAM 3  KORIDOR B"
 };

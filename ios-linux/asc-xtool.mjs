@@ -61,6 +61,13 @@ async function signering(ut) {
 
   const bid = (await call('GET', `/v1/bundleIds?filter[identifier]=${BUNDLE}&limit=5`)).data.find((b) => b.attributes.identifier === BUNDLE);
   if (!bid) throw new Error(`inget App ID ${BUNDLE}`);
+  // Game Center (utbyggnaden 12-14): förmågan måste finnas på App ID:t innan profilen hämtas – när den läggs till
+  // blir gamla profiler INVALID och en ny skapas nedan, med com.apple.developer.game-center
+  const capsFore = await alla(`/v1/bundleIds/${bid.id}/bundleIdCapabilities`);
+  if (!capsFore.some((c) => c.attributes.capabilityType === 'GAME_CENTER')) {
+    await call('POST', '/v1/bundleIdCapabilities', { data: { type: 'bundleIdCapabilities', attributes: { capabilityType: 'GAME_CENTER' }, relationships: { bundleId: rel('bundleIds', bid.id) } } });
+    console.log('+ GAME_CENTER på App ID:t');
+  }
   const profiler = await alla(`/v1/bundleIds/${bid.id}/profiles?limit=50`);
   let prof = null;
   for (const p of profiler) {

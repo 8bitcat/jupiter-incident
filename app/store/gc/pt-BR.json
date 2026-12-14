@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Caixa-preta decodificada",
+      "before": "Recupere os doze segmentos da caixa-preta da Halcyon.",
+      "after": "Você recuperou os doze segmentos da caixa-preta da Halcyon."
+    },
+    "file2": {
+      "name": "Sobrevivente do turno da noite",
+      "before": "Recupere os seis segmentos de GROUND_SHIFT.bin.",
+      "after": "Você recuperou todo o turno da noite na Ground Station 4."
+    },
+    "reel15": {
+      "name": "Rolo 15",
+      "before": "Reúna todas as evidências para desbloquear o rolo oculto.",
+      "after": "Você encontrou o rolo 15. Alguém continuou contando."
+    },
+    "ending.silence": {
+      "name": "Silêncio",
+      "before": "Um final oculto.",
+      "after": "Você escolheu o silêncio."
+    },
+    "ending.chorus": {
+      "name": "Coro",
+      "before": "Um final oculto.",
+      "after": "Você se juntou ao coro."
+    },
+    "ending.one": {
+      "name": "Um",
+      "before": "Um final oculto.",
+      "after": "Você lacrou o rolo. Três, depois um."
+    },
+    "ending.onshift": {
+      "name": "No turno",
+      "before": "Um final oculto.",
+      "after": "Você abriu a porta. Agora o turno é seu."
+    },
+    "evidence.first": {
+      "name": "Algo piscou",
+      "before": "Capture sua primeira evidência antes que ela suma.",
+      "after": "Você capturou sua primeira evidência."
+    },
+    "evidence.all": {
+      "name": "Cadeia de evidências",
+      "before": "Capture as seis evidências na Ground Station 4.",
+      "after": "Você capturou as seis evidências."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Turno da noite: melhor tempo"
+    }
+  }
+}

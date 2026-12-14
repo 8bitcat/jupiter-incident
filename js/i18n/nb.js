@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "teller: {0}",
   "headcount: {0}": "opptelling: {0}",
   "One.": "Én.",
-  "Night shift leaderboard": "Toppliste: nattskiftet"
+  "Night shift leaderboard": "Toppliste: nattskiftet",
+  "CAM 2  CONTROL RM.": "KAM 2  KONTROLLROM",
+  "CAM 1  DISH FIELD": "KAM 1  ANTENNEFELT",
+  "CAM 3  CORRIDOR B": "KAM 3  KORRIDOR B"
 };

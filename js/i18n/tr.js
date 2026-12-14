@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "sayıyor: {0}",
   "headcount: {0}": "yoklama: {0}",
   "One.": "Bir.",
-  "Night shift leaderboard": "Liderlik tablosu: gece vardiyası"
+  "Night shift leaderboard": "Liderlik tablosu: gece vardiyası",
+  "CAM 2  CONTROL RM.": "KAM 2  KONTROL OD.",
+  "CAM 1  DISH FIELD": "KAM 1  ANTEN ALANI",
+  "CAM 3  CORRIDOR B": "KAM 3  KORİDOR B"
 };

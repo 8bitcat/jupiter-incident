@@ -1,0 +1,12 @@
+{
+  "name": "@8bitcat/game-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Game Center (GameKit) för 2011 Jupiter Incident: inloggning, prestationer, topplista. Bara iOS.",
+  "main": "index.js",
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  }
+}

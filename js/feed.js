@@ -87,7 +87,7 @@ export class Feed {
       o.fillStyle = '#fff'; o.font = 'bold ' + f(8); o.fillText('LIVE', 18 * u, 7.5 * u);
       o.font = f(7.5); o.fillStyle = '#ddd'; o.fillText(fmt(this.views), 42 * u, 8 * u);
     } else if (this.kind === 'cctv') {
-      const cam = { hullcam: () => t('CAM 2  HULL EXT.'), rum: () => t('CAM 0  YOUR ROOM') }[this.scene.cam || this.scene.s];
+      const cam = { hullcam: () => t('CAM 2  HULL EXT.'), rum: () => t('CAM 0  YOUR ROOM'), station: () => t('CAM 2  CONTROL RM.'), dish: () => t('CAM 1  DISH FIELD'), gshall: () => t('CAM 3  CORRIDOR B') }[this.scene.cam || this.scene.s];
       o.font = f(8); o.fillStyle = '#c8ffd0'; o.fillText(cam ? cam() : t('CAM 4  AIRLOCK CORR.'), 6 * u, 6 * u);
       if (Math.floor(this.t * 2) % 2) { o.fillStyle = '#ff3030'; o.beginPath(); o.arc(cw - 30 * u, 10 * u, 3 * u, 0, 7); o.fill(); }
       o.fillStyle = '#c8ffd0'; o.fillText('REC', cw - 25 * u, 6 * u);

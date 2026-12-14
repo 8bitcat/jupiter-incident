@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "contando: {0}",
   "headcount: {0}": "contagem: {0}",
   "One.": "Um.",
-  "Night shift leaderboard": "Classificação: turno da noite"
+  "Night shift leaderboard": "Classificação: turno da noite",
+  "CAM 2  CONTROL RM.": "CÂM 2  SALA CONTR.",
+  "CAM 1  DISH FIELD": "CÂM 1  CAMPO ANTENA",
+  "CAM 3  CORRIDOR B": "CÂM 3  CORREDOR B"
 };

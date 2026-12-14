@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Kotak Hitam Terdekode",
+      "before": "Pulihkan kedua belas segmen kotak hitam Halcyon.",
+      "after": "Kamu memulihkan kedua belas segmen kotak hitam Halcyon."
+    },
+    "file2": {
+      "name": "Selamat dari Shift Malam",
+      "before": "Pulihkan keenam segmen GROUND_SHIFT.bin.",
+      "after": "Kamu memulihkan seluruh shift malam di Ground Station 4."
+    },
+    "reel15": {
+      "name": "Gulungan 15",
+      "before": "Kumpulkan semua barang bukti untuk membuka gulungan tersembunyi.",
+      "after": "Kamu menemukan gulungan 15. Seseorang terus menghitung."
+    },
+    "ending.silence": {
+      "name": "Hening",
+      "before": "Akhir tersembunyi.",
+      "after": "Kamu memilih hening."
+    },
+    "ending.chorus": {
+      "name": "Paduan Suara",
+      "before": "Akhir tersembunyi.",
+      "after": "Kamu bergabung dengan paduan suara."
+    },
+    "ending.one": {
+      "name": "Satu",
+      "before": "Akhir tersembunyi.",
+      "after": "Kamu menyegel gulungannya. Tiga, lalu satu."
+    },
+    "ending.onshift": {
+      "name": "Bertugas",
+      "before": "Akhir tersembunyi.",
+      "after": "Kamu membuka pintunya. Sekarang giliran shiftmu."
+    },
+    "evidence.first": {
+      "name": "Sesuatu Berkedip",
+      "before": "Tangkap barang bukti pertamamu sebelum memudar.",
+      "after": "Kamu menangkap barang bukti pertamamu."
+    },
+    "evidence.all": {
+      "name": "Rantai Barang Bukti",
+      "before": "Tangkap keenam barang bukti di Ground Station 4.",
+      "after": "Kamu menangkap keenam barang bukti."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Shift Malam: Dekode Tercepat"
+    }
+  }
+}

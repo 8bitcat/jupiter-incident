@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Sort boks dekodet",
+      "before": "Gendan alle tolv segmenter af Halcyons sorte boks.",
+      "after": "Du gendannede alle tolv segmenter af Halcyons sorte boks."
+    },
+    "file2": {
+      "name": "Overlevede nattevagten",
+      "before": "Gendan alle seks segmenter af GROUND_SHIFT.bin.",
+      "after": "Du gendannede hele nattevagten på Ground Station 4."
+    },
+    "reel15": {
+      "name": "Spole 15",
+      "before": "Saml alle beviser for at låse den skjulte spole op.",
+      "after": "Du fandt spole 15. Nogen blev ved med at tælle."
+    },
+    "ending.silence": {
+      "name": "Stilhed",
+      "before": "En skjult slutning.",
+      "after": "Du valgte stilheden."
+    },
+    "ending.chorus": {
+      "name": "Kor",
+      "before": "En skjult slutning.",
+      "after": "Du sluttede dig til koret."
+    },
+    "ending.one": {
+      "name": "Én",
+      "before": "En skjult slutning.",
+      "after": "Du forseglede spolen. Tre, så én."
+    },
+    "ending.onshift": {
+      "name": "På vagt",
+      "before": "En skjult slutning.",
+      "after": "Du åbnede døren. Nu er det din vagt."
+    },
+    "evidence.first": {
+      "name": "Noget flimrede",
+      "before": "Fang dit første bevis, før det forsvinder.",
+      "after": "Du fangede dit første bevis."
+    },
+    "evidence.all": {
+      "name": "Beviskæden",
+      "before": "Fang alle seks beviser på Ground Station 4.",
+      "after": "Du fangede alle seks beviser."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Nattevagten: hurtigst dekodet"
+    }
+  }
+}

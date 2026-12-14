@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "đang đếm: {0}",
   "headcount: {0}": "điểm danh: {0}",
   "One.": "Một.",
-  "Night shift leaderboard": "Bảng xếp hạng: ca đêm"
+  "Night shift leaderboard": "Bảng xếp hạng: ca đêm",
+  "CAM 2  CONTROL RM.": "CAM 2  PHÒNG ĐK",
+  "CAM 1  DISH FIELD": "CAM 1  BÃI ĂNG-TEN",
+  "CAM 3  CORRIDOR B": "CAM 3  HÀNH LANG B"
 };

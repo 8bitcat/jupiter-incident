@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Svart boks dekodet",
+      "before": "Gjenopprett alle tolv segmentene av Halcyons svarte boks.",
+      "after": "Du gjenopprettet alle tolv segmentene av Halcyons svarte boks."
+    },
+    "file2": {
+      "name": "Overlevde nattskiftet",
+      "before": "Gjenopprett alle seks segmentene av GROUND_SHIFT.bin.",
+      "after": "Du gjenopprettet hele nattskiftet på Ground Station 4."
+    },
+    "reel15": {
+      "name": "Spole 15",
+      "before": "Samle alle bevis for å låse opp den skjulte spolen.",
+      "after": "Du fant spole 15. Noen fortsatte å telle."
+    },
+    "ending.silence": {
+      "name": "Stillhet",
+      "before": "En skjult slutt.",
+      "after": "Du valgte stillheten."
+    },
+    "ending.chorus": {
+      "name": "Koret",
+      "before": "En skjult slutt.",
+      "after": "Du ble med i koret."
+    },
+    "ending.one": {
+      "name": "Én",
+      "before": "En skjult slutt.",
+      "after": "Du forseglet spolen. Tre, så én."
+    },
+    "ending.onshift": {
+      "name": "På skift",
+      "before": "En skjult slutt.",
+      "after": "Du åpnet døren. Nå er det ditt skift."
+    },
+    "evidence.first": {
+      "name": "Noe flimret",
+      "before": "Fang ditt første bevis før det blekner.",
+      "after": "Du fanget ditt første bevis."
+    },
+    "evidence.all": {
+      "name": "Beviskjeden",
+      "before": "Fang alle seks bevisene på Ground Station 4.",
+      "after": "Du fanget alle seks bevisene."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Nattskiftet: raskest dekodet"
+    }
+  }
+}

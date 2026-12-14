@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Zwarte doos gedecodeerd",
+      "before": "Herstel alle twaalf segmenten van de zwarte doos van de Halcyon.",
+      "after": "Je hebt alle twaalf segmenten van de zwarte doos van de Halcyon hersteld."
+    },
+    "file2": {
+      "name": "Nachtdienst overleefd",
+      "before": "Herstel alle zes segmenten van GROUND_SHIFT.bin.",
+      "after": "Je hebt de hele nachtdienst op Ground Station 4 hersteld."
+    },
+    "reel15": {
+      "name": "Spoel 15",
+      "before": "Verzamel al het bewijs om de verborgen spoel te ontgrendelen.",
+      "after": "Je hebt spoel 15 gevonden. Iemand bleef tellen."
+    },
+    "ending.silence": {
+      "name": "Stilte",
+      "before": "Een verborgen einde.",
+      "after": "Je koos voor stilte."
+    },
+    "ending.chorus": {
+      "name": "Koor",
+      "before": "Een verborgen einde.",
+      "after": "Je sloot je aan bij het koor."
+    },
+    "ending.one": {
+      "name": "Één",
+      "before": "Een verborgen einde.",
+      "after": "Je hebt de spoel verzegeld. Drie, dan één."
+    },
+    "ending.onshift": {
+      "name": "In dienst",
+      "before": "Een verborgen einde.",
+      "after": "Je deed de deur open. Nu is het jouw dienst."
+    },
+    "evidence.first": {
+      "name": "Er flikkerde iets",
+      "before": "Leg je eerste bewijs vast voordat het vervaagt.",
+      "after": "Je hebt je eerste bewijs vastgelegd."
+    },
+    "evidence.all": {
+      "name": "Bewijsketen",
+      "before": "Leg alle zes bewijsstukken vast op Ground Station 4.",
+      "after": "Je hebt alle zes bewijsstukken vastgelegd."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Nachtdienst: snelste tijd"
+    }
+  }
+}

@@ -58,5 +58,5 @@ terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspens
 
 **What's New** (max 4000)
 ```
-Novedad en Ajustes: «Más juegos de 8bitcat» muestra los otros juegos del estudio, y desde ahí también puedes valorar el juego. Pequeñas correcciones.
+NUEVO ARCHIVO: GROUND_SHIFT.bin. Nochebuena de 2011, Estación Terrena 4 de Kestrel: seis segmentos nuevos del turno de noche que siguió escuchando a Halcyon. Gente nueva, seis evidencias que debes captar antes de que parpadeen y desaparezcan, una cinta oculta y dos finales nuevos. El primer segmento es gratis. Además: logros de Game Center y una clasificación del turno de noche.
 ```

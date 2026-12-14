@@ -2916,6 +2916,18 @@
   "ctx": "user interface text in feed.js"
  },
  {
+  "k": "CAM 2  CONTROL RM.",
+  "ctx": "user interface text in feed.js"
+ },
+ {
+  "k": "CAM 1  DISH FIELD",
+  "ctx": "user interface text in feed.js"
+ },
+ {
+  "k": "CAM 3  CORRIDOR B",
+  "ctx": "user interface text in feed.js"
+ },
+ {
   "k": "CAM 4  AIRLOCK CORR.",
   "ctx": "user interface text in feed.js"
  },
@@ -3280,6 +3292,14 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "Night shift leaderboard",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "SHOW",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "Restore purchase",
   "ctx": "user interface text in main.js"
  },
@@ -3300,10 +3320,6 @@
   "ctx": "user interface text in main.js"
  },
  {
-  "k": "SHOW",
-  "ctx": "user interface text in main.js"
- },
- {
   "k": "Erase all progress",
   "ctx": "user interface text in main.js"
  },
@@ -3320,7 +3336,7 @@
   "ctx": "user interface text in main.js"
  },
  {
-  "k": "Endings found: {0} / 2",
+  "k": "Endings found: {0} / {1}",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3417,10 +3433,6 @@
  },
  {
   "k": "Thanks.",
-  "ctx": "user interface text in main.js"
- },
- {
-  "k": "Endings found: {0} / {1}",
   "ctx": "user interface text in main.js"
  },
  {

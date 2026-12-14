@@ -56,5 +56,5 @@ gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,g
 
 **What's New** (max 4000)
 ```
-Nyt i indstillingerne: «Flere spil fra 8bitcat» viser studiets andre spil, og derfra kan du også bedømme spillet. Små rettelser.
+NY FIL: GROUND_SHIFT.bin. Juleaften 2011, Kestrel Jordstation 4: seks nye segmenter fra nattevagten, der blev ved med at lytte til Halcyon. Nye mennesker, seks beviser, du skal nå at fange, før de flimrer væk, en skjult spole og to nye slutninger. Det første segment er gratis. Også nyt: Game Center-præstationer og en rangliste for nattevagten.
 ```

@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Kara Kutu Çözüldü",
+      "before": "Halcyon'un kara kutusunun on iki segmentinin tamamını kurtar.",
+      "after": "Halcyon'un kara kutusunun on iki segmentinin tamamını kurtardın."
+    },
+    "file2": {
+      "name": "Gece Vardiyasını Atlattın",
+      "before": "GROUND_SHIFT.bin dosyasının altı segmentinin tamamını kurtar.",
+      "after": "Ground Station 4'teki gece vardiyasının tamamını kurtardın."
+    },
+    "reel15": {
+      "name": "Makara 15",
+      "before": "Gizli makarayı açmak için tüm kanıtları topla.",
+      "after": "Makara 15'i buldun. Biri saymaya devam etti."
+    },
+    "ending.silence": {
+      "name": "Sessizlik",
+      "before": "Gizli bir son.",
+      "after": "Sessizliği seçtin."
+    },
+    "ending.chorus": {
+      "name": "Koro",
+      "before": "Gizli bir son.",
+      "after": "Koroya katıldın."
+    },
+    "ending.one": {
+      "name": "Bir",
+      "before": "Gizli bir son.",
+      "after": "Makarayı mühürledin. Üç, sonra bir."
+    },
+    "ending.onshift": {
+      "name": "Vardiyada",
+      "before": "Gizli bir son.",
+      "after": "Kapıyı açtın. Artık vardiya senin."
+    },
+    "evidence.first": {
+      "name": "Bir Şey Titredi",
+      "before": "İlk kanıtını kaybolmadan yakala.",
+      "after": "İlk kanıtını yakaladın."
+    },
+    "evidence.all": {
+      "name": "Kanıt Zinciri",
+      "before": "Ground Station 4'teki altı kanıtın tamamını yakala.",
+      "after": "Altı kanıtın tamamını yakaladın."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Gece Vardiyası: En İyi Süre"
+    }
+  }
+}

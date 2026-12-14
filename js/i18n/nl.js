@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "tellen: {0}",
   "headcount: {0}": "koppen geteld: {0}",
   "One.": "Eén.",
-  "Night shift leaderboard": "Ranglijst: nachtdienst"
+  "Night shift leaderboard": "Ranglijst: nachtdienst",
+  "CAM 2  CONTROL RM.": "CAM 2  CONTROLEKAMER",
+  "CAM 1  DISH FIELD": "CAM 1  SCHOTELVELD",
+  "CAM 3  CORRIDOR B": "CAM 3  GANG B"
 };

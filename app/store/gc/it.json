@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Scatola nera decodificata",
+      "before": "Recupera tutti i dodici segmenti della scatola nera di Halcyon.",
+      "after": "Hai recuperato tutti i dodici segmenti della scatola nera di Halcyon."
+    },
+    "file2": {
+      "name": "Superstite del turno di notte",
+      "before": "Recupera tutti e sei i segmenti di GROUND_SHIFT.bin.",
+      "after": "Hai recuperato l'intero turno di notte di Ground Station 4."
+    },
+    "reel15": {
+      "name": "Bobina 15",
+      "before": "Raccogli tutte le prove per sbloccare la bobina nascosta.",
+      "after": "Hai trovato la bobina 15. Qualcuno ha continuato a contare."
+    },
+    "ending.silence": {
+      "name": "Silenzio",
+      "before": "Un finale nascosto.",
+      "after": "Hai scelto il silenzio."
+    },
+    "ending.chorus": {
+      "name": "Coro",
+      "before": "Un finale nascosto.",
+      "after": "Ti sei unito al coro."
+    },
+    "ending.one": {
+      "name": "Uno",
+      "before": "Un finale nascosto.",
+      "after": "Hai sigillato la bobina. Tre, poi uno."
+    },
+    "ending.onshift": {
+      "name": "Di turno",
+      "before": "Un finale nascosto.",
+      "after": "Hai aperto la porta. Ora il turno è tuo."
+    },
+    "evidence.first": {
+      "name": "Qualcosa ha tremolato",
+      "before": "Cattura la tua prima prova prima che svanisca.",
+      "after": "Hai catturato la tua prima prova."
+    },
+    "evidence.all": {
+      "name": "Catena di prove",
+      "before": "Cattura tutte e sei le prove a Ground Station 4.",
+      "after": "Hai catturato tutte e sei le prove."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Turno di notte: miglior tempo"
+    }
+  }
+}

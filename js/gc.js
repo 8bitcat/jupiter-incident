@@ -1,5 +1,5 @@
 // Game Center (E5, «Expandera allt» 2026-12-14): prestationer och topplistan för GROUND_SHIFT.bin.
-// iPhone-appen: @openforgelabs/capacitor-game-connect (Plugins.CapacitorGameConnect) – finns pluginen inte (webben,
+// iPhone-appen: egen plugin app/plugins/game-center (Plugins.GameCenter, GameKit) – finns pluginen inte (webben,
 // en äldre appversion) händer ingenting. Id:n här måste finnas i App Store Connect (app/tools/asc-gc.mjs skapar dem);
 // Lite har egna id:n med «lite.» först, eftersom prestationer hör till en app.
 import { LITE } from './variant.js';
@@ -13,7 +13,7 @@ export const PRESTATIONER = {
 };
 export const TOPPLISTOR = { groundshift_tid: 'groundshift.time' };
 
-const plugg = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.CapacitorGameConnect || null : null; } catch { return null; } };
+const plugg = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.GameCenter || null : null; } catch { return null; } };
 let inloggad = null;
 function logga() {
   const P = plugg(); if (!P) return Promise.resolve(false);

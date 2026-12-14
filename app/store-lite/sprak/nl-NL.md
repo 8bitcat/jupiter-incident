@@ -49,5 +49,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-Nieuw in de instellingen: „Meer games van 8bitcat” toont de andere games van de studio, en daar kun je de game ook beoordelen. Kleine verbeteringen.
+NIEUW BESTAND: GROUND_SHIFT.bin. Kerstavond 2011, Kestrel Grondstation 4: zes nieuwe segmenten van de nachtdienst die naar de Halcyon bleef luisteren. Nieuwe mensen, zes bewijsstukken die je moet vangen voordat ze wegflikkeren, een verborgen spoel en twee nieuwe eindes. Het eerste segment is gratis. Ook nieuw: Game Center-prestaties en een ranglijst voor de nachtdienst.
 ```

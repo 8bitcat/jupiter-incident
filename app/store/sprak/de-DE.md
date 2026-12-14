@@ -56,5 +56,5 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-Neu in den Einstellungen: „Mehr Spiele von 8bitcat“ zeigt die anderen Spiele des Studios, und dort kannst du das Spiel auch bewerten. Kleine Korrekturen.
+NEUE DATEI: GROUND_SHIFT.bin. Heiligabend 2011, Kestrel Bodenstation 4: sechs neue Segmente aus der Nachtschicht, die nicht aufhörte, Halcyon zuzuhören. Neue Leute, sechs Beweisstücke, die du erwischen musst, bevor sie wegflackern, ein verstecktes Band und zwei neue Enden. Das erste Segment ist kostenlos. Außerdem neu: Game-Center-Erfolge und eine Bestenliste für die Nachtschicht.
 ```

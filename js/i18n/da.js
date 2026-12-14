@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "tæller: {0}",
   "headcount: {0}": "optælling: {0}",
   "One.": "Én.",
-  "Night shift leaderboard": "Rangliste: nattevagten"
+  "Night shift leaderboard": "Rangliste: nattevagten",
+  "CAM 2  CONTROL RM.": "KAM 2  KONTROLRUM",
+  "CAM 1  DISH FIELD": "KAM 1  ANTENNEFELT",
+  "CAM 3  CORRIDOR B": "KAM 3  KORRIDOR B"
 };

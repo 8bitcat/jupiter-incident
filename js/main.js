@@ -870,4 +870,14 @@ else boot();
 K.startKop(() => { if (!ov.hidden) return; if (tab === 'files' && $('#segs')) show('files'); else if (tab === 'settings' && $('#wipe')) show('settings'); });
 startaAppuppdatering();
 GC.startaGC();
+// spelare från före Game Center (1.4): ge det de redan klarat (Game Center ignorerar en prestation som redan finns)
+if (GC.harGC()) {
+  if (FIL1.every((x) => S.played[x.id])) GC.prestation('fil1');
+  if (FIL2.every((x) => S.played[x.id])) GC.prestation('fil2');
+  for (const k of ['purge', 'mirror', 'seal', 'answer']) if (S.endings[k]) GC.prestation('slut_' + k);
+  if (S.endings.reel15) GC.prestation('reel15');
+  const nf = Object.keys(FYND).filter((k) => S.found[k]).length;
+  if (nf >= 1) GC.prestation('fynd_1');
+  if (nf >= Object.keys(FYND).length) GC.prestation('fynd_6');
+}
 startaNotiser(() => ({ spelade: SEGMENTS.filter((s) => S.played[s.id]).length, totalt: NSEG, slut: !!S.ending }));

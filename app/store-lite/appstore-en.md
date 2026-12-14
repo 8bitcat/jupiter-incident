@@ -76,5 +76,5 @@ https://8bitcat.github.io/jupiter-incident/
 
 **What's New** (max 4000)
 ```
-New in Settings: "More games from 8bitcat" shows the studio's other games, and you can rate the game from there. Small fixes.
+NEW FILE: GROUND_SHIFT.bin. Christmas Eve 2011, Kestrel Ground Station 4: six new segments from the night shift that kept listening to the Halcyon. New people, six pieces of evidence to catch before they flicker away, a hidden reel and two new endings. The first segment is free. Also new: Game Center achievements and a night shift leaderboard.
 ```

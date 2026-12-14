@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Czarna skrzynka odkodowana",
+      "before": "Odzyskaj wszystkie dwanaście segmentów czarnej skrzynki Halcyon.",
+      "after": "Odzyskano wszystkie dwanaście segmentów czarnej skrzynki Halcyon."
+    },
+    "file2": {
+      "name": "Nocna zmiana przetrwana",
+      "before": "Odzyskaj wszystkie sześć segmentów GROUND_SHIFT.bin.",
+      "after": "Odzyskano całą nocną zmianę w Ground Station 4."
+    },
+    "reel15": {
+      "name": "Szpula 15",
+      "before": "Zbierz wszystkie dowody, aby odblokować ukrytą szpulę.",
+      "after": "Znaleziono szpulę 15. Ktoś liczył dalej."
+    },
+    "ending.silence": {
+      "name": "Cisza",
+      "before": "Ukryte zakończenie.",
+      "after": "Wybrano ciszę."
+    },
+    "ending.chorus": {
+      "name": "Chór",
+      "before": "Ukryte zakończenie.",
+      "after": "Dołączono do chóru."
+    },
+    "ending.one": {
+      "name": "Jeden",
+      "before": "Ukryte zakończenie.",
+      "after": "Szpula zapieczętowana. Trzy, potem jeden."
+    },
+    "ending.onshift": {
+      "name": "Na zmianie",
+      "before": "Ukryte zakończenie.",
+      "after": "Drzwi otwarte. Teraz to twoja zmiana."
+    },
+    "evidence.first": {
+      "name": "Coś zamigotało",
+      "before": "Uchwyć pierwszy dowód, zanim zniknie.",
+      "after": "Uchwycono pierwszy dowód."
+    },
+    "evidence.all": {
+      "name": "Łańcuch dowodów",
+      "before": "Uchwyć wszystkie sześć dowodów w Ground Station 4.",
+      "after": "Uchwycono wszystkie sześć dowodów."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Nocna zmiana: najlepszy czas"
+    }
+  }
+}

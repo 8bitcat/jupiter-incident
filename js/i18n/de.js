@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "zähle: {0}",
   "headcount: {0}": "durchgezählt: {0}",
   "One.": "Eins.",
-  "Night shift leaderboard": "Bestenliste: Nachtschicht"
+  "Night shift leaderboard": "Bestenliste: Nachtschicht",
+  "CAM 2  CONTROL RM.": "CAM 2  KONTROLLRAUM",
+  "CAM 1  DISH FIELD": "CAM 1  ANTENNENFELD",
+  "CAM 3  CORRIDOR B": "CAM 3  KORRIDOR B"
 };

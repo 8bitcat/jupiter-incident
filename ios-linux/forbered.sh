@@ -51,6 +51,9 @@ for p in @capacitor-community/in-app-review @capacitor/background-runner @capaci
   done
 done
 
+# egen plugin (app/plugins/game-center, Game Center) – ligger i repot, inte i node_modules
+rsync -a "$APP/plugins/game-center/" "$UT/plugins/game-center/"
+
 mkdir -p "$UT/res"
 rsync -a "$IOS/public" "$IOS/capacitor.config.json" "$IOS/config.xml" "$UT/res/"
 echo "klart: $UT ($NAMN, $BUNDLE, version $VERSION, bygge $BUILD)"

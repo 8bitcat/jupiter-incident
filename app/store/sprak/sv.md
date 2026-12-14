@@ -56,5 +56,5 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-Nytt i inställningarna: «Fler spel från 8bitcat» visar studions andra spel, och där kan du också betygsätta spelet. Små rättelser.
+NY FIL: GROUND_SHIFT.bin. Julafton 2011, Kestrel Markstation 4: sex nya segment från nattskiftet som fortsatte att lyssna på Halcyon. Nya människor, sex bevis att fånga innan de flimrar bort, en dold rulle och två nya slut. Det första segmentet är gratis. Också nytt: Game Center-prestationer och en topplista för nattskiftet.
 ```

@@ -837,7 +837,7 @@ export const SEGMENTS = [
   },
   {
     id: 22, fil: 2, title: 'THREE, THEN ONE', met: 'GS-4 23:49', date: '2011-12-24', kind: 'cctv', views: 0,
-    scene: { s: 'hall', light: 0.4, red: 1 },
+    scene: { s: 'hall', cam: 'gshall', light: 0.4, red: 1 },
     puzzle: { type: 'knock', rounds: [[3, 1], [3, 1, 1], [2, 3, 1], [3, 1, 3, 1]] },
     ev: [
       N('[CAM 5 · MAIN DOOR CORRIDOR · 23:49]'),

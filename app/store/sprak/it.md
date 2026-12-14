@@ -56,5 +56,5 @@ horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquieta
 
 **What's New** (max 4000)
 ```
-Novità nelle impostazioni: «Altri giochi di 8bitcat» mostra gli altri giochi dello studio, e da lì puoi anche valutare il gioco. Piccole correzioni.
+NUOVO FILE: GROUND_SHIFT.bin. Vigilia di Natale 2011, Stazione di Terra Kestrel 4: sei nuovi segmenti dal turno di notte che ha continuato ad ascoltare Halcyon. Persone nuove, sei prove da cogliere prima che svaniscano in uno sfarfallio, una bobina nascosta e due nuovi finali. Il primo segmento è gratis. Novità anche: obiettivi di Game Center e una classifica del turno di notte.
 ```

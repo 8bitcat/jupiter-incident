@@ -56,5 +56,5 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-Mới trong Cài đặt: "Thêm trò chơi từ 8bitcat" giới thiệu các trò chơi khác của studio, và bạn cũng có thể đánh giá trò chơi tại đó. Sửa lỗi nhỏ.
+TỆP MỚI: GROUND_SHIFT.bin. Đêm Giáng sinh 2011, Trạm Mặt Đất Kestrel 4: sáu đoạn mới từ ca đêm vẫn tiếp tục lắng nghe Halcyon. Những con người mới, sáu bằng chứng phải bắt kịp trước khi chúng chớp tắt, một cuộn phim bị giấu và hai kết thúc mới. Đoạn đầu tiên miễn phí. Cũng mới: thành tích Game Center và bảng xếp hạng ca đêm.
 ```

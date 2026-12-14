@@ -49,5 +49,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-Baru di Pengaturan: "Game lain dari 8bitcat" menampilkan game lain dari studio, dan dari sana kamu juga bisa menilai game ini. Perbaikan kecil.
+FILE BARU: GROUND_SHIFT.bin. Malam Natal 2011, Stasiun Bumi Kestrel 4: enam segmen baru dari sif malam yang terus mendengarkan Halcyon. Orang-orang baru, enam barang bukti yang harus kamu tangkap sebelum berkedip dan lenyap, satu gulungan tersembunyi, dan dua akhir cerita baru. Segmen pertama gratis. Juga baru: pencapaian Game Center dan papan peringkat sif malam.
 ```

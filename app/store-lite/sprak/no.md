@@ -49,5 +49,5 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-Nytt i innstillingene: «Flere spill fra 8bitcat» viser studioets andre spill, og der kan du også gi spillet en vurdering. Små rettelser.
+NY FIL: GROUND_SHIFT.bin. Julaften 2011, Kestrel bakkestasjon 4: seks nye segmenter fra nattskiftet som fortsatte å lytte til Halcyon. Nye folk, seks bevis du må fange før de flimrer bort, en skjult spole og to nye slutter. Det første segmentet er gratis. Også nytt: Game Center-prestasjoner og en toppliste for nattskiftet.
 ```

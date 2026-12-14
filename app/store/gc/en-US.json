@@ -1,0 +1,16 @@
+{
+  "achievements": {
+    "file1": { "name": "Black Box Decoded", "before": "Recover all twelve segments of the Halcyon black box.", "after": "You recovered all twelve segments of the Halcyon black box." },
+    "file2": { "name": "Night Shift Survivor", "before": "Recover all six segments of GROUND_SHIFT.bin.", "after": "You recovered the whole night shift at Ground Station 4." },
+    "reel15": { "name": "Reel 15", "before": "Collect every piece of evidence to unlock the hidden reel.", "after": "You found reel 15. Someone kept counting." },
+    "ending.silence": { "name": "Silence", "before": "A hidden ending.", "after": "You chose silence." },
+    "ending.chorus": { "name": "Chorus", "before": "A hidden ending.", "after": "You joined the chorus." },
+    "ending.one": { "name": "One", "before": "A hidden ending.", "after": "You sealed the reel. Three, then one." },
+    "ending.onshift": { "name": "On Shift", "before": "A hidden ending.", "after": "You answered the door. It's your shift now." },
+    "evidence.first": { "name": "Something Flickered", "before": "Catch your first piece of evidence before it fades.", "after": "You caught your first piece of evidence." },
+    "evidence.all": { "name": "Chain of Evidence", "before": "Catch all six pieces of evidence at Ground Station 4.", "after": "You caught all six pieces of evidence." }
+  },
+  "leaderboards": {
+    "groundshift.time": { "name": "Night Shift: Fastest Decode" }
+  }
+}

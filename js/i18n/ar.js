@@ -913,5 +913,8 @@ export default {
   "counting: {0}": "العدّ: {0}",
   "headcount: {0}": "التعداد: {0}",
   "One.": "واحد.",
-  "Night shift leaderboard": "لوحة المتصدرين: الوردية الليلية"
+  "Night shift leaderboard": "لوحة المتصدرين: الوردية الليلية",
+  "CAM 2  CONTROL RM.": "كاميرا 2  غرفة التحكم",
+  "CAM 1  DISH FIELD": "كاميرا 1  حقل الهوائي",
+  "CAM 3  CORRIDOR B": "كاميرا 3  الممر ب"
 };

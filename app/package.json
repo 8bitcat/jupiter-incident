@@ -9,6 +9,7 @@
     "sync": "node build.mjs && npx cap sync ios"
   },
   "dependencies": {
+    "@8bitcat/game-center": "file:plugins/game-center",
     "@capacitor-community/in-app-review": "8.0.0",
     "@capacitor/background-runner": "^3.0.0",
     "@capacitor/core": "^8.6.2",

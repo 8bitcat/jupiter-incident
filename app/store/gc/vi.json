@@ -1,0 +1,54 @@
+{
+  "achievements": {
+    "file1": {
+      "name": "Giải mã hộp đen",
+      "before": "Khôi phục đủ 12 đoạn hộp đen của Halcyon.",
+      "after": "Bạn đã khôi phục đủ 12 đoạn hộp đen của Halcyon."
+    },
+    "file2": {
+      "name": "Sống sót qua ca trực đêm",
+      "before": "Khôi phục đủ 6 đoạn của GROUND_SHIFT.bin.",
+      "after": "Bạn đã khôi phục trọn ca trực đêm ở Ground Station 4."
+    },
+    "reel15": {
+      "name": "Cuộn 15",
+      "before": "Thu thập mọi bằng chứng để mở khóa cuộn băng ẩn.",
+      "after": "Bạn đã tìm thấy cuộn 15. Có ai đó vẫn đếm tiếp."
+    },
+    "ending.silence": {
+      "name": "Im lặng",
+      "before": "Một kết thúc ẩn.",
+      "after": "Bạn đã chọn im lặng."
+    },
+    "ending.chorus": {
+      "name": "Đồng ca",
+      "before": "Một kết thúc ẩn.",
+      "after": "Bạn đã hòa vào đồng ca."
+    },
+    "ending.one": {
+      "name": "Một",
+      "before": "Một kết thúc ẩn.",
+      "after": "Bạn đã niêm phong cuộn băng. Ba, rồi một."
+    },
+    "ending.onshift": {
+      "name": "Đang trực",
+      "before": "Một kết thúc ẩn.",
+      "after": "Bạn đã mở cửa. Giờ đến ca của bạn."
+    },
+    "evidence.first": {
+      "name": "Có gì đó chập chờn",
+      "before": "Bắt lấy bằng chứng đầu tiên trước khi nó mờ đi.",
+      "after": "Bạn đã bắt được bằng chứng đầu tiên."
+    },
+    "evidence.all": {
+      "name": "Chuỗi bằng chứng",
+      "before": "Bắt đủ 6 bằng chứng ở Ground Station 4.",
+      "after": "Bạn đã bắt đủ 6 bằng chứng."
+    }
+  },
+  "leaderboards": {
+    "groundshift.time": {
+      "name": "Ca đêm: giải mã nhanh nhất"
+    }
+  }
+}
