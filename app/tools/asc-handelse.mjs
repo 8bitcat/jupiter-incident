@@ -27,6 +27,10 @@ async function alla(p) { const out = []; let next = p; while (next) { const j = 
 const rel = (type, id) => ({ data: { type, id } });
 
 const REF = 'The Night Shift (Christmas 2026)';
+// Apple kräver deepLink vid inskick (409 ENTITY_ERROR.ATTRIBUTE.REQUIRED 12-14). Appen har inget URL-schema än, så länken
+// går till spelets webbversion (Pages, samma spel, får GROUND_SHIFT.bin med självuppdateringen). Byt till
+// jupiterincident://… när ett bygge med CFBundleURLTypes är ute.
+const DJUP = 'https://8bitcat.github.io/jupiter-incident/?screen=files';
 const TEXT = Object.fromEntries(fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))]));
 
 async function laddaUpp(locId, fil, typ) {
@@ -45,7 +49,7 @@ async function eventet(skapa) {
   if (!ev && skapa) {
     const lander = (await alla('/v1/territories?limit=200')).map((t) => t.id).filter((t) => t !== 'CHN');
     ev = (await call('POST', '/v1/appEvents', { data: { type: 'appEvents', attributes: {
-      referenceName: REF, badge: 'MAJOR_UPDATE', primaryLocale: 'en-US', priority: 'HIGH', purpose: 'APPROPRIATE_FOR_ALL_USERS',
+      referenceName: REF, deepLink: DJUP, badge: 'MAJOR_UPDATE', primaryLocale: 'en-US', priority: 'HIGH', purpose: 'APPROPRIATE_FOR_ALL_USERS',
       purchaseRequirement: 'IN_APP_PURCHASE',   // första segmentet gratis, resten med köpet groundshift
       territorySchedules: [{ territories: lander, publishStart: '2026-12-17T00:00:00Z', eventStart: '2026-12-24T00:00:00Z', eventEnd: '2027-01-06T23:00:00Z' }],
     }, relationships: { app: rel('apps', APP) } } })).data;
@@ -58,6 +62,7 @@ async function allt(skapa) {
   const ev = await eventet(skapa);
   if (!ev) { console.log('inget event'); return; }
   console.log(`event ${ev.id} ${ev.attributes.eventState}`);
+  if (skapa && ev.attributes.deepLink !== DJUP) { await call('PATCH', `/v1/appEvents/${ev.id}`, { data: { type: 'appEvents', id: ev.id, attributes: { deepLink: DJUP } } }); console.log('  + deepLink'); }
   const locs = await alla(`/v1/appEvents/${ev.id}/localizations?limit=50`);
   const har = Object.fromEntries(locs.map((l) => [l.attributes.locale, l]));
   for (const [loc, t] of Object.entries(TEXT)) {

@@ -166,7 +166,7 @@ async function info() {
 
 async function version() {
   const app = await appen(), v = await versionAv(app);
-  await call('PATCH', `/v1/appStoreVersions/${v.id}`, { data: { type: 'appStoreVersions', id: v.id, attributes: { copyright: TEXT.copyright, releaseType: 'MANUAL' } } });
+  await call('PATCH', `/v1/appStoreVersions/${v.id}`, { data: { type: 'appStoreVersions', id: v.id, attributes: { copyright: TEXT.copyright, releaseType: 'AFTER_APPROVAL' } } });
   console.log(`✓ ${v.attributes.versionString}: copyright, manuell release`);
   const lok = await alla(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`);
   for (const [loc, T] of Object.entries(SPRAK)) {
@@ -303,6 +303,14 @@ async function skicka() {
     try { await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', rs.id), inAppPurchaseVersion: rel('inAppPurchaseVersions', iv.id) } } }); console.log(`✓ köp med i inskicket: ${iap.attributes.productId}`); }
     catch (e) { throw new Error(`köpet ${iap.attributes.productId} kunde inte läggas i inskicket – skickar INTE: ${e.message.replace(/\s+/g, ' ').slice(0, 400)}`); }
   }
+  // 3b. Game Center (prestationer/topplista, första gången MÅSTE de med appversionen) och In-App Event (utbyggnaden
+  //     12-14) i samma inskick – verktygen hoppar själva över det som redan granskas eller saknas
+  const { execFileSync } = await import('node:child_process');
+  const vflagga = process.argv.includes('--variant') ? ['--variant', process.argv[process.argv.indexOf('--variant') + 1]] : [];
+  for (const verktyg of ['asc-gc.mjs', 'asc-handelse.mjs']) {
+    try { process.stdout.write(execFileSync('node', [path.join(path.dirname(fileURLToPath(import.meta.url)), verktyg), 'skicka', rs.id, ...vflagga], { encoding: 'utf8' })); }
+    catch (e) { console.log(`- ${verktyg}: ${String(e.stdout || e.message).replace(/\s+/g, ' ').slice(0, 300)}`); }
+  }
   // 4. skicka
   await call('PATCH', `/v1/reviewSubmissions/${rs.id}`, { data: { type: 'reviewSubmissions', id: rs.id, attributes: { submitted: true } } });
   console.log(`✓ inskickad till App Review: ${v.attributes.versionString} med bygge ${b.data.attributes.version}`);
@@ -384,7 +392,7 @@ async function nyversion() {
   const alla_ = await alla(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`);
   const f = alla_.find((x) => x.attributes.versionString === vs);
   if (f) { console.log(`- ${vs} finns redan (${f.attributes.appStoreState || f.attributes.appVersionState})`); return; }
-  await call('POST', '/v1/appStoreVersions', { data: { type: 'appStoreVersions', attributes: { platform: 'IOS', versionString: vs, copyright: TEXT.copyright, releaseType: 'MANUAL' }, relationships: { app: rel('apps', app.id) } } });
+  await call('POST', '/v1/appStoreVersions', { data: { type: 'appStoreVersions', attributes: { platform: 'IOS', versionString: vs, copyright: TEXT.copyright, releaseType: 'AFTER_APPROVAL' }, relationships: { app: rel('apps', app.id) } } });
   console.log(`✓ ${app.attributes.name} ${vs} skapad (PREPARE_FOR_SUBMISSION)`);
 }
 // släpp en godkänd version (PENDING_DEVELOPER_RELEASE) till App Store – körs BARA när Carl sagt till
