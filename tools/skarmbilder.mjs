@@ -2,6 +2,7 @@
 //   node tools/serve.mjs &   node tools/skarmbilder.mjs [en sv de …|alla]     (utan språk: en)
 //   node tools/skarmbilder.mjs --lite [språk|alla]   Lite-appen (segment 1–3, bärvågen) → app/store-lite/skarmbilder/<språk>/
 //   node tools/skarmbilder.mjs --iap      köpets granskningsbild (spärren som i appen) → app/store/iap/granskning.png
+//   node tools/skarmbilder.mjs --iap-gs   GROUND_SHIFT-köpets granskningsbild → app/store/iap-groundshift/granskning.png
 import { createRequire } from 'node:module';
 import path from 'node:path'; import { fileURLToPath } from 'node:url'; import fs from 'node:fs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HERE, '../app/store');
@@ -11,7 +12,8 @@ const { LANGS } = await import('../js/i18n.js');
 const b = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
 const SAVE = () => localStorage.setItem('jupiter2011:save', JSON.stringify({ handle: 'signal_ghost', seen: 999 }));
 
-if (process.argv.includes('--iap')) {
+const GSB = process.argv.includes('--iap-gs');
+if (GSB || process.argv.includes('--iap')) {
   const c = await b.newContext({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await c.addInitScript(SAVE);
   await c.addInitScript(() => { // låtsas vara appen, så att spärren visar köpknappen med Apples pris
@@ -20,10 +22,11 @@ if (process.argv.includes('--iap')) {
       restorePurchases: async () => ({}), addListener: () => ({}) } } };
   });
   const p = await c.newPage();
-  await p.goto('http://localhost:8941/?voices=0&lang=en&screen=files'); await p.waitForTimeout(3500);
-  await p.evaluate(() => window.__jup.paywall(() => {})); await p.waitForTimeout(1200);
-  fs.mkdirSync(path.join(STORE, 'iap'), { recursive: true });
-  await p.screenshot({ path: path.join(STORE, 'iap', 'granskning.png') }); console.log('→ app/store/iap/granskning.png');
+  await p.goto(`http://localhost:${process.env.PORT || 8941}/?voices=0&lang=en&screen=files`); await p.waitForTimeout(3500);
+  await p.evaluate((gs) => (gs ? window.__jup.paywall2 : window.__jup.paywall)(() => {}), GSB); await p.waitForTimeout(1200);
+  const MAPP = GSB ? 'iap-groundshift' : 'iap';
+  fs.mkdirSync(path.join(STORE, MAPP), { recursive: true });
+  await p.screenshot({ path: path.join(STORE, MAPP, 'granskning.png') }); console.log(`→ app/store/${MAPP}/granskning.png`);
   await b.close(); process.exit(0);
 }
 

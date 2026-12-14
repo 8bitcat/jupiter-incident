@@ -156,6 +156,49 @@ function starfield(g, f, t, k = 1) { for (const [x, y, b] of f.stars) { g.fillSt
 const SCENES = {
   black(g) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); },
 
+  // GROUND_SHIFT.bin: markstationens kontrollrum (julgran, konsoler, fönster mot parabolen); crew 7 = en för många
+  station(g, s, t, f) {
+    const L = s.light ?? 0.8;
+    wall(g, L, [30, 32, 34]);
+    // fönster mot parabolen i snön
+    g.fillStyle = rgb([14, 18, 30], 1); g.fillRect(150, 10, 80, 44);
+    starfield(g, { stars: f.stars.filter(([x, y]) => x > 150 && x < 230 && y > 10 && y < 54) }, t, 0.5);
+    g.fillStyle = rgb([200, 205, 215], 0.35 + 0.1 * L); g.fillRect(150, 46, 80, 8);
+    g.strokeStyle = rgb([170, 175, 185], 0.6); g.lineWidth = 1;
+    g.beginPath(); g.ellipse(196, 30, 14, 9, -0.5, 0, Math.PI); g.stroke(); g.beginPath(); g.moveTo(196, 36); g.lineTo(192, 46); g.stroke();
+    g.strokeStyle = rgb([60, 64, 70], L); g.lineWidth = 2; g.strokeRect(150, 10, 80, 44);
+    // konsoler
+    for (let i = 0; i < 4; i++) {
+      const x = 6 + i * 34;
+      g.fillStyle = rgb([44, 48, 54], L); g.fillRect(x, 26, 30, 26);
+      g.fillStyle = rgb([40, 140, 90], L * (0.7 + 0.3 * Math.sin(t * 1.7 + i * 2))); g.fillRect(x + 3, 29, 24, 14);
+      if (Math.sin(t * 2.3 + i) > 0.6) { g.fillStyle = '#f84'; g.fillRect(x + 4 + (i * 5) % 20, 46, 2, 2); }
+    }
+    g.fillStyle = rgb([36, 38, 42], L); g.fillRect(0, 88, W, H - 88);
+    // julgranen i hörnet, slingan blinkar
+    g.fillStyle = rgb([20, 60, 34], L); g.beginPath(); g.moveTo(232, 40); g.lineTo(212, 96); g.lineTo(252, 96); g.fill();
+    for (let i = 0; i < 9; i++) { const on = Math.sin(t * 2 + i * 1.7) > 0; g.fillStyle = on ? ['#f44', '#ff4', '#4af'][i % 3] : '#222'; g.fillRect(218 + (i * 7) % 26, 52 + i * 5, 2, 2); }
+    const n = s.crew ?? 0, xs = Array.from({ length: Math.min(n, 6) }, (_, i) => 24 + i * (n > 1 ? 160 / (Math.min(n, 6) - 1) : 0) + (n === 1 ? 86 : 0));
+    xs.forEach((x, i) => person(g, x, 64 + (i % 2) * 5, 0.85, t, '#0a0b0d', L > 0.4 ? 'rgba(160,255,190,0.7)' : null, i === 2));
+    // den sjunde: bakom granen, står helt still och vänd mot kameran
+    if (n >= 7) { g.fillStyle = '#030304'; g.beginPath(); g.arc(224, 56, 7, 0, 7); g.fill(); g.fillRect(216, 62, 16, 34); g.fillStyle = `rgba(230,240,255,${0.5 + 0.4 * Math.sin(t * 9)})`; g.fillRect(221, 55, 1, 1); g.fillRect(226, 55, 1, 1); }
+  },
+
+  // parabolen på fältet i snön, natt; walk: figurer går ut och ställer sig i ring under den
+  dish(g, s, t, f) {
+    const L = s.light ?? 0.5;
+    g.fillStyle = rgb([8, 10, 18], 1); g.fillRect(0, 0, W, H); starfield(g, f, t, 0.8);
+    g.fillStyle = rgb([190, 196, 210], 0.25 + 0.3 * L); g.fillRect(0, 100, W, H - 100);
+    // parabolen vrider sig långsamt mot... nedåt
+    const vr = 0.35 + Math.min(1.2, f.walk * 0.6 + Math.sin(t * 0.05) * 0.1);
+    g.save(); g.translate(W / 2, 62); g.rotate(vr);
+    g.strokeStyle = rgb([160, 166, 178], 0.4 + 0.5 * L); g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, 40, 14, 0, 0, Math.PI); g.stroke();
+    g.lineWidth = 1; g.beginPath(); g.moveTo(0, 14); g.lineTo(0, -18); g.stroke(); g.restore();
+    g.fillStyle = rgb([70, 74, 84], 0.5 + 0.5 * L); g.fillRect(W / 2 - 3, 66, 6, 36);
+    const fl = 0.4 + 0.4 * Math.sin(t * 6); g.fillStyle = `rgba(255,40,30,${fl})`; g.fillRect(W / 2 - 1, 22, 2, 2);
+    if (s.walk) { const n = Math.min(7, Math.floor(f.walk * 4)); for (let i = 0; i < n; i++) { const a = (i / 7) * Math.PI * 2; person(g, W / 2 + Math.cos(a) * 46, 98 + Math.sin(a) * 6, 0.35, t, '#020203'); } }
+  },
+
   cabin(g, s, t, f) {
     const L = s.light ?? 1;
     wall(g, L); panels(g, L, t);

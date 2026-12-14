@@ -2,7 +2,8 @@
 // All text går genom t() (js/i18n.js); rösterna är inspelade på engelska (audio/v/), texten visas på spelarens språk.
 import { VERSION, SHARE_URL, SAVE_KEY } from './config.js';
 import { t, LANG, LANGS, setLang } from './i18n.js';
-import { SEGMENTS, INTRO_POSTS, ENDINGS, CREW, FANS, DOCS } from './story.js';
+import { SEGMENTS, INTRO_POSTS, ENDINGS, CREW, FANS, DOCS, FIL1, FIL2, PERSONNEL, FYND, REEL15 } from './story.js';
+import * as GC from './gc.js';
 import { Feed, fmt } from './feed.js';
 import { mountPuzzle } from './puzzles.js';
 import * as A from './audio.js';
@@ -26,11 +27,13 @@ const view = $('#view'), ov = $('#overlay'), tabs = $('#tabs');
 const Q = new URLSearchParams(location.search);
 const pad = (n) => String(n).padStart(2, '0');
 // numret som visas = platsen i spelordningen (id:n ändras aldrig, se story.js)
-const pos = (s) => SEGMENTS.indexOf(s) + 1;
-const NSEG = SEGMENTS.length;
+// fil 2 (GROUND_SHIFT.bin) numreras för sig: 01–06
+const pos = (s) => (s.fil === 2 ? FIL2 : FIL1).indexOf(s) + 1;
+const NSEG = FIL1.length;
+const FILNAMN = (s) => (s.fil === 2 ? 'GROUND_SHIFT.bin' : 'HALCYON_FDR.bin');
 
 // ---------- sparfil ----------
-const fresh = () => ({ v: 1, handle: '', decoded: {}, played: {}, read: {}, scares: {}, seen: 0, ending: null, endings: {}, sound: true, voices: true, fast: false, runs: 0 });
+const fresh = () => ({ v: 1, handle: '', decoded: {}, played: {}, read: {}, scares: {}, seen: 0, ending: null, endings: {}, sound: true, voices: true, fast: false, runs: 0, found: {}, ending2: null, sett2: false, tid2: {} });
 let S;
 try { S = { ...fresh(), ...JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') }; } catch { S = fresh(); }
 // anonym statistik (js/stats8.js, stats.8bitcat.io): Lite räknas som en egen app; befintlig = sparfil fanns redan
@@ -44,6 +47,10 @@ A.setMuted(!S.sound);
 const today = () => new Date().toISOString().slice(0, 10);
 const sub = (s) => String(s).replaceAll('{handle}', S.handle || 'anon').replaceAll('{today}', today());
 const tt = (s) => sub(t(s));   // översatt + namn/datum insatta
+const fil2Oppen = () => !!(S.endings.purge || S.endings.mirror) || window.__jup?.opp === true;
+// samlingen (E3): alla sex föremål hittade och alla dokument i fil 2 lästa
+const fil2Docs = () => DOCS.filter((d) => FIL2.some((x) => x.id === d.after));
+const samlingKlar = () => Object.keys(FYND).every((k) => S.found[k]) && fil2Docs().every((d) => S.read[d.id]);
 
 // statiska texter i index.html
 $('#tabs [data-tab=files]').firstChild.textContent = t('FILES');
@@ -59,9 +66,13 @@ function allPosts() {
   const out = INTRO_POSTS.map((p) => ({ p, seg: 0 }));
   for (const s of SEGMENTS) if (S.played[s.id]) s.posts.forEach((p) => out.push({ p, seg: s.id }));
   if (S.ending) ENDINGS[S.ending].posts.forEach((p) => out.push({ p, seg: 99 }));
+  if (S.ending2) ENDINGS[S.ending2].posts.forEach((p) => out.push({ p, seg: 98 }));
   return out;
 }
-function updateBadge() { const n = allPosts().length - S.seen; const b = $('#badge'); b.hidden = n <= 0; b.textContent = n; }
+function updateBadge() {
+  const n = allPosts().length - S.seen; const b = $('#badge'); b.hidden = n <= 0; b.textContent = n;
+  $('#tabs [data-tab=files]').classList.toggle('nyfil', fil2Oppen() && !S.sett2);   // E6: «NEW» tills man sett fil 2
+}
 
 // ---------- flikar ----------
 let tab = 'files';
@@ -96,6 +107,7 @@ function boot() {
     const lines = ['> connecting to /deepsig/ ...', '> tor circuit ok', '> mirror 41 of 2,417 ... ok', '> HALCYON_FDR.bin  4.1 GB  sha1 mismatch', '> ' + t('{0} of {1} segments CORRUPTED', NSEG - 1, NSEG)];
     // 0.5.0: har man varit borta en stund har något knackat under tiden
     const borta = (Date.now() - forraBesoket) / 60000;
+    if (fil2Oppen() && !S.sett2) lines.push('> ' + t('NEW FILE: {0}', 'GROUND_SHIFT.bin  3.9 GB'), '> ' + t('uploaded by: {0}', S.handle || 'anon'));
     if (S.played[3] && forraBesoket && borta > 20 && Q.get('skram') !== '0') lines.push('> ' + t('while you were away: {0} knocks logged', String(4 + Math.floor(borta) % 9 * 4)), '> ' + t('last knock 03:14 · door: OPEN'));
     for (const l of lines) { $('#bootlog').textContent += l + '\n'; A.blip(1400, 0.02, 0.03); await sleep(380); }
     if (lines.length > 5) { A.knock([3, 1]); await sleep(3200); }   // låt «medan du var borta» stå kvar en stund
@@ -148,18 +160,20 @@ function askHandle() {
 function segState(s) {
   if (S.played[s.id]) return 'done';
   if (S.decoded[s.id]) return 'ready';
-  const prev = SEGMENTS[SEGMENTS.indexOf(s) - 1];
+  const lista = s.fil === 2 ? FIL2 : FIL1, prev = lista[lista.indexOf(s) - 1];
+  if (s.fil === 2 && !fil2Oppen()) return 'locked';
   if (!prev || S.played[prev.id]) return 'next';
   return 'locked';
 }
 function renderFiles() {
-  const nDone = SEGMENTS.filter((s) => S.played[s.id]).length;
+  const nDone = FIL1.filter((s) => S.played[s.id]).length;
   view.innerHTML = `<div class="sec-h">HALCYON_FDR.bin · ${esc(t('{0}/{1} RECOVERED', nDone, NSEG))}</div>
     <div class="fileinfo">${esc(t('Flight data recorder'))} · <b>Halcyon</b> · Kestrel Aerospace / Livewire<br>${esc(t('Jovian flyby, 2011 · crew of 5 · status:'))} <b>${esc(t('LOST'))}</b></div>
     <div id="segs"></div>`;
   const box = $('#segs');
-  for (const s of SEGMENTS) {
-    const st = segState(s), hide = s.id === 12 && !S.decoded[12], paid = K.last(s.id) && st !== 'done';
+  const knapp = (s, box) => {
+    const st = segState(s), hide = s.id === 12 && !S.decoded[12];
+    const paid = (s.fil === 2 ? K.last2(s.id) : K.last(s.id)) && st !== 'done';
     const label = paid && st !== 'locked' ? '🔒 ' + t('UNLOCK') : { done: '▶ ' + t('REPLAY'), ready: '▶ ' + t('PLAY'), next: s.puzzle.type === 'key' ? t('ENCRYPTED') : t('DECODE'), locked: t('CORRUPTED') }[st];
     const b = el('button', 'seg ' + st + (paid && st !== 'locked' ? ' paid' : ''), `<div class="n">${pad(pos(s))}</div>
       <div class="t"><div>${hide ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</div><small>${hide ? '▒▒▒ ▒▒▒▒' : esc(sub(s.met) + ' · ' + sub(s.date))}</small></div>
@@ -167,15 +181,56 @@ function renderFiles() {
     b.onclick = () => {
       A.initAudio();
       if (st === 'locked') { A.glitchSnd(0.4); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 300); return; }
-      if (paid) { paywall(() => renderFiles()); return; }
+      if (paid) { (s.fil === 2 ? paywall2 : paywall)(() => renderFiles()); return; }
       if (st === 'next') openPuzzle(s); else play(s);
     };
     box.append(b);
-  }
+  };
+  FIL1.forEach((s) => knapp(s, box));
   if (S.played[15]) rumfil(box);
   if (S.played[18]) spokfil(box);
+  renderFil2();
   renderDocs();
   if (S.ending) { const b = el('button', 'btn wide', esc(t('START OVER (new run)'))); b.onclick = restart; view.append(b); }
+
+  // ---------- fil 2: GROUND_SHIFT.bin (E1), samlingen (E3) och personalen (E2) ----------
+  function renderFil2() {
+    const oppen = fil2Oppen(), n2 = FIL2.filter((s) => S.played[s.id]).length;
+    const ny = oppen && !S.sett2;
+    view.append(el('div', 'sec-h fil2-h', `GROUND_SHIFT.bin · ${oppen ? esc(t('{0}/{1} RECOVERED', n2, FIL2.length)) : '🔒'}${ny ? ` <b class="nytt">${esc(t('NEW'))}</b>` : ''}`));
+    view.append(el('div', 'fileinfo', oppen
+      ? `${esc(t('Kestrel Ground Station 4 · night shift'))} · <b>2011-12-24</b><br>${esc(t('Staff on shift: 6 · staff who remember it: 0'))}`
+      : esc(t('A second file. It opens when you reach an ending of HALCYON_FDR.bin.'))));
+    if (ny) { S.sett2 = true; save(); stat('fil2_oppen'); }
+    const b2 = el('div', 'segs2'); view.append(b2);
+    FIL2.forEach((s) => knapp(s, b2));
+    if (!oppen) return;
+    // samlingen
+    const hittat = Object.keys(FYND).filter((k) => S.found[k]);
+    view.append(el('div', 'sec-h', `${esc(t('EVIDENCE'))} · ${hittat.length}/${Object.keys(FYND).length}${samlingKlar() ? ' · ✓' : ''}`));
+    const ev = el('div', 'docs'); view.append(ev);
+    if (!hittat.length) ev.append(el('div', 'fileinfo', esc(t('Things flicker in the ground station footage. Tap them before they are gone.'))));
+    for (const k of hittat) {
+      const f = FYND[k], b = el('button', 'doc', `<span class="ik">◆</span><span class="nm">${esc(f.namn)}</span>`);
+      b.onclick = () => { A.initAudio(); openDoc({ id: 'fynd-' + k, name: f.namn, lines: [f.text] }); };
+      ev.append(b);
+    }
+    if (samlingKlar()) {
+      const b = el('button', 'doc ny', `<span class="ik">●</span><span class="nm">${esc(REEL15.name)}</span>`);
+      b.onclick = () => { A.initAudio(); if (!S.endings.reel15) { S.endings.reel15 = true; save(); GC.prestation('reel15'); stat('samling_klar'); } openDoc(REEL15); };
+      ev.append(b);
+    }
+    // personalen
+    view.append(el('div', 'sec-h', esc(t('PERSONNEL'))));
+    const pl = el('div', 'personal'); view.append(pl);
+    for (const p of PERSONNEL) {
+      const las = p.efter === 'alla' ? !samlingKlar() : !S.played[p.efter];
+      const c = CREW[p.id] || { full: '▒▒▒▒▒▒▒', col: '#e8e2d0' };
+      pl.append(el('div', 'kort' + (las ? ' last' : ''), las
+        ? `<b>▒▒▒▒▒▒▒</b><small>${esc(t('CLASSIFIED'))}</small>`
+        : `<b style="color:${c.col}">${esc(p.id === 'SEVENTH' ? '▒▒▒▒▒▒▒' : c.full)}</b><small>${esc(t(p.roll))}</small><p>${esc(t(p.bio))}</p><i>${esc(t('STATUS'))}: ${esc(t(p.status))}</i>`));
+    }
+  }
 }
 
 // ---------- dokumenten (filer som hittats runt inspelningen) ----------
@@ -372,6 +427,33 @@ async function paywall(after) {
   $('#rest').onclick = async () => res(await K.aterstall());
 }
 
+// köpet för GROUND_SHIFT.bin (E4): segment 02–06 i fil 2. Utan produkt i App Store (före godkännandet) står det «snart».
+async function paywall2(after) {
+  const iapp = K.iApp(), pris = iapp ? await K.hamtaPris(K.SKU2) : null, app = iapp && !!pris;
+  ov.hidden = false;
+  ov.innerHTML = `<div class="ov-top"><span>GROUND_SHIFT.bin</span><button class="x">✕</button></div>
+    <div class="end paywall">
+      <div class="counter">🔒</div>
+      <h2>${esc(t('THE NIGHT SHIFT IS LOCKED'))}</h2>
+      <p>${esc(t('Segments 2–6 of GROUND_SHIFT.bin: the dish, the seventh person, the knocking at the door, the last recording, Christmas morning. Six pieces of evidence, two new endings and REEL 15.'))}</p>
+      ${app ? `<button class="btn primary wide" id="buy">${esc(t('UNLOCK GROUND_SHIFT.bin'))} · ${esc(pris)}</button>
+        <button class="btn wide" id="rest">${esc(t('RESTORE PURCHASE'))}</button>`
+      : iapp ? `<p>${esc(t('The night shift opens very soon. Check back in a day or two.'))}</p>`
+      : `<p>${esc(t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${K.APPSTORE}" target="_blank" rel="noopener">${esc(t('GET THE APP'))}</a>`}
+      <p class="pz-msg" id="msg"></p>
+      <button class="btn wide" id="later">${esc(t('NOT NOW'))}</button>
+    </div>`;
+  const close = () => { ov.hidden = true; ov.innerHTML = ''; };
+  $('.x', ov).onclick = close; $('#later').onclick = close;
+  if (!app) return;
+  const res = (r) => {
+    if (r === 'ok') { A.blip(990, 0.12, 0.08); close(); after?.(); return; }
+    $('#msg').textContent = { vantar: t('The purchase is waiting for approval. It unlocks when it is done.'), inget: t('No purchase to restore on this Apple ID.'), fel: t('The purchase did not go through. Try again in a moment.'), avbrutet: '' }[r] || '';
+  };
+  $('#buy').onclick = async () => { $('#buy').disabled = true; res(await K.kopa(K.SKU2)); if ($('#buy')) $('#buy').disabled = false; };
+  $('#rest').onclick = async () => res(await K.aterstall());
+}
+
 // ---------- tråden ----------
 let threadAnim = 0;
 async function renderThread() {
@@ -418,11 +500,15 @@ function renderSettings() {
     <div class="set-row">${esc(t('Text speed'))} <button class="btn" id="spd">${esc(S.fast ? t('FAST') : t('NORMAL'))}</button></div>
     <div class="set-row">${esc(t('Board handle'))} <span style="color:var(--amber)">${esc(S.handle)}</span></div>
     <div class="set-row">${esc(t('Full file'))} ${K.ager() ? `<span style="color:var(--green)">${esc(t('UNLOCKED'))}</span>` : `<button class="btn primary" id="unl">🔒 ${esc(t('UNLOCK'))}</button>`}</div>
-    ${app && !K.betald() ? `<div class="set-row">${esc(t('Restore purchase'))} <button class="btn" id="rst">${esc(t('RESTORE'))}</button></div>` : ''}
+    <div class="set-row">GROUND_SHIFT.bin ${K.ager2() ? `<span style="color:var(--green)">${esc(t('UNLOCKED'))}</span>` : `<button class="btn primary" id="unl2">🔒 ${esc(t('UNLOCK'))}</button>`}</div>
+    ${app && GC.harGC() ? `<div class="set-row">${esc(t('Night shift leaderboard'))} <button class="btn" id="gc">🏆 ${esc(t('SHOW'))}</button></div>` : ''}
+    ${app && (!K.betald() || !K.ager2()) ? `<div class="set-row">${esc(t('Restore purchase'))} <button class="btn" id="rst">${esc(t('RESTORE'))}</button></div>` : ''}
     ${app ? `<div class="set-row">${esc(t('Rate the game'))} <a class="btn" id="rate" href="https://apps.apple.com/app/id${APP_ID}?action=write-review" target="_blank" rel="noopener">★ ${esc(t('RATE'))}</a></div>` : ''}
     <div class="set-row">${esc(t('More games from 8bitcat'))} <button class="btn" id="more">📡 ${esc(t('SHOW'))}</button></div>
     <div class="set-row">${esc(t('Erase all progress'))} <button class="btn danger" id="wipe">${esc(t('ERASE'))}</button></div>
-    <div class="credits">2011 JUPITER INCIDENT${LITE ? ' LITE' : ''} ${VERSION}${app ? ' (app)' : ''}<br>${esc(t('A game by 8bitcat.'))}<br>${esc(t('A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.'))}<br>${esc(t('Endings found: {0} / 2', Object.keys(S.endings).length))}</div>`;
+    <div class="credits">2011 JUPITER INCIDENT${LITE ? ' LITE' : ''} ${VERSION}${app ? ' (app)' : ''}<br>${esc(t('A game by 8bitcat.'))}<br>${esc(t('A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.'))}<br>${esc(t('Endings found: {0} / {1}', antalSlut(), 4))}</div>`;
+  if ($('#unl2')) $('#unl2').onclick = () => paywall2(renderSettings);
+  if ($('#gc')) $('#gc').onclick = () => GC.visaTopplista();
   $('#lng').onclick = pickLang;
   $('#snd').onclick = () => { S.sound = !S.sound; A.setMuted(!S.sound); save(); renderSettings(); };
   $('#vo').onclick = () => { S.voices = !S.voices; save(); renderSettings(); };
@@ -453,13 +539,20 @@ function flerSpel() {
 }
 
 // ---------- pussel ----------
-let curPz = null;
+let curPz = null, pzStart = 0;
 function openPuzzle(s) {
   A.setMusic(0); ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(pos(s))} · ${s.id === 12 ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</span><button class="x">✕</button></div><div class="pz"></div>`;
-  A.setDrone(0.3);
+  A.setDrone(0.3); pzStart = Date.now();
   const pz = curPz = mountPuzzle($('.pz', ov), s.puzzle, {
     segId: pos(s),
-    onSolve: () => { S.decoded[s.id] = true; save(); setTimeout(() => play(s), 500); },
+    onSolve: () => {
+      S.decoded[s.id] = true;
+      if (s.fil === 2 && !S.tid2[s.id]) {   // avkodningstiden i fil 2 → topplistan när alla sex är klara
+        S.tid2[s.id] = Math.max(1, Math.round((Date.now() - pzStart) / 1000));
+        if (FIL2.every((x) => S.tid2[x.id])) GC.topplista('groundshift_tid', FIL2.reduce((a, x) => a + S.tid2[x.id], 0));
+      }
+      save(); setTimeout(() => play(s), 500);
+    },
     onFail: () => { ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 300); },
   });
   $('.x', ov).onclick = () => { pz.stop(); closeOv(); };
@@ -588,6 +681,7 @@ async function play(s) {
     else if (e.k === 'scene') { feed.setScene(e.o); }
     else if (e.k === 'wait') { await sleep(vila(e.ms * sp)); }
     else if (e.k === 'fx') doFx(e.name, e.arg);
+    else if (e.k === 'find' && !S.found[e.id]) visaFynd(e.id, my);
   }
   if (my !== runId) return;
   const forsta = !S.played[s.id];
@@ -597,7 +691,9 @@ async function play(s) {
     if (n === 1) stat('forsta_vinst'); else if (n === 3) stat('fil3_klar');
     // glatt ögonblick: filen avkodad och spelad färdigt, spelet står still. Inte förrän tre filer (inte för en ny
     // spelare), inte före det sista segmentets val (där kommer slutet direkt) – betyg.js håller 120 dagar mellan.
-    if (s.id !== 12) betygOgonblick('fil' + n, { ny: n < 3 });
+    if (s.id !== 12 && s.id !== 24) betygOgonblick('fil' + n, { ny: n < 3 });
+    if (s.fil === 2) { stat('fil2_seg' + pos(s)); if (FIL2.every((x) => S.played[x.id])) GC.prestation('fil2'); }
+    else if (FIL1.every((x) => S.played[x.id])) GC.prestation('fil1');
   }
   fragaOmNotiser();   // en gång, efter första spelade filen
   cap.innerHTML = `<span class="note">[ ${esc(t('END OF SEGMENT'))} ]</span>`;
@@ -605,12 +701,30 @@ async function play(s) {
   const foot = el('div', 'ov-foot'); ov.append(foot);
   const stopFeed = () => { feed.stop(); window.removeEventListener('resize', onR); };
   if (s.id === 12) { const b = el('button', 'btn primary wide', esc(t('CONTINUE'))); b.onclick = () => { stopFeed(); choice(); }; foot.append(b); return; }
+  if (s.id === 24) { const b = el('button', 'btn primary wide', esc(t('CONTINUE'))); b.onclick = () => { stopFeed(); choice2(); }; foot.append(b); return; }
   const nNew = allPosts().length - S.seen;
   const bt = el('button', 'btn primary wide', esc(nNew > 0 ? t('OPEN THREAD ({0} new)', nNew) : t('OPEN THREAD'))); bt.onclick = () => { stopFeed(); ov.hidden = true; ov.innerHTML = ''; show('thread'); };
   const bf = el('button', 'btn wide', esc(t('BACK TO FILES'))); bf.onclick = () => { stopFeed(); closeOv(); };
   foot.append(bt, bf);
 }
 const sleep0 = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// E3: ett föremål flimrar till i bilden i sex sekunder; trycker man på det hamnar det i EVIDENCE
+function visaFynd(id, my) {
+  const wrap = $('.feedwrap', ov); if (!wrap) return;
+  const plats = [[12, 18], [70, 22], [18, 62], [74, 64], [44, 14], [58, 70]][Object.keys(FYND).indexOf(id) % 6];
+  const b = el('button', 'fynd', '◆'); b.style.left = plats[0] + '%'; b.style.top = plats[1] + '%';
+  b.setAttribute('aria-label', t('Evidence'));
+  b.onclick = (ev) => {
+    ev.stopPropagation(); if (my !== runId) return;
+    S.found[id] = true; save(); b.remove(); A.blip(1320, 0.06, 0.06); setTimeout(() => A.blip(1760, 0.08, 0.05), 80);
+    const n = Object.keys(FYND).filter((k) => S.found[k]).length;
+    notis(t('EVIDENCE'), `${FYND[id].namn} · ${n}/${Object.keys(FYND).length}`);
+    GC.prestation('fynd_' + n);
+  };
+  wrap.append(b); A.glitchSnd(0.15);
+  setTimeout(() => b.remove(), 6000);
+}
 
 function chatLine(line, u, text) {
   if (!u) return line('', `<span class="blank"></span>${esc(text)}`);
@@ -659,7 +773,7 @@ async function ending(kind) {
     A.blip(kind === 'purge' ? 300 - i * 10 : 600 + i * 40, 0.05, 0.04);
     await sleep(260);
   }
-  S.ending = kind; S.endings[kind] = true; save();
+  S.ending = kind; S.endings[kind] = true; save(); GC.prestation('slut_' + kind);
   if (kind === 'purge') {
     A.setDrone(0); A.setStatic(0);
     ov.innerHTML = `<div class="end" style="background:#000"></div>`;
@@ -678,7 +792,7 @@ async function ending(kind) {
   ov.innerHTML = `<div class="end">
     <h2>${esc(t(E.title))}</h2>
     <p class="big">${esc(t(E.last))}</p>
-    <p>${esc(t('Endings found: {0} / 2', Object.keys(S.endings).length))}</p>
+    <p>${esc(t('Endings found: {0} / {1}', antalSlut(), 4))}</p>
     ${kind === 'mirror' ? `<button class="btn primary wide" id="share">${esc(t('SHARE THE FILE'))}</button>` : ''}
     <button class="btn wide" id="thr">${esc(t('OPEN THREAD'))}</button>
     <button class="btn wide" id="again">${esc(t('START OVER'))}</button>
@@ -689,6 +803,47 @@ async function ending(kind) {
   betygOgonblick('slut_' + kind);   // glatt ögonblick: hela filen avkodad och ett slut nått
 }
 
+const antalSlut = () => ['purge', 'mirror', 'seal', 'answer'].filter((k) => S.endings[k]).length;
+
+// ---------- slutet på GROUND_SHIFT.bin (E1): förslut rullen eller öppna dörren ----------
+function choice2() {
+  A.setMusic(0); ov.hidden = false;
+  ov.innerHTML = `<div class="end">
+    <h2>GROUND_SHIFT.bin</h2>
+    <p>${esc(t('All {0} segments recovered.', FIL2.length))}<br>${esc(t('Someone is knocking. Three, then one.'))}</p>
+    <p class="big">${esc(t('What do you do?'))}</p>
+    <button class="btn danger wide" id="seal">${esc(t('SEAL THE REEL'))}</button>
+    <button class="btn primary wide" id="answer">${esc(t('ANSWER THE DOOR'))}</button>
+  </div>`;
+  A.setDrone(0.6); A.setStatic(0.1); A.knock([3, 1]);
+  $('#seal').onclick = () => ending2('seal');
+  $('#answer').onclick = () => ending2('answer');
+}
+async function ending2(kind) {
+  const E = ENDINGS[kind];
+  ov.innerHTML = `<div class="end"><h2>${esc(kind === 'seal' ? t('SEALING') : t('OPENING'))}</h2><div class="bar"><div></div></div><p id="st"></p></div>`;
+  const bar = $('.bar div', ov), st = $('#st');
+  for (let i = 1; i <= 7; i++) {
+    bar.style.width = (i / 7 * 100) + '%';
+    st.textContent = kind === 'seal' ? t('counting: {0}', '1') : t('headcount: {0}', String(i));
+    if (kind === 'seal') A.knock([1]); else A.knock([3, 1]);
+    await sleep(kind === 'seal' ? 700 : 420);
+  }
+  S.ending2 = kind; S.endings[kind] = true; save(); GC.prestation('slut_' + kind); stat('slut_' + kind);
+  if (kind === 'seal') { A.setDrone(0); A.setStatic(0); ov.innerHTML = `<div class="end" style="background:#000"></div>`; await sleep(2200); $('.end', ov).innerHTML = `<p style="color:#ff9f7a">PRIYA: ${esc(t('One.'))}</p>`; await sleep(2600); }
+  else { A.burst(1.2); A.setDrone(0.8); ov.innerHTML = `<div class="end"><p class="big" style="color:#ff9f7a">${esc(tt('Headcount. {handle}?'))}</p></div>`; await sleep(2400); }
+  ov.innerHTML = `<div class="end">
+    <h2>${esc(t(E.title))}</h2>
+    <p class="big">${esc(t(E.last))}</p>
+    <p>${esc(t('Endings found: {0} / {1}', antalSlut(), 4))}</p>
+    <button class="btn wide" id="thr">${esc(t('OPEN THREAD'))}</button>
+    <button class="btn wide" id="files">${esc(t('BACK TO FILES'))}</button>
+  </div>`;
+  $('#thr').onclick = () => { ov.hidden = true; ov.innerHTML = ''; show('thread'); };
+  $('#files').onclick = () => { ov.hidden = true; ov.innerHTML = ''; show('files'); };
+  betygOgonblick('slut_' + kind);
+}
+
 async function share() {
   const data = { title: '2011 Jupiter Incident', text: t("I decoded the Halcyon black box. Don't listen to the last segment.") + ' #2011JupiterIncident', url: SHARE_URL };
   try { if (navigator.share) { await navigator.share(data); return; } } catch { return; }
@@ -696,13 +851,14 @@ async function share() {
 }
 
 function restart() {
-  S.decoded = {}; S.played = {}; S.scares = {}; S.seen = 0; S.ending = null; S.runs++; save();
+  for (const x of FIL1) { delete S.decoded[x.id]; delete S.played[x.id]; }   // fil 2 och samlingen ligger kvar
+  S.scares = {}; S.seen = 0; S.ending = null; S.runs++; save();
   $('#top').classList.remove('mirror'); $('#topfile').textContent = 'HALCYON_FDR.bin';
   ov.hidden = true; ov.innerHTML = ''; show('thread');
 }
 
 // ---------- test/genvägar: ?seg=5 spelar ett segment, ?pz=3 öppnar ett pussel, ?unlock=all, ?lang=sv ----------
-window.__jup = { get S() { return S; }, solve: () => curPz && curPz.solve(), SEGMENTS, play: (id) => play(SEGMENTS[id - 1]), puzzle: (id) => openPuzzle(SEGMENTS[id - 1]), ending, choice, paywall, show, niva: () => A.niva(), opp: false };
+window.__jup = { get S() { return S; }, solve: () => curPz && curPz.solve(), SEGMENTS, play: (id) => play(SEGMENTS[id - 1]), puzzle: (id) => openPuzzle(SEGMENTS[id - 1]), ending, choice, paywall, show, choice2, ending2, paywall2, fynd: (id) => visaFynd(id, runId), niva: () => A.niva(), opp: false };
 if (Q.get('unlock') === 'all') { window.__jup.opp = true; SEGMENTS.forEach((s) => { S.decoded[s.id] = true; S.played[s.id] = true; }); S.handle ||= 'tester'; }
 if (Q.get('paid') === '1') window.__jup.opp = true;
 if (Q.get('voices') === '0') S.voices = false;
@@ -713,4 +869,5 @@ else boot();
 // rita om bara den vy som faktiskt visas (annars hoppade appen över start och namnval när köpkontrollen svarade)
 K.startKop(() => { if (!ov.hidden) return; if (tab === 'files' && $('#segs')) show('files'); else if (tab === 'settings' && $('#wipe')) show('settings'); });
 startaAppuppdatering();
+GC.startaGC();
 startaNotiser(() => ({ spelade: SEGMENTS.filter((s) => S.played[s.id]).length, totalt: NSEG, slut: !!S.ending }));

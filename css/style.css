@@ -224,3 +224,18 @@ body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 .fs-ik img { width: 100%; height: 100%; display: block; }
 .fs-ik::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); pointer-events: none; }
 #rate { text-decoration: none; color: var(--amber); }
+
+/* GROUND_SHIFT.bin (utbyggnaden 2026-12-14): fil 2, samlingen och personalen */
+.fil2-h { margin-top: 26px; }
+.nytt { color: #000; background: var(--amber); padding: 1px 6px; font-weight: bold; letter-spacing: 1px; animation: blink 1.2s steps(2) infinite; }
+.segs2 { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.fynd { position: absolute; z-index: 5; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; background: transparent; color: #ffe9a8; font-size: 22px; text-shadow: 0 0 8px #ffd36f, 0 0 2px #fff; animation: fyndflimmer 0.9s infinite; cursor: pointer; }
+@keyframes fyndflimmer { 0%, 100% { opacity: 0.25; } 40% { opacity: 1; } 55% { opacity: 0.5; } 70% { opacity: 0.95; } }
+@media (prefers-reduced-motion: reduce) { .fynd, .nytt { animation: none; } }
+.personal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.kort { border: 1px solid var(--line); background: var(--panel); padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; min-width: 0; }
+.kort small { color: var(--dim); font-size: 10px; letter-spacing: 1px; }
+.kort p { margin: 2px 0; color: var(--text); line-height: 1.4; }
+.kort i { color: var(--amber); font-style: normal; font-size: 10px; letter-spacing: 1px; }
+.kort.last { opacity: 0.45; }
+#tabs button.nyfil::after { content: " NEW"; color: var(--amber); font-size: 10px; letter-spacing: 1px; }

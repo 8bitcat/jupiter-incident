@@ -20,6 +20,7 @@ const V = (n) => ({ k: 'views', n });
 const SC = (o) => ({ k: 'scene', o });
 const W = (ms) => ({ k: 'wait', ms });
 const FLOOD = (texts, n, users) => ({ k: 'flood', texts, n, users });
+const FIND = (id) => ({ k: 'find', id });   // ett föremål syns en stund i bilden; tryck på det så hamnar det i EVIDENCE
 
 export const CREW = {
   RUTH: { name: 'RUTH', full: 'Cmdr. Ruth Okafor', col: '#f0a04b' },
@@ -31,6 +32,33 @@ export const CREW = {
   MC: { name: 'MISSION CONTROL', full: 'Mission Control', col: '#9fb0c0' },
   DISPATCH: { name: '911', full: 'Emergency dispatcher', col: '#e8e2d0' },
   KESTREL: { name: 'KESTREL', full: 'Kestrel Aerospace', col: '#c9c9c9' },
+  // markstationen (GROUND_SHIFT.bin)
+  DANA: { name: 'DANA', full: 'Dana Whitlock, station chief', col: '#ffd36f' },
+  MARCUS: { name: 'MARCUS', full: 'Marcus Bell, night engineer', col: '#7fb2ff' },
+  PRIYA: { name: 'PRIYA', full: 'Priya Nair, signals analyst', col: '#ff9f7a' },
+};
+
+// PERSONNEL (E2): figurerna låses upp när man har hört dem i ett spelat segment (`efter`); den sjunde när samlingen är full
+export const PERSONNEL = [
+  { id: 'RUTH', efter: 1, roll: 'Commander, Halcyon', bio: 'Ex-air force test pilot. The only professional on board.', status: 'LOST' },
+  { id: 'TYZ', efter: 1, roll: 'Builder streamer, Dayton, Ohio', bio: 'Talks to his mom on stream. Talks to his mom when scared.', status: 'LOST' },
+  { id: 'MAYA', efter: 1, roll: 'DIY vlogger, mayamakes', bio: 'The heart of the crew. Signs off with :)', status: 'LOST' },
+  { id: 'JUN', efter: 1, roll: 'Speedrunner, uplink, junframes', bio: 'The first to notice the impossible.', status: 'LOST' },
+  { id: 'THEO', efter: 1, roll: 'Radio astronomer, deepskytheo', bio: 'Brought a receiver to listen to Jupiter. The first one who listened.', status: 'LOST' },
+  { id: 'DANA', efter: 19, roll: 'Station chief, Ground Station 4', bio: 'Ex-Navy. Runs the night shift by the book. Opened the door from the inside.', status: 'NO MEMORY OF SHIFT' },
+  { id: 'MARCUS', efter: 19, roll: 'Night engineer, Ground Station 4', bio: 'Christmas music, feet on the console. Had a brother who knocked three, then one.', status: 'NO MEMORY OF SHIFT' },
+  { id: 'PRIYA', efter: 19, roll: 'Signals analyst, Ground Station 4', bio: 'Heard the carrier first. Sealed reel 14. Still counting to one.', status: 'MISSING' },
+  { id: 'SEVENTH', efter: 'alla', roll: 'Camera 2, behind the tree', bio: 'Counted once on 2011-12-24 at 23:36:14. Not on the staff list. Not on any list.', status: 'ON SHIFT' },
+];
+
+// EVIDENCE (E3): sex föremål syns en stund i bilden under fil 2 (FIND); tryck på dem. Alla sex + alla dokument = REEL 15.
+export const FYND = {
+  ornament: { namn: 'cracked_ornament.jpg', text: 'A glass bauble from the control room tree. Seven reflections in it. Six people in the room.' },
+  badge: { namn: 'visitor_badge_07.jpg', text: 'Visitor badge #07, issued 2011-12-24 23:20. Name field: blank. Signed in by: everyone.' },
+  photo: { namn: 'cam2_frame_233614.jpg', text: 'Camera 2, 23:36:14. Behind the tree, a dark blue flight suit. The face is turned to the lens.' },
+  key: { namn: 'small_gold_key.jpg', text: 'Found under the main door. Gold. Too small for any lock in the building.' },
+  tape: { namn: 'reel_14_label.jpg', text: "Reel 14, handwritten label: ALL CHANNELS – DO NOT PLAY – P.N. On the back, in different handwriting: play me." },
+  note: { namn: 'sticky_note_desk44.jpg', text: 'Yellow sticky note on desk 44: "DON\'T COUNT. If you have to count, count to one."' },
 };
 
 const fans = ['xXpixelkidXx', 'dayton_kid', 'ohio_dave', 'mooncake22', 'gg_no_re', 'lilmonk', 'Kappa_Kid', 'nightowl_99',
@@ -709,6 +737,192 @@ export const SEGMENTS = [
     ],
     posts: [],
   },
+
+  // ---------- FIL 2: GROUND_SHIFT.bin (utbyggnaden 2026-12-14, Carl via Kontrolltornet «Expandera allt») ----------
+  // Kestrels markstation natten mellan 24 och 25 december 2011: sex i tjänst, dörren öppnad inifrån, ingen minns
+  // skiftet (dokumentet `ground`). Öppnas när man nått ett slut; segment 19 är gratis, 20–24 kräver köpet REEL
+  // (kop.js). fil: 2 skiljer dem från HALCYON_FDR.bin i listan. FIND(id) = ett föremål att samla (main.js FYND).
+  {
+    id: 19, fil: 2, title: 'NIGHT SHIFT', met: 'GS-4 22:47', date: '2011-12-24', kind: 'cctv', views: 0,
+    scene: { s: 'station', crew: 3, light: 0.8 },
+    puzzle: { type: 'spectro', word: 'HOME', options: ['HOME', 'HOPE', 'HOLE', 'HOSE'] },
+    ev: [
+      N('[KESTREL GROUND STATION 4 · CAM 2 · CONTROL ROOM · 2011-12-24 22:47]'),
+      S('MARCUS', "Merry Christmas, Ground Station Four. Six of us, one tree, zero spacecraft. Living the dream."),
+      S('DANA', "Feet off the console, Marcus. Priya, anything on the Halcyon frequency?"),
+      S('PRIYA', "Same as every night since November. Nothing. Just the hiss."),
+      S('MARCUS', "Fifty days of listening to a dead ship. Somebody up there really loves overtime."),
+      S('DANA', "Somebody up there lost five people. We listen until they tell us to stop."),
+      W(900),
+      FX('static', 0.4), N('[a carrier tone on the Halcyon channel]'),
+      S('PRIYA', "Wait. There's a carrier. Halcyon's beacon frequency. That's not noise."),
+      S('MARCUS', "That's a reflection. Satellite TV. Somebody's watching Christmas movies in Ohio."),
+      S('PRIYA', "It's not a reflection. It's doppler shifting. It's moving. It's... it's in orbit. Our orbit."),
+      FIND('ornament'),
+      S('DANA', "Call the flight director. Call Voss. Don't say Halcyon on an open line."),
+      S('PRIYA', "Dana, there's audio under the carrier. Somebody's humming."),
+      W(800),
+      S('MARCUS', "That's Silent Night. Who's humming Silent Night on a dead spacecraft?"),
+      S('PRIYA', "It's not a recording. It's slowing down when I slow down. It's humming along with me."),
+      W(1200),
+      S('DANA', "Then stop humming, Priya."),
+      FX('glitch', 0.6),
+    ],
+    posts: [
+      ['orbitalgrief', "Everyone who reached the end of the recording got the same message last night: a second file, GROUND_SHIFT.bin. Uploaded from inside our board. Uploaded from YOUR handle, {handle}."],
+      ['lurker_77', 'kestrel ground station 4 is real btw. closed in 2012. the building is still there'],
+      ['TYZFAN_2011', 'they heard them come home. they were the only people on earth listening'],
+    ],
+  },
+  {
+    id: 20, fil: 2, title: 'THE DISH', met: 'GS-4 23:20', date: '2011-12-24', kind: 'log', views: 0,
+    scene: { s: 'dish', light: 0.5 },
+    puzzle: { type: 'breakers', n: 4, presses: 6, seed: 20 },
+    ev: [
+      N('[GS-4 · INTERCOM · 23:20]'),
+      S('DANA', "Marcus, the dish is moving. I didn't give a pointing command. Did you?"),
+      S('MARCUS', "Nobody touched it. Drive motors are off. It's turning on its own."),
+      S('PRIYA', "It's tracking them. It's following Halcyon across the sky like it knows where to look."),
+      S('DANA', "Cut the power to the drives. Cut the receivers. I want that dish deaf and stupid."),
+      S('MARCUS', "Breakers are off. All of them. The receivers are still on. The meters are still moving."),
+      FX('burst', 0.6),
+      S('PRIYA', "Signal strength is going up every time someone in this building says a word. It likes the sound of us."),
+      FIND('badge'),
+      S('MARCUS', "My brother used to do that. Knock on my window at night to scare me. Three, then one."),
+      S('DANA', "Your brother's been dead since two thousand and four, Marcus."),
+      FX('knock', [3, 1]), N('[knocking on the control room window: three, then one]'),
+      S('MARCUS', "...I know."),
+      W(1000),
+      S('PRIYA', "Dana. The dish isn't pointed at Halcyon anymore. It's pointed straight down. At us."),
+      FX('glitch', 0.8),
+    ],
+    posts: [
+      ['kat_static', 'the breaker log in this file is impossible. every switch reads OFF and the load meters read 100%'],
+      ['orbitalgrief', "Marcus Bell is real. He gave one interview in 2013 and said he doesn't remember Christmas Eve. He said he doesn't remember having a brother either."],
+      ['lurker_77', 'ok who keeps knocking three then one in the voice chat. not funny'],
+    ],
+  },
+  {
+    id: 21, fil: 2, title: 'SEVEN OF SIX', met: 'GS-4 23:36', date: '2011-12-24', kind: 'cctv', views: 0,
+    scene: { s: 'station', crew: 6, light: 0.5 },
+    puzzle: { type: 'motion', need: 5, dur: 0.85, seed: 21 },
+    ev: [
+      N('[CAM 2 · CONTROL ROOM · 23:36]'),
+      S('DANA', "Headcount. Everyone. Say your name and stay where I can see you."),
+      S('MARCUS', "Bell."),
+      S('PRIYA', "Nair."),
+      S('MC', "Hart. Flight."),
+      S('KESTREL', "Voss. This is my station, Dana, I don't need to—"),
+      S('DANA', "Ray's at the gate. That's six. Six of us on shift tonight."),
+      SC({ s: 'station', crew: 7, light: 0.4 }),
+      S('PRIYA', "Then why does camera two show seven people?"),
+      W(1000),
+      S('MARCUS', "Count again. One, two, three... there's someone standing behind the tree."),
+      S('DANA', "Nobody look at it. Look at me. Who's behind the tree?"),
+      S('MC', "It's wearing a flight suit. Dark blue. Short grey hair."),
+      FIND('photo'),
+      S('PRIYA', "That's Commander Okafor. That's Ruth. She's been dead for fifty days and she's standing in our control room."),
+      S('RUTH', "Don't count us. Counting is listening. Every time you count, we get closer to the right number."),
+      S('DANA', "What number, Commander?"),
+      S('RUTH', "Seven billion, and five. Plus six."),
+      FX('dark'), N('[camera 2 loses power]'),
+      W(1200),
+    ],
+    posts: [
+      ['TYZFAN_2011', 'she looked straight into the camera. ruth looked straight at us'],
+      ['orbitalgrief', "Freeze frame at 23:36:14. Seven people. Then six. Then seven again, closer to the lens."],
+      ['kat_static_', 'hi chat :)'],
+      ['orbitalgrief', "That's not kat. Kat's account has an underscore now. Don't reply to it."],
+    ],
+  },
+  {
+    id: 22, fil: 2, title: 'THREE, THEN ONE', met: 'GS-4 23:49', date: '2011-12-24', kind: 'cctv', views: 0,
+    scene: { s: 'hall', light: 0.4, red: 1 },
+    puzzle: { type: 'knock', rounds: [[3, 1], [3, 1, 1], [2, 3, 1], [3, 1, 3, 1]] },
+    ev: [
+      N('[CAM 5 · MAIN DOOR CORRIDOR · 23:49]'),
+      FX('knock', [3, 1]), N('[knocking on the main door: three, then one]'),
+      S('DANA', "Nobody opens that door. Ray, do you see anyone at the gate?"),
+      S('MARCUS', "Ray's not answering the radio. Ray's not at the gate."),
+      FX('knock', [3, 1]),
+      S('PRIYA', "The internal phone is ringing. It's an internal line. Extension forty-four. That's my desk."),
+      S('DANA', "You're standing right here, Priya."),
+      S('PRIYA', "Hello?"),
+      S('PRIYA', "It's me. Dana, it's my voice. It's me, on the other side of the door. She says it's cold out here."),
+      S('MARCUS', "Hang up. Hang up the phone."),
+      S('PRIYA', "She says she's been listening to us all night. She says the hum was her. She says we invited her in."),
+      FIND('key'),
+      S('DANA', "We didn't invite anyone."),
+      S('PRIYA', "We listened. That's the same thing. That's what she says."),
+      FX('knock', [3, 1, 3, 1]),
+      S('MARCUS', "It's knocking from the inside now. The knocking's coming from inside the room."),
+      FX('glitch', 1),
+    ],
+    posts: [
+      ['lurker_77', 'my phone rang during this segment. my own number. i did not answer'],
+      ['orbitalgrief', "Extension 44 was disconnected in 2012. The building has no phone lines. It rang yesterday. I called the county. Somebody picked up and hummed."],
+      ['TYZFAN_2011', 'three then one means its me. one means youre safe. there was no one'],
+    ],
+  },
+  {
+    id: 23, fil: 2, title: 'FROM THE INSIDE', met: 'GS-4 23:58', date: '2011-12-24', kind: 'log', views: 0,
+    scene: { s: 'dish', light: 0.3, walk: 1 },
+    puzzle: { type: 'hatch', band: 0.11, hold: 7, seed: 23 },
+    ev: [
+      N('[GS-4 · PRIYA NAIR · HANDHELD RECORDER · 23:58]'),
+      S('PRIYA', "This is Priya Nair. It's two minutes to midnight. I'm the only one left in the building."),
+      S('PRIYA', "Dana opened the door. From the inside. She didn't even look at the handle. She just walked."),
+      S('PRIYA', "Marcus went after her. Then Hart. Then Voss, still shouting about the budget. They're out on the dish field."),
+      S('PRIYA', "They're standing in a circle under the dish. Six of them. No. Seven. They're looking up."),
+      FIND('tape'),
+      W(900),
+      S('MARCUS', "Priya! Come outside! You can hear everything from here. You can hear all of them!"),
+      S('PRIYA', "I'm not coming out, Marcus."),
+      S('DANA', "It's warm out here, Priya. It's Christmas. Nobody's alone."),
+      S('PRIYA', "Dana never says nobody's alone. Dana says check your instruments."),
+      W(1200),
+      S('PRIYA', "I'm pulling reel fourteen. All channels. Halcyon, the station, everything. I'm sealing it."),
+      S('PRIYA', "Whoever finds this. Don't play it. If you have to play it, play it alone, with the sound low."),
+      FX('knock', [3, 1]),
+      S('PRIYA', "They're knocking on my booth. Three, then one."),
+      S('PRIYA', "One means you're safe. I'm going to keep counting to one."),
+      FX('dark'),
+    ],
+    posts: [
+      ['orbitalgrief', "That's why reel 14 exists. That's why HALCYON_FDR.bin is 4.1 GB. Priya sealed it. Somebody unsealed it in 2026."],
+      ['kat_static_', 'priya is fine :) priya is with us'],
+      ['lurker_77', 'priya nair has a linkedin. last updated 2011-12-24'],
+    ],
+  },
+  {
+    id: 24, fil: 2, title: 'CHRISTMAS MORNING', met: 'GS-4 06:12', date: '2011-12-25', kind: 'log', views: 0,
+    scene: { s: 'station', crew: 1, light: 0.9 },
+    puzzle: { type: 'order', n: 7, seed: 24 },
+    ev: [
+      N('[GS-4 · CAM 2 · 2011-12-25 06:12]'),
+      S('DANA', "What... why am I on the floor. Marcus? Why is the door open?"),
+      S('MARCUS', "Dana? I've got frost on my jacket. Why have I got frost on my jacket?"),
+      S('DANA', "Everyone in. Headcount. Say your names."),
+      S('MARCUS', "Bell."),
+      S('MC', "Hart."),
+      S('KESTREL', "Voss."),
+      S('DANA', "Priya. Priya, say your name."),
+      W(1400),
+      S('DANA', "Where's Priya?"),
+      S('MARCUS', "Who's Priya?"),
+      W(1200),
+      FIND('note'),
+      S('DANA', "There's a tape in the recorder. It says play me. In my handwriting."),
+      S('PRIYA', "Hi, Dana. Don't worry. I'm still counting to one."),
+      S('PRIYA', "Reel fourteen is sealed. Nobody will hear it. Nobody will ever be lonely enough to play it."),
+      W(1000),
+      FX('glitch', 0.7),
+      S('PRIYA', "Except you, {handle}. You played it. Twice now."),
+      S('PRIYA', "It's your shift now."),
+      FX('knock', [3, 1]),
+    ],
+    posts: [],
+  },
 ];
 
 // Tråden innan första segmentet
@@ -875,7 +1089,61 @@ export const DOCS = [
     'Reel 14 (Halcyon, all channels) marked DO NOT PLAY and sealed.',
     'Update 2026: reel 14 is missing. Size of reel 14: 4.1 GB.',
   ], scare: 'name' },
+  // fil 2
+  { id: 'roster', after: 19, name: 'gs4_shift_roster_1224.txt', lines: [
+    'KESTREL GROUND STATION 4 – NIGHT SHIFT – 2011-12-24 22:00 to 2011-12-25 06:00',
+    'D. Whitlock (chief) · M. Bell (engineering) · P. Nair (signals) · G. Hart (flight) · A. Voss (director, visiting) · R. Duarte (gate)',
+    'Total on shift: 6.',
+    'Added in pencil, later: 7?',
+    'Added in pen, later still: stop counting',
+  ] },
+  { id: 'drives', after: 20, name: 'dish_drive_telemetry.csv', raw: true, lines: [
+    'time,az_cmd,az_actual,el_cmd,el_actual,drive_power',
+    '23:19:58,—,212.4,—,31.0,OFF',
+    '23:20:14,—,219.9,—,36.2,OFF',
+    '23:31:40,—,244.0,—,71.8,OFF',
+    '23:47:02,—,000.0,—,-90.0,OFF',
+    '# elevation -90.0 = pointing straight down. The mechanism cannot physically do this.',
+  ], scare: 'knock' },
+  { id: 'ray', after: 21, name: 'gate_log_duarte.txt', lines: [
+    'Gate log, R. Duarte, 2011-12-24.',
+    '23:30 Seven cars in the lot. We have six staff. Checked plates. The seventh is Halcyon mission blue. No plates.',
+    '23:41 Someone in the seventh car is waving at me. Grey hair. Flight suit.',
+    '23:44 Going to check.',
+    '23:44 Going to check.',
+    '23:44 Going to check.',
+  ] },
+  { id: 'ext44', after: 22, name: 'pbx_call_record_ext44.txt', lines: [
+    'INTERNAL PBX – EXTENSION 44 (P. NAIR) – 2011-12-24',
+    '23:51:07  INCOMING  from: EXT 44  to: EXT 44  duration: 02:12',
+    '23:53:19  INCOMING  from: EXT 44  to: EXT 44  duration: 00:04 (humming)',
+    '2026 note: extension 44 was disconnected with the rest of the building in 2012.',
+    '2026 note: extension 44 called this board\'s admin line yesterday. Duration: still connected.',
+  ], scare: 'name' },
+  { id: 'priya', after: 23, name: 'nair_handheld_transcript.txt', lines: [
+    'Transcribed by Kestrel legal, 2012-01-03. Original destroyed.',
+    'Final 40 seconds are the speaker counting: one. one. one. one.',
+    'At 00:00:00 a second voice, identical, counts with her.',
+    'At 00:00:09 the second voice says: two.',
+    'Recorder found switched off, warm, in a sealed booth with no one inside.',
+  ], scare: 'knock' },
+  { id: 'hr', after: 24, name: 'kestrel_hr_memo_0112.txt', lines: [
+    'KESTREL AEROSPACE – HUMAN RESOURCES – 2012-01-12',
+    'Re: personnel file "P. Nair". No such employee was ever hired at Ground Station 4.',
+    'Her desk (44), badge and payroll records are to be removed. Staff who ask about her are to be referred to counselling.',
+    'Four of five remaining staff did not ask. D. Whitlock asks every day.',
+    'Ground Station 4 closes 2012-03-31. The dish is to be left pointing at the sky.',
+  ] },
 ];
+
+// REEL 15 (E3, belöningen): visas när alla sex föremål och alla sex dokument i fil 2 är hittade och lästa
+export const REEL15 = { id: 'reel15', name: 'reel_15.bin', lines: [
+  'REEL 15 – ONE CHANNEL – NO LABEL',
+  'Duration: 00:00:01.',
+  'Content: one knock.',
+  'One means you\'re safe.',
+  '– P.N., still counting, for {handle}',
+] };
 
 export const ENDINGS = {
   purge: {
@@ -899,6 +1167,28 @@ export const ENDINGS = {
     ],
     last: 'Thank you for sharing.',
   },
+  // fil 2 (GROUND_SHIFT.bin): valet efter segment 24
+  seal: {
+    title: 'ENDING 3 / 4 — ONE',
+    posts: [
+      ['orbitalgrief', 'GROUND_SHIFT.bin is gone from every mirror. I checked all 2,417.'],
+      ['lurker_77', 'my phone stopped ringing'],
+      ['TYZFAN_2011', 'somebody knocked once on my door last night. just once. i slept fine'],
+    ],
+    last: 'Count to one. Stay there.',
+  },
+  answer: {
+    title: 'ENDING 4 / 4 — ON SHIFT',
+    posts: [
+      ['kat_static_', 'welcome to the night shift {handle} :)'],
+      ['PRIYA', 'headcount'],
+      ['{handle}', 'present'],
+      ['orbitalgrief', "{handle}? {handle}, why is your status 'on shift'?"],
+    ],
+    last: 'Somebody has to keep listening.',
+  },
 };
 
 export const FANS = fans;
+export const FIL1 = SEGMENTS.filter((s) => !s.fil);
+export const FIL2 = SEGMENTS.filter((s) => s.fil === 2);

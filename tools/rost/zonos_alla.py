@@ -13,6 +13,10 @@ HAR = os.path.dirname(os.path.abspath(__file__)); ROT = os.path.abspath(os.path.
 MAPP = os.path.join(ROT, "tools", "out", "zonos-alla"); WAV = os.path.join(MAPP, "wav"); os.makedirs(WAV, exist_ok=True)
 REF = os.path.join(ROT, "tools", "out", "rostprov", "ref")
 ROST = {"MAYA": "leah", "TYZ": "zac", "JUN": "dan", "THEO": "leo", "RUTH": "bf_emma"}
+# GROUND_SHIFT.bin (2026-12-14): markstationen. Referenserna är Kokoro-röster ur tools/rost/ref.py (tools/out/ref);
+# MC och KESTREL får Zonos bara i de nya segmenten (19–), de gamla replikerna behåller sina röster.
+NYA = {"DANA": "DANA", "MARCUS": "MARCUS", "PRIYA": "PRIYA", "MC": "MC", "KESTREL": "KESTREL"}
+def refvag(who): return os.path.join(REF, ROST[who] + ".wav") if who in ROST else os.path.join(ROT, "tools", "out", "ref", NYA[who] + ".wav")
 # känsla → Zonos (emotion, pitch_std, speaking_rate). Rädslan ett steg upp mot röstprovet (BESLUT.md: panik-nivå).
 NIVA = {
     "glad":   ({"happiness": .65, "neutral": .3, "surprise": .1}, 45, 15),
@@ -31,7 +35,10 @@ FILTER = {   # samma som kansla.py
     "log": "highpass=f=320,lowpass=f=3300,acrusher=bits=9:mix=0.18,acompressor=threshold=0.1:ratio=4,volume=1.6",
     "cctv": "highpass=f=260,lowpass=f=3000,aecho=0.8:0.55:60|130:0.3|0.18,volume=1.5",
 }
-fraser = [f for f in json.load(open(os.path.join(ROT, "tools", "out", "rost-fraser.json"), encoding="utf-8")) if f["who"] in ROST]
+FRAN = int(sys.argv[sys.argv.index("--fran") + 1]) if "--fran" in sys.argv else 0   # bara segment med id ≥ FRAN
+segid = lambda f: int(f["fil"][1:3]) if re.match(r"s\d\d-", f["fil"]) else 0
+fraser = [f for f in json.load(open(os.path.join(ROT, "tools", "out", "rost-fraser.json"), encoding="utf-8"))
+          if (f["who"] in ROST or (f["who"] in NYA and segid(f) >= 19)) and segid(f) >= FRAN]
 kansla = json.load(open(os.path.join(HAR, "kansla.json"), encoding="utf-8"))
 VAL = os.path.join(MAPP, "val.json"); val = json.load(open(VAL, encoding="utf-8")) if os.path.exists(VAL) else {}
 def tagg(f): return (kansla.get(f["fil"]) or kansla.get(re.sub(r"-\d$", "", f["fil"])) or ["lugn", 1])[0]
@@ -46,7 +53,7 @@ if steg == "jobb":
         emo, ton, fart = NIVA.get(tagg(f), NIVA["lugn"])
         for t in range(3):
             frö = (runda - 1) * 3 + t + 1
-            jobb.append({"id": f"{f['fil']}-t{frö}", "ref": os.path.join(REF, ROST[f["who"]] + ".wav"), "text": ren(f["text"]),
+            jobb.append({"id": f"{f['fil']}-t{frö}", "ref": refvag(f["who"]), "text": ren(f["text"]),
                          "kansla": emo, "pitch_std": ton, "rate": fart, "seed": 1000 + frö})
     p = os.path.join(MAPP, f"jobb-{runda}.json"); json.dump(jobb, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(len(jobb), "tagningar →", p)
@@ -85,7 +92,7 @@ elif steg == "koda":
               "areverse,apad=pad_dur=0.1," + extra + FILTER.get(f["kind"], FILTER["stream"]))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(WAV, v["wav"]), "-af", af, "-ac", "1", "-ar", "24000",
                         "-c:a", "libmp3lame", "-b:a", "56k", os.path.join(ut, f["fil"] + ".mp3")], check=True)
-        insp[f["fil"]] = {"motor": "zonos", "kansla": [tagg(f), 0], "ref": ROST[f["who"]] + ".wav",
+        insp[f["fil"]] = {"motor": "zonos", "kansla": [tagg(f), 0], "ref": os.path.basename(refvag(f["who"])),
                           "datum": datetime.date.today().isoformat(), "ok": v["ok"], "fel": v["fel"], "ton": v["ton"]}; n += 1
     json.dump(insp, open(INSP, "w", encoding="utf-8"), ensure_ascii=False, indent=0); print(n, "filer i audio/v/")
 else:

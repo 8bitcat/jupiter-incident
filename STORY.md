@@ -88,6 +88,29 @@ No gore is ever shown. People walk to the airlock because the chat tells them to
 - Inspired by the beats of the viral trend (black box, crew lost one by one, a call to the police, a "survivor",
   memorial posts) – all with our own characters. Never the trend's monsters, names or real streamers.
 
+## File 2: GROUND_SHIFT.bin (expansion, 2026-12-14)
+
+Opens when you reach an ending of HALCYON_FDR.bin: a second file appears on the board, uploaded from *your* handle.
+Kestrel Ground Station 4, the night of 24–25 December 2011 – the night Halcyon's beacon came home (seg 17). Six on shift,
+the door opened from the inside, nobody remembers the shift (doc `ground`). Reel 14 – the 4.1 GB you have been decoding –
+was sealed that night by the signals analyst.
+
+New people: **Dana Whitlock** (station chief, ex-Navy, by the book), **Marcus Bell** (night engineer, Christmas music,
+a dead brother who knocked three, then one), **Priya Nair** (signals analyst, hears the carrier first, seals reel 14,
+erased from every record). Hart (flight director, = MC) and Voss (director, = KESTREL) are there too; Ray Duarte at the gate.
+
+1. **Night shift** [19] – free. The carrier comes back; something hums Silent Night with Priya.
+2. **The dish** [20] – the dish turns by itself, breakers OFF but meters at 100 %; then it points straight down at them.
+3. **Seven of six** [21] – headcount: six. Camera 2 shows seven. Ruth is standing behind the tree. "Don't count us."
+4. **Three, then one** [22] – knocking at the door; extension 44 rings with Priya's own voice from outside.
+5. **From the inside** [23] – Priya alone on a handheld: the others walk out to the dish field. She seals reel 14.
+6. **Christmas morning** [24] – nobody remembers Priya. A tape: "It's your shift now, {handle}." Choice: SEAL THE REEL
+   (ending 3, *One*) or ANSWER THE DOOR (ending 4, *On shift*).
+
+**Evidence:** six objects flicker into the footage for six seconds (ornament, visitor badge #07, the camera-2 frame,
+a small gold key, the reel 14 label, the desk-44 sticky note). All six plus the six new documents unlock `reel_15.bin`
+(one knock – "one means you're safe") and the seventh personnel card. **Personnel** cards unlock as you hear people.
+
 ## The board (2026)
 
 - **orbitalgrief** – moderator, archivist, steady to the end.

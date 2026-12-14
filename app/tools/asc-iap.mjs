@@ -19,7 +19,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const LITEV = process.argv.includes('--variant') && process.argv[process.argv.indexOf('--variant') + 1] === 'lite';
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = LITEV ? '6843678986' : '6843643256';
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
-const BILD = path.join(STORE, 'iap', 'granskning.png');   // node tools/skarmbilder.mjs --iap tar den
+const BILD = path.join(STORE, process.argv.includes('groundshift') ? 'iap-groundshift' : 'iap', 'granskning.png');   // node tools/skarmbilder.mjs --iap tar den
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -39,14 +39,22 @@ async function call(method, p, body) {
 async function alla(p) { const out = []; let next = p; while (next) { const j = await call('GET', next); out.push(...(j.data || [])); next = j.links?.next || null; } return out; }
 const tyst404 = (p) => p.catch((e) => { if (e.status === 404) return null; throw e; });
 
-const REVIEW = LITEV ? 'Segments 1–3 of the recording are free. Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" (StoreKit price) and "RESTORE PURCHASE". The purchase is a one-time non-consumable that unlocks segments 4–18 and both endings. Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA.' : 'Segments 1–3 of the recording are free. Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" (StoreKit price) and "RESTORE PURCHASE". The purchase is a one-time non-consumable that unlocks segments 4–12 and both endings. Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA.';
-const P = LITEV
+const REVIEW0 = LITEV ? 'Segments 1–3 of the recording are free. Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" (StoreKit price) and "RESTORE PURCHASE". The purchase is a one-time non-consumable that unlocks segments 4–18 and both endings. Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA.' : 'Segments 1–3 of the recording are free. Tap segment 04 on the FILES tab (it shows "UNLOCK") to open the unlock screen with "UNLOCK THE FULL FILE" (StoreKit price) and "RESTORE PURCHASE". The purchase is a one-time non-consumable that unlocks segments 4–12 and both endings. Restore is also under Settings (gear icon, top right). The key for the last segment is MAYA.';
+// --produkt groundshift: utbyggnaden GROUND_SHIFT.bin (2026-12-14, «Expandera allt»), $1.99 i båda apparna, egna texter i
+// app/store/iap-groundshift/<locale>.json
+const GS = process.argv.includes('--produkt') && process.argv[process.argv.indexOf('--produkt') + 1] === 'groundshift';
+const REVIEW_GS = 'New content: GROUND_SHIFT.bin. Open Settings (gear icon, top right) and tap UNLOCK next to "GROUND_SHIFT.bin" to see the purchase screen (StoreKit price) with RESTORE PURCHASE. In the game the file appears on the FILES tab below the first file once an ending is reached; its first segment is free, the purchase unlocks segments 2–6, two endings and the evidence collection. One-time non-consumable.';
+const REVIEW = GS ? REVIEW_GS : REVIEW0;
+const P = GS
+  ? { namn: LITEV ? 'Ground Shift File (Lite)' : 'Ground Shift File', sku: LITEV ? 'io.eightbitcat.jupiterincident.lite.groundshift' : 'io.eightbitcat.jupiterincident.groundshift', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Ground Shift File', 'The night shift: 5 segments, 2 new endings.'] } }
+  : LITEV
   ? { namn: 'Full File (Lite)', sku: 'io.eightbitcat.jupiterincident.lite.fullfile', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Full File', 'Unlock segments 4–18 and both endings.'] } }
   : { namn: 'Full File', sku: 'io.eightbitcat.jupiterincident.fullfile', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Full File', 'Unlock segments 4–12 and both endings.'] } };
 // övriga språk: app/store/iap/<locale>.json = { name, description } (översättarna skriver dem)
-if (fs.existsSync(path.join(STORE, 'iap'))) {
-  for (const f of fs.readdirSync(path.join(STORE, 'iap')).filter((x) => x.endsWith('.json'))) {
-    const j = JSON.parse(fs.readFileSync(path.join(STORE, 'iap', f), 'utf8')); P.loc[f.slice(0, -5)] = [j.name, LITEV ? j.description.replace('4–12', '4–18') : j.description];
+const IAPMAPP = path.join(STORE, GS ? 'iap-groundshift' : 'iap');
+if (fs.existsSync(IAPMAPP)) {
+  for (const f of fs.readdirSync(IAPMAPP).filter((x) => x.endsWith('.json'))) {
+    const j = JSON.parse(fs.readFileSync(path.join(IAPMAPP, f), 'utf8')); P.loc[f.slice(0, -5)] = [j.name, LITEV && !GS ? j.description.replace('4–12', '4–18') : j.description];
   }
 }
 for (const [l, [n, d]] of Object.entries(P.loc)) { if (!n || !d || n.length > 30 || d.length > 45) throw new Error(`fel längd (${l}): "${n}" ${n?.length}/30, "${d}" ${d?.length}/45`); }
