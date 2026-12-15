@@ -1,6 +1,9 @@
-# HANDOVER – Jupiter Incident (12-15 09:45)
+# HANDOVER – Jupiter Incident (12-15, avslutande)
 
 Skriven av sessionen `jupiter-incident-e8` efter att Dela + Fler spel (0.8.1) släpptes och sats 1 blev klar.
+Fönstret stängs av kontrolltornet. Inga bakgrundsskal eller egna vakter körs i sessionen, och testservern på 8957 är
+stängd. Köjobben 64 och 130 väntar fristående under `jobb.mjs kor` (inte i något Claude-skal). Tornet väcker
+sessionen när ett jobb är klart eller när Apples läge ändras.
 
 ## Läget nu
 
