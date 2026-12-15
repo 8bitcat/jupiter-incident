@@ -1,6 +1,6 @@
 // 2011 JUPITER INCIDENT – spelets skal: start, forumnamn, filerna, tråden, spelaren, pusslen, köpet och sluten.
 // All text går genom t() (js/i18n.js); rösterna är inspelade på engelska (audio/v/), texten visas på spelarens språk.
-import { VERSION, SHARE_URL, SAVE_KEY } from './config.js';
+import { VERSION, SAVE_KEY } from './config.js';
 import { t, LANG, LANGS, setLang } from './i18n.js';
 import { SEGMENTS, INTRO_POSTS, ENDINGS, CREW, FANS, DOCS, FIL1, FIL2, PERSONNEL, FYND, REEL15 } from './story.js';
 import * as GC from './gc.js';
@@ -14,8 +14,10 @@ import { startaNotiser, fragaOmNotiser } from './notiser.js';
 import { LITE } from './variant.js';
 import { betygOgonblick } from './betyg.js';
 import { FLERSPEL } from './flerspel.js';
-// appens id i App Store: «Betygsätt» i inställningarna och kampanjkoden i «Fler spel»
+// appens id i App Store: «Betygsätt», delningen (alltid App Store-länken, Carl 2026-12-15) och «Fler spel».
+// Webbversionen delar fullversionens länk.
 const APP_ID = LITE ? '6843678986' : '6843643256';
+const BUNDLE = LITE ? 'io.eightbitcat.jupiterincident.lite' : 'io.eightbitcat.jupiterincident';
 // Lite-appen: segment 1–3 och bara det första minispelet (bärvågen) – segment 2 och 3 får bärvågspussel
 if (LITE) A.nuSpelasApp('2011 Jupiter Incident Lite', 'css/ikon-lite-512.png');
 if (LITE) { SEGMENTS[1].puzzle = { type: 'tune', f: 0.61, p: 0.22, tol: 0.06 }; SEGMENTS[2].puzzle = { type: 'tune', f: 0.74, p: 0.81, tol: 0.05, drift: 0.02 }; }
@@ -519,23 +521,40 @@ function renderSettings() {
   $('#wipe').onclick = () => { if (!confirm(t('Erase all progress and your handle?'))) return; const keep = { sound: S.sound, voices: S.voices }; S = { ...fresh(), ...keep }; save(); boot(); };
 }
 
-// ---------- fler spel från 8bitcat (Carl 2026-12-12) ----------
-// Andra «signaler» från studion som rader i filernas stil, med ikon och App Store-namn på spelarens språk
-// (js/flerspel.js och css/flerspel/ byggs av tools/flerspel.mjs). Nås från inställningarna, avbryter aldrig spelet.
-function flerSpel() {
+// ---------- fler spel från 8bitcat (Carl 2026-12-12, levande lista 2026-12-15) ----------
+// Andra «signaler» från studion som rader i filernas stil, med Apples ikon och App Store-namn på spelarens land.
+// Listan kommer från appar.8bitcat.io/flerspel via js/flerspel8.js (bara våra spel som är ute, uppdateras själv).
+// Utan nät: den inbyggda listan (js/flerspel.js, css/flerspel/ – tools/flerspel.mjs) som reserv.
+// Jupiter själv (full + Lite) är aldrig med. Nås från inställningarna, avbryter aldrig spelet.
+const ARRAN = (a) => !String(a.bundle || '').startsWith('io.eightbitcat.jupiterincident') && a.id !== '6843643256' && a.id !== '6843678986';
+const flerReserv = () => {
+  const ct = LITE ? 'jupiter-incident-lite-flerspel' : 'jupiter-incident-flerspel';
+  return FLERSPEL.filter((a) => !a.bara || a.bara === LANG).map((a) => ({
+    id: a.id, bundle: '', namn: a.namn[LANG] || a.namn['*'], ikon: `css/flerspel/${a.id}.jpg`,
+    url: `https://apps.apple.com/app/id${a.id}?pt=129555837&ct=${ct}&mt=8`,
+  }));
+};
+async function flerSpel() {
   ov.hidden = false;
-  const ct = LITE ? 'jupiter-lite-flerspel' : 'jupiter-flerspel';
   ov.innerHTML = `<div class="ov-top"><span>📡 ${esc(t('MORE GAMES FROM 8BITCAT'))}</span><button class="x">✕</button></div>
-    <div class="pz flerspel"><p class="fs-intro">${esc(t('Other signals from the same studio. Tap one to open it in the App Store.'))}</p><div id="fs"></div></div>`;
+    <div class="pz flerspel"><p class="fs-intro">${esc(t('Other signals from the same studio. Tap one to open it in the App Store.'))}</p><div id="fs"><div class="seg fs"><div class="t"><small>…</small></div></div></div></div>`;
+  $('.x', ov).onclick = () => { ov.hidden = true; ov.innerHTML = ''; };
   const box = $('#fs', ov);
-  FLERSPEL.filter((a) => a.id !== APP_ID && (!a.bara || a.bara === LANG)).forEach((a, i) => {
-    const r = el('a', 'seg fs', `<div class="fs-ik"><img src="css/flerspel/${a.id}.jpg" alt=""></div>
-      <div class="t"><div>${esc(a.namn[LANG] || a.namn['*'])}</div><small>SIG ${pad(i + 1)} · 8bitcat</small></div><div class="s">APP STORE ↗</div>`);
-    r.href = `https://apps.apple.com/app/id${a.id}?pt=129555837&ct=${ct}&mt=8`; r.target = '_blank'; r.rel = 'noopener';
+  let lista;
+  try { lista = await window.flerspel8.hamta({ app: LITE ? 'jupiter-incident-lite' : 'jupiter-incident', bundle: BUNDLE, reserv: flerReserv() }); }
+  catch { lista = flerReserv(); }
+  if (!box.isConnected) return;   // stängd medan listan hämtades
+  box.innerHTML = '';
+  const reserv = new Map(FLERSPEL.map((a) => [a.id, `css/flerspel/${a.id}.jpg`]));
+  lista.filter(ARRAN).forEach((a, i) => {
+    const r = el('a', 'seg fs', `<div class="fs-ik"><img src="${esc(a.ikon || reserv.get(a.id) || '')}" alt=""></div>
+      <div class="t"><div>${esc(a.namn)}</div><small>SIG ${pad(i + 1)} · 8bitcat</small></div><div class="s">APP STORE ↗</div>`);
+    const img = $('img', r);   // utan nät laddas inte Apples ikon: byt till den inbyggda eller dölj
+    img.onerror = () => { const egen = reserv.get(a.id); if (egen && !img.src.endsWith(egen)) img.src = egen; else img.style.visibility = 'hidden'; };
+    r.href = a.url || `https://apps.apple.com/app/id${a.id}`; r.target = '_blank'; r.rel = 'noopener';
     r.onclick = () => A.blip(1200, 0.03, 0.04);
     box.append(r);
   });
-  $('.x', ov).onclick = () => { ov.hidden = true; ov.innerHTML = ''; };
 }
 
 // ---------- pussel ----------
@@ -844,10 +863,10 @@ async function ending2(kind) {
   betygOgonblick('slut_' + kind);
 }
 
+// delar appens riktiga App Store-länk (apps.apple.com/app/id…), aldrig webbsidan (Carl 2026-12-15) – js/flerspel8.js
 async function share() {
-  const data = { title: '2011 Jupiter Incident', text: t("I decoded the Halcyon black box. Don't listen to the last segment.") + ' #2011JupiterIncident', url: SHARE_URL };
-  try { if (navigator.share) { await navigator.share(data); return; } } catch { return; }
-  try { await navigator.clipboard.writeText(`${data.text} ${data.url}`); $('#share').textContent = t('LINK COPIED'); } catch { $('#share').textContent = SHARE_URL; }
+  const r = await window.flerspel8.dela({ id: APP_ID, titel: '2011 Jupiter Incident', text: t("I decoded the Halcyon black box. Don't listen to the last segment.") + ' #2011JupiterIncident' });
+  if (r === 'kopierad' && $('#share')) $('#share').textContent = t('LINK COPIED');
 }
 
 function restart() {
