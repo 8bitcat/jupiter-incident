@@ -13,7 +13,7 @@ const { call, alla } = await import(pathToFileURL('D:/GamesProjects/appstore-ove
 // Apparna som är ute i App Store (stats-server/TRE-REGLER-BRIEF.md, 2026-12-12). Jupiter själv (full + Lite) visas aldrig.
 // bara: appen finns bara på det språket och visas bara då.
 const APPAR = [
-  ['6818844405'], ['6839119728'], ['6840295031'], ['6843512242'], ['6843474604'], ['6844266864'],
+  ['6845260554'], ['6818844405'], ['6839119728'], ['6840295031'], ['6843512242'], ['6843474604'], ['6844266864'],
   ['6845551031'], ['6845627013'], ['6841989640'], ['6840662887'], ['6821125548', 'sv'], ['6842198520', 'sv'],
 ];
 // spelets språk (js/i18n.js) → App Store-språken i turordning

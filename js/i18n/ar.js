@@ -916,5 +916,6 @@ export default {
   "Night shift leaderboard": "لوحة المتصدرين: الوردية الليلية",
   "CAM 2  CONTROL RM.": "كاميرا 2  غرفة التحكم",
   "CAM 1  DISH FIELD": "كاميرا 1  حقل الهوائي",
-  "CAM 3  CORRIDOR B": "كاميرا 3  الممر ب"
+  "CAM 3  CORRIDOR B": "كاميرا 3  الممر ب",
+  "New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.": "تفريغ جديد في المنتدى. نفس الرافع المجهول لملف HALCYON_FDR.bin: اثنتا عشرة بكرة شريط من برنامج واقع عام 2011 في طريقه إلى زحل. كيستريل هي من سيّرت تلك الرحلة أيضًا. ابحث عن 2011 Saturn Incident في App Store."
 };

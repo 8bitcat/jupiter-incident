@@ -916,5 +916,6 @@ export default {
   "Night shift leaderboard": "Liderlik tablosu: gece vardiyası",
   "CAM 2  CONTROL RM.": "KAM 2  KONTROL OD.",
   "CAM 1  DISH FIELD": "KAM 1  ANTEN ALANI",
-  "CAM 3  CORRIDOR B": "KAM 3  KORİDOR B"
+  "CAM 3  CORRIDOR B": "KAM 3  KORİDOR B",
+  "New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.": "Forumda yeni bir döküm. HALCYON_FDR.bin'i yükleyen aynı anonim kişi: 2011'de Satürn'e giden bir realite şovundan on iki bant makarası. Onu da Kestrel uçurmuş. App Store'da 2011 Saturn Incident'ı ara."
 };

@@ -916,5 +916,6 @@ export default {
   "Night shift leaderboard": "Bestenliste: Nachtschicht",
   "CAM 2  CONTROL RM.": "CAM 2  KONTROLLRAUM",
   "CAM 1  DISH FIELD": "CAM 1  ANTENNENFELD",
-  "CAM 3  CORRIDOR B": "CAM 3  KORRIDOR B"
+  "CAM 3  CORRIDOR B": "CAM 3  KORRIDOR B",
+  "New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.": "Neuer Dump im Board. Derselbe anonyme Uploader wie bei HALCYON_FDR.bin: zwölf Bandspulen einer Realityshow von 2011 auf dem Weg zum Saturn. Kestrel hat auch die geflogen. Such im App Store nach 2011 Saturn Incident."
 };

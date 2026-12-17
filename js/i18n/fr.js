@@ -916,5 +916,6 @@ export default {
   "Night shift leaderboard": "Classement : équipe de nuit",
   "CAM 2  CONTROL RM.": "CAM 2  SALLE CONTR.",
   "CAM 1  DISH FIELD": "CAM 1  CHAMP ANTENNE",
-  "CAM 3  CORRIDOR B": "CAM 3  COULOIR B"
+  "CAM 3  CORRIDOR B": "CAM 3  COULOIR B",
+  "New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.": "Nouveau dump sur le forum. Le même uploader anonyme que HALCYON_FDR.bin : douze bobines d’une téléréalité de 2011 en route vers Saturne. Kestrel a aussi piloté celle-là. Cherchez 2011 Saturn Incident sur l’App Store."
 };

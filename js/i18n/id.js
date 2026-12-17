@@ -916,5 +916,6 @@ export default {
   "Night shift leaderboard": "Papan peringkat: shift malam",
   "CAM 2  CONTROL RM.": "KAM 2  R. KENDALI",
   "CAM 1  DISH FIELD": "KAM 1  LADANG ANTENA",
-  "CAM 3  CORRIDOR B": "KAM 3  KORIDOR B"
+  "CAM 3  CORRIDOR B": "KAM 3  KORIDOR B",
+  "New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.": "Dump baru di forum. Pengunggah anonim yang sama dengan HALCYON_FDR.bin: dua belas gulungan pita dari acara realitas tahun 2011 dalam perjalanan ke Saturnus. Kestrel juga yang menerbangkannya. Cari 2011 Saturn Incident di App Store."
 };

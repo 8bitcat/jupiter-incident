@@ -1,7 +1,8 @@
-// «Fler spel från 8bitcat» – byggd av tools/flerspel.mjs 2026-12-12 (ändra inte för hand).
+// «Fler spel från 8bitcat» – byggd av tools/flerspel.mjs 2026-12-17 (ändra inte för hand).
 // namn: App Store-namnet per spelets språk ('*' = engelska/reserv), bara: visas bara på det språket.
 // Ikonerna ligger i css/flerspel/<id>.jpg. Jupiter själv (full + Lite) är aldrig med.
 export const FLERSPEL = [
+  {"id":"6845260554","namn":{"*":"2011 Saturn Incident"}},
   {"id":"6818844405","namn":{"*":"Pixelcity: Life Sim","sv":"Pixelcity: Familj & husdjur","es":"Pixelcity: Familia y ciudad","de":"Pixelcity: Familie & Haustiere","fr":"Pixelcity: Simulation de vie","it":"Pixelcity: Famiglia e città","pt":"Pixelcity: Família e cidade","nl":"Pixelcity: Familie & huisdier","nb":"Pixelcity – livssimulator","da":"Pixelcity: Familie & kæledyr","pl":"Pixelcity: Rodzina i miasto","tr":"Pixelcity: Aile ve şehir","id":"Pixelcity: Keluarga & kota","vi":"Pixelcity: Nhà búp bê"}},
   {"id":"6839119728","namn":{"*":"Smartphone Empire: Tycoon","sv":"Mobilfabriken: Tycoon"}},
   {"id":"6840295031","namn":{"*":"Imperium: Laws & Nations","sv":"Imperium: Lagar & Nationer","es":"Imperium: Leyes & Naciones","de":"Imperium: Gesetze & Nationen","fr":"Imperium: Lois & Nations","it":"Imperium: Leggi & Nazioni","pt":"Imperium: Leis & Nações","nl":"Imperium: Wetten & Naties","nb":"Imperium: Lover & Nasjoner","da":"Imperium: Love & Nationer","pl":"Imperium: Prawa & Narody","tr":"Imperium: Yasalar & Uluslar","id":"Imperium: Hukum & Bangsa","vi":"Imperium: Luật & Quốc Gia","ar":"Imperium: قوانين وأمم"}},

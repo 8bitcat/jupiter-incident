@@ -64,11 +64,14 @@ setInterval(() => { if (Date.now() > klockSpok) { $('#clock').textContent = new 
 $('#clock').textContent = new Date().toTimeString().slice(0, 5);
 
 // ---------- trådens inlägg ----------
+const SATURN_POST = ['kat_static', 'New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.'];
 function allPosts() {
   const out = INTRO_POSTS.map((p) => ({ p, seg: 0 }));
   for (const s of SEGMENTS) if (S.played[s.id]) s.posts.forEach((p) => out.push({ p, seg: s.id }));
   if (S.ending) ENDINGS[S.ending].posts.forEach((p) => out.push({ p, seg: 99 }));
   if (S.ending2) ENDINGS[S.ending2].posts.forEach((p) => out.push({ p, seg: 98 }));
+  // Saturn-rapporten 17 dec (p4): efter ett slut kommer nästa dump från samma uppladdare – 2011 Saturn Incident
+  if (S.ending || S.ending2) out.push({ p: SATURN_POST, seg: 97 });
   return out;
 }
 function updateBadge() {
@@ -546,7 +549,9 @@ async function flerSpel() {
   if (!box.isConnected) return;   // stängd medan listan hämtades
   box.innerHTML = '';
   const reserv = new Map(FLERSPEL.map((a) => [a.id, `css/flerspel/${a.id}.jpg`]));
-  lista.filter(ARRAN).forEach((a, i) => {
+  // Saturn-rapporten 17 dec (p4): syskonspelet 2011 Saturn Incident står alltid först
+  const SATURN = '6845260554';
+  lista.filter(ARRAN).sort((a, b) => (b.id === SATURN) - (a.id === SATURN)).forEach((a, i) => {
     const r = el('a', 'seg fs', `<div class="fs-ik"><img src="${esc(a.ikon || reserv.get(a.id) || '')}" alt=""></div>
       <div class="t"><div>${esc(a.namn)}</div><small>SIG ${pad(i + 1)} · 8bitcat</small></div><div class="s">APP STORE ↗</div>`);
     const img = $('img', r);   // utan nät laddas inte Apples ikon: byt till den inbyggda eller dölj

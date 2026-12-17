@@ -916,5 +916,6 @@ export default {
   "Night shift leaderboard": "Bảng xếp hạng: ca đêm",
   "CAM 2  CONTROL RM.": "CAM 2  PHÒNG ĐK",
   "CAM 1  DISH FIELD": "CAM 1  BÃI ĂNG-TEN",
-  "CAM 3  CORRIDOR B": "CAM 3  HÀNH LANG B"
+  "CAM 3  CORRIDOR B": "CAM 3  HÀNH LANG B",
+  "New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.": "Có bản dump mới trên diễn đàn. Cùng người tải lên ẩn danh với HALCYON_FDR.bin: mười hai cuộn băng từ một chương trình thực tế năm 2011 trên đường tới Sao Thổ. Kestrel cũng bay chuyến đó. Tìm 2011 Saturn Incident trên App Store."
 };

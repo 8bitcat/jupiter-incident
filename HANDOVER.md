@@ -37,6 +37,11 @@ Inga bakgrundsskal, vakter eller loopar körs i sessionen. Ingen testserver är 
 4. **När alla sex satser är klara:** committa `film/del` + `tider.json` och släpp en OTA (`slapp.mjs 0.8.x`).
    Därefter de realistiska LTX-2.5-filmerna (`kor-real25.sh`).
 
+## Från Saturn-sessionen 12-17 (rapportförslag p4, committat, inte släppt)
+- «More games» har 2011 Saturn Incident först (live-listan sorteras, reservlistan byggd om med `tools/flerspel.mjs`),
+  och efter ett slut kommer ett inlägg från kat_static om nästa dump (alla 15 språk). Följer med i nästa OTA (0.8.2)
+  enligt steg 1 ovan – ingen egen släpp gjordes för att inte störa notisen och 1.4-granskningen.
+
 ## Öppna frågor
 
 - Inga till Carl.
