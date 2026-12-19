@@ -3460,6 +3460,22 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "SIGNAL DECODED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "next at 03:14",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "TONIGHT'S SIGNAL · {0}",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "SIGNAL",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "DECODED",
   "ctx": "user interface text in main.js"
  },
@@ -3626,6 +3642,10 @@
  {
   "k": "I decoded the Halcyon black box. Don't listen to the last segment.",
   "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Something new on the Halcyon frequency.",
+  "ctx": "user interface text in notiser.js"
  },
  {
   "k": "There are still files left on HALCYON_FDR.bin. You were the first to listen.",
@@ -3822,5 +3842,45 @@
  {
   "k": "BURNS {0}/{1}",
   "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "is anyone else getting these at night or just me",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "you came back. good. keep listening.",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "decoded tonight's in 40 seconds. the waveform had my handle in it",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "{handle}. same time tomorrow.",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "Signal strength goes UP every night. It's not drifting away. It's getting closer.",
+  "ctx": "user interface text in signal.js"
+ },
+ {
+  "k": "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.",
+  "ctx": "user interface text in signal.js"
  }
 ]

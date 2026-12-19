@@ -1,5 +1,17 @@
 {
- "SHARE THIS MOMENT": "UDOSTĘPNIJ TEN MOMENT",
- "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Kim jest hollow_hour? Ktoś ujawnił czarną skrzynkę zaginionego lotu kosmicznego z 2011 roku.",
- "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dzień 210 na streamie Halcyon. Coś puka w kadłub."
+ "SIGNAL DECODED": "SYGNAŁ ODKODOWANY",
+ "next at 03:14": "następny o 03:14",
+ "TONIGHT'S SIGNAL · {0}": "SYGNAŁ TEJ NOCY · {0}",
+ "SIGNAL": "SYGNAŁ",
+ "Something new on the Halcyon frequency.": "Coś nowego na częstotliwości Halcyon.",
+ "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "Złapałem coś na 20,1 MHz o 03:14. Ta sama nośna co w FDR. Nikt inny na forum tego nie słyszał.",
+ "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Puściłem dzisiejszy fragment przez dekoder. To znacznik czasu: MET 211d 03:14. Czyli już po tym, jak stream zgasł.",
+ "is anyone else getting these at night or just me": "ktoś jeszcze dostaje to w nocy czy tylko ja",
+ "you came back. good. keep listening.": "wróciłeś. dobrze. słuchaj dalej.",
+ "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "W dzisiejszym pakiecie był czat. Nicki, których nie znam. Wszyscy piszą to samo słowo.",
+ "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel twierdzi, że antenę Halcyon wyłączono po dniu 211. To kto nadaje?",
+ "decoded tonight's in 40 seconds. the waveform had my handle in it": "dzisiejszy odkodowałem w 40 sekund. w przebiegu fali był mój nick",
+ "{handle}. same time tomorrow.": "{handle}. jutro o tej samej porze.",
+ "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "Siła sygnału ROŚNIE każdej nocy. Nie oddala się. Zbliża się.",
+ "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Policzyłem stuknięcia w dzisiejszym nagraniu. Cztery. Potem jedno. Potem nic aż do 03:14."
 }

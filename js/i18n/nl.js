@@ -967,5 +967,20 @@ export default {
   "You saw it too. Most people never look up.": "Jij zag het ook. De meesten kijken nooit op.",
   "SHARE THIS MOMENT": "DEEL DIT MOMENT",
   "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Wie is hollow_hour? Iemand heeft de zwarte doos van een verdwenen ruimtevlucht uit 2011 gelekt.",
-  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dag 210 op de Halcyon-livestream. Er klopt iets op de romp."
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dag 210 op de Halcyon-livestream. Er klopt iets op de romp.",
+  "SIGNAL DECODED": "SIGNAAL GEDECODEERD",
+  "next at 03:14": "volgende om 03:14",
+  "TONIGHT'S SIGNAL · {0}": "HET SIGNAAL VAN VANNACHT · {0}",
+  "SIGNAL": "SIGNAAL",
+  "Something new on the Halcyon frequency.": "Iets nieuws op de frequentie van de Halcyon.",
+  "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "Om 03:14 iets opgevangen op 20,1 MHz. Dezelfde draaggolf als de FDR. Niemand anders op het forum hoorde het.",
+  "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Het fragment van vannacht door de decoder gehaald. Het is een tijdstempel: MET 211d 03:14. Dat is nadat de stream op zwart ging.",
+  "is anyone else getting these at night or just me": "krijgt iemand anders deze ook 's nachts of alleen ik",
+  "you came back. good. keep listening.": "je bent teruggekomen. goed. blijf luisteren.",
+  "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "In het pakket van vannacht zat chat. Gebruikersnamen die ik niet ken. Allemaal typen ze hetzelfde woord.",
+  "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel zegt dat de antenne van de Halcyon na dag 211 is uitgezet. Wie zendt er dan?",
+  "decoded tonight's in 40 seconds. the waveform had my handle in it": "die van vannacht in 40 seconden gedecodeerd. mijn naam zat in de golfvorm",
+  "{handle}. same time tomorrow.": "{handle}. morgen zelfde tijd.",
+  "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "De signaalsterkte gaat elke nacht OMHOOG. Het drijft niet weg. Het komt dichterbij.",
+  "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Het kloppen in de audio van vannacht geteld. Vier. Dan één. Dan niets tot 03:14."
 };

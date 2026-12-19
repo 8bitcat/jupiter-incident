@@ -1,5 +1,17 @@
 {
- "SHARE THIS MOMENT": "BAGIKAN MOMEN INI",
- "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Siapa hollow_hour? Seseorang membocorkan kotak hitam penerbangan luar angkasa yang hilang pada 2011.",
- "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Hari ke-210 di livestream Halcyon. Ada yang mengetuk lambung kapal."
+ "SIGNAL DECODED": "SINYAL TERDEKODE",
+ "next at 03:14": "berikutnya pukul 03:14",
+ "TONIGHT'S SIGNAL · {0}": "SINYAL MALAM INI · {0}",
+ "SIGNAL": "SINYAL",
+ "Something new on the Halcyon frequency.": "Ada yang baru di frekuensi Halcyon.",
+ "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "Menangkap sesuatu di 20,1 MHz pukul 03:14. Gelombang pembawa yang sama dengan FDR. Tak ada orang lain di forum yang mendengarnya.",
+ "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Kujalankan fragmen malam ini lewat dekoder. Isinya stempel waktu: MET 211d 03:14. Itu setelah streamnya gelap.",
+ "is anyone else getting these at night or just me": "ada yang lain dapat ini tiap malam atau cuma aku",
+ "you came back. good. keep listening.": "kamu kembali. bagus. terus dengarkan.",
+ "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "Paket malam ini berisi chat. Nama pengguna yang tidak kukenal. Semuanya mengetik kata yang sama.",
+ "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel bilang antena Halcyon dimatikan setelah hari ke-211. Lalu siapa yang memancarkan?",
+ "decoded tonight's in 40 seconds. the waveform had my handle in it": "dekode yang malam ini dalam 40 detik. ada namaku di bentuk gelombangnya",
+ "{handle}. same time tomorrow.": "{handle}. besok, jam yang sama.",
+ "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "Kekuatan sinyalnya NAIK setiap malam. Ia tidak menjauh. Ia makin dekat.",
+ "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Kuhitung ketukan di audio malam ini. Empat. Lalu satu. Lalu tidak ada apa-apa sampai 03:14."
 }

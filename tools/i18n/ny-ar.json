@@ -1,5 +1,17 @@
 {
- "SHARE THIS MOMENT": "شارك هذه اللحظة",
- "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "من هو hollow_hour؟ سرّب أحدهم الصندوق الأسود لرحلة فضائية مفقودة عام 2011.",
- "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "اليوم 210 في البث المباشر لـHalcyon. شيء ما يطرق على هيكل السفينة."
+ "SIGNAL DECODED": "فُكّت شفرة الإشارة",
+ "next at 03:14": "التالية عند 03:14",
+ "TONIGHT'S SIGNAL · {0}": "إشارة الليلة · {0}",
+ "SIGNAL": "إشارة",
+ "Something new on the Halcyon frequency.": "شيء جديد على تردد Halcyon.",
+ "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "التقطت شيئًا على 20.1 ميغاهرتز عند 03:14. الموجة الحاملة نفسها في FDR. لم يسمعه أحد غيري في المنتدى.",
+ "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "مرّرت مقطع الليلة على أداة فك الشفرة. إنه ختم زمني: MET 211d 03:14. أي بعد أن انقطع البث.",
+ "is anyone else getting these at night or just me": "هل يصل هذا لأحد غيري في الليل أم لي وحدي",
+ "you came back. good. keep listening.": "عدت. جيد. واصل الاستماع.",
+ "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "كانت في حزمة الليلة دردشة. أسماء مستخدمين لا أعرفها. كلهم يكتبون الكلمة نفسها.",
+ "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "تقول Kestrel إن هوائي Halcyon أُطفئ بعد اليوم 211. إذن من الذي يبث؟",
+ "decoded tonight's in 40 seconds. the waveform had my handle in it": "فككت شفرة إشارة الليلة في 40 ثانية. كان اسمي داخل شكل الموجة",
+ "{handle}. same time tomorrow.": "{handle}. الموعد نفسه غدًا.",
+ "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "قوة الإشارة تزداد كل ليلة. إنها لا تبتعد. إنها تقترب.",
+ "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "عددت الطرقات في صوت الليلة. أربع. ثم واحدة. ثم لا شيء حتى 03:14."
 }

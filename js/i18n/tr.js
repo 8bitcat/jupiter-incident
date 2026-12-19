@@ -967,5 +967,20 @@ export default {
   "You saw it too. Most people never look up.": "Sen de gördün. Çoğu insan başını hiç kaldırmaz.",
   "SHARE THIS MOMENT": "BU ANI PAYLAŞ",
   "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "hollow_hour kim? Biri 2011'de kaybolan bir uzay uçuşunun kara kutusunu sızdırdı.",
-  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Halcyon canlı yayınında 210. gün. Bir şey gövdeye vuruyor."
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Halcyon canlı yayınında 210. gün. Bir şey gövdeye vuruyor.",
+  "SIGNAL DECODED": "SİNYAL ÇÖZÜLDÜ",
+  "next at 03:14": "sonraki 03:14'te",
+  "TONIGHT'S SIGNAL · {0}": "BU GECENİN SİNYALİ · {0}",
+  "SIGNAL": "SİNYAL",
+  "Something new on the Halcyon frequency.": "Halcyon frekansında yeni bir şey var.",
+  "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "03:14'te 20,1 MHz'te bir şey yakaladım. FDR ile aynı taşıyıcı. Forumda başka kimse duymadı.",
+  "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Bu gecenin parçasını çözücüden geçirdim. Bir zaman damgası: MET 211d 03:14. Yayın karardıktan sonrası.",
+  "is anyone else getting these at night or just me": "bunları geceleri başka alan var mı yoksa sadece ben mi",
+  "you came back. good. keep listening.": "geri geldin. güzel. dinlemeye devam et.",
+  "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "Bu gecenin paketinde sohbet vardı. Tanımadığım kullanıcı adları. Hepsi aynı kelimeyi yazıyor.",
+  "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel, Halcyon'un anteninin 211. günden sonra kapatıldığını söylüyor. O zaman yayını kim yapıyor?",
+  "decoded tonight's in 40 seconds. the waveform had my handle in it": "bu gecekini 40 saniyede çözdüm. dalga biçiminde benim adım vardı",
+  "{handle}. same time tomorrow.": "{handle}. yarın aynı saatte.",
+  "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "Sinyal gücü her gece ARTIYOR. Uzaklaşmıyor. Yaklaşıyor.",
+  "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Bu gecenin sesindeki vuruşları saydım. Dört. Sonra bir. Sonra 03:14'e kadar hiçbir şey."
 };

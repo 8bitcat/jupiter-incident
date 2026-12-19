@@ -967,5 +967,20 @@ export default {
   "You saw it too. Most people never look up.": "Du hast es auch gesehen. Die meisten schauen nie hoch.",
   "SHARE THIS MOMENT": "DIESEN MOMENT TEILEN",
   "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Wer ist hollow_hour? Jemand hat den Flugschreiber eines verschollenen Raumflugs von 2011 geleakt.",
-  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Tag 210 im Halcyon-Livestream. Etwas klopft an die Außenhülle."
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Tag 210 im Halcyon-Livestream. Etwas klopft an die Außenhülle.",
+  "SIGNAL DECODED": "SIGNAL DEKODIERT",
+  "next at 03:14": "nächstes um 03:14",
+  "TONIGHT'S SIGNAL · {0}": "SIGNAL DER NACHT · {0}",
+  "SIGNAL": "SIGNAL",
+  "Something new on the Halcyon frequency.": "Etwas Neues auf der Halcyon-Frequenz.",
+  "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "Um 03:14 etwas auf 20,1 MHz aufgefangen. Derselbe Träger wie im FDR. Sonst hat es niemand im Forum gehört.",
+  "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Das Fragment von heute Nacht durch den Decoder gejagt. Es ist ein Zeitstempel: MET 211d 03:14. Das ist nach dem Ende des Streams.",
+  "is anyone else getting these at night or just me": "kriegt ihr die auch nachts oder nur ich",
+  "you came back. good. keep listening.": "du bist zurückgekommen. gut. hör weiter zu.",
+  "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "Im Paket von heute Nacht war Chat. Nutzernamen, die ich nicht kenne. Alle tippen dasselbe Wort.",
+  "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel sagt, die Halcyon-Antenne wurde nach Tag 211 abgeschaltet. Wer sendet dann?",
+  "decoded tonight's in 40 seconds. the waveform had my handle in it": "das von heute nacht in 40 sekunden dekodiert. in der wellenform stand mein name",
+  "{handle}. same time tomorrow.": "{handle}. morgen, selbe zeit.",
+  "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "Die Signalstärke steigt jede Nacht. Es driftet nicht weg. Es kommt näher.",
+  "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Das Klopfen im Audio von heute Nacht gezählt. Vier. Dann eins. Dann nichts bis 03:14."
 };

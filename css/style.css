@@ -294,3 +294,10 @@ body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 .g-hoppa { color: var(--dim); font-size: 11px; padding: 8px 12px; min-height: 40px; }
 @media (prefers-reduced-motion: reduce) { .g-ring, .fynd::before, .pz-hull.hit, .paywall.glitchin, .ov-foot.glid { animation: none; } }
 .btn.dela { border-style: dashed; color: var(--amber); }   /* rapporten 19 dec (s2): dela ett ögonblick */
+/* rapporten 19 dec (s1): nattens signal överst i tråden */
+.signal { margin-bottom: 14px; }
+.signalkort { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 48px; padding: 12px; background: var(--panel); border: 1px solid var(--amber); color: var(--amber); font: inherit; font-size: 12px; letter-spacing: 0.08em; text-align: start; margin-bottom: 10px; cursor: pointer; }
+.signalkort i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; animation: blink 1.2s steps(1) infinite; }
+.signalkort b, .signalkort small { margin-inline-start: auto; }
+.signalkort.klar { border-color: var(--line); color: var(--dim); cursor: default; }
+.signalpost { border-left-color: var(--amber); }

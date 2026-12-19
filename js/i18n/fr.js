@@ -967,5 +967,20 @@ export default {
   "You saw it too. Most people never look up.": "Toi aussi, tu l'as vu. La plupart ne lèvent jamais les yeux.",
   "SHARE THIS MOMENT": "PARTAGER CE MOMENT",
   "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Qui est hollow_hour ? Quelqu'un a fait fuiter la boîte noire d'un vol spatial disparu en 2011.",
-  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Jour 210 sur le livestream du Halcyon. Quelque chose frappe sur la coque."
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Jour 210 sur le livestream du Halcyon. Quelque chose frappe sur la coque.",
+  "SIGNAL DECODED": "SIGNAL DÉCODÉ",
+  "next at 03:14": "prochain à 03:14",
+  "TONIGHT'S SIGNAL · {0}": "LE SIGNAL DE CETTE NUIT · {0}",
+  "SIGNAL": "SIGNAL",
+  "Something new on the Halcyon frequency.": "Du nouveau sur la fréquence du Halcyon.",
+  "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "Capté quelque chose sur 20,1 MHz à 03:14. Même porteuse que le FDR. Personne d'autre sur le forum ne l'a entendu.",
+  "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Passé le fragment de cette nuit au décodeur. C'est un horodatage : MET 211d 03:14. C'est après la coupure du stream.",
+  "is anyone else getting these at night or just me": "vous aussi vous recevez ça la nuit ou c'est que moi",
+  "you came back. good. keep listening.": "tu es revenu. bien. continue d'écouter.",
+  "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "Le paquet de cette nuit contenait du chat. Des pseudos que je ne connais pas. Tous tapent le même mot.",
+  "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel dit que l'antenne du Halcyon a été coupée après le jour 211. Alors qui émet ?",
+  "decoded tonight's in 40 seconds. the waveform had my handle in it": "décodé celui de cette nuit en 40 secondes. mon pseudo était dans la forme d'onde",
+  "{handle}. same time tomorrow.": "{handle}. demain, même heure.",
+  "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "La puissance du signal MONTE chaque nuit. Il ne s'éloigne pas. Il se rapproche.",
+  "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Compté les coups dans l'audio de cette nuit. Quatre. Puis un. Puis rien jusqu'à 03:14."
 };

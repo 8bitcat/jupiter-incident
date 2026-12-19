@@ -967,5 +967,20 @@ export default {
   "You saw it too. Most people never look up.": "Du så det også. De fleste ser aldri opp.",
   "SHARE THIS MOMENT": "DEL DETTE ØYEBLIKKET",
   "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Hvem er hollow_hour? Noen har lekket den svarte boksen fra en forsvunnet romferd i 2011.",
-  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dag 210 i Halcyons livestream. Noe banker på skroget."
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dag 210 i Halcyons livestream. Noe banker på skroget.",
+  "SIGNAL DECODED": "SIGNALET DEKODET",
+  "next at 03:14": "neste kl. 03:14",
+  "TONIGHT'S SIGNAL · {0}": "NATTENS SIGNAL · {0}",
+  "SIGNAL": "SIGNAL",
+  "Something new on the Halcyon frequency.": "Noe nytt på Halcyons frekvens.",
+  "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "Fanget noe på 20,1 MHz kl. 03:14. Samme bærebølge som FDR-filen. Ingen andre på forumet hørte det.",
+  "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Kjørte nattens fragment gjennom dekoderen. Det er et tidsstempel: MET 211d 03:14. Det er etter at streamen ble svart.",
+  "is anyone else getting these at night or just me": "er det flere som får disse om natta eller bare meg",
+  "you came back. good. keep listening.": "du kom tilbake. bra. fortsett å lytte.",
+  "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "Nattens pakke hadde chat i seg. Brukernavn jeg ikke kjenner igjen. Alle skriver det samme ordet.",
+  "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel sier at Halcyons antenne ble slått av etter dag 211. Hvem er det da som sender?",
+  "decoded tonight's in 40 seconds. the waveform had my handle in it": "dekodet nattens på 40 sekunder. bølgeformen hadde navnet mitt i seg",
+  "{handle}. same time tomorrow.": "{handle}. samme tid i morgen.",
+  "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "Signalstyrken øker hver natt. Den driver ikke bort. Den kommer nærmere.",
+  "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Telte bankingen i nattens lyd. Fire. Så én. Så ingenting før 03:14."
 };

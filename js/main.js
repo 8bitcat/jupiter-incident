@@ -15,6 +15,7 @@ import { LITE } from './variant.js';
 import { betygOgonblick } from './betyg.js';
 import { FLERSPEL } from './flerspel.js';
 import * as G from './guide.js';
+import * as SIG from './signal.js';
 // appens id i App Store: «Betygsätt», delningen (alltid App Store-länken, Carl 2026-12-15) och «Fler spel».
 // Webbversionen delar fullversionens länk.
 const APP_ID = LITE ? '6843678986' : '6843643256';
@@ -197,6 +198,7 @@ function renderFiles() {
   view.innerHTML = `<div class="sec-h">HALCYON_FDR.bin · ${esc(t('{0}/{1} RECOVERED', nDone, NSEG))}</div>
     <div class="fileinfo">${esc(t('Flight data recorder'))} · <b>Halcyon</b> · Kestrel Aerospace / Livewire<br>${esc(t('Jovian flyby, 2011 · crew of 5 · status:'))} <b>${esc(t('LOST'))}</b></div>
     <div id="segs"></div>`;
+  if (S.played[1]) view.prepend(signalKort());   // rapporten 19 dec (s1): nattens signal överst på startskärmen
   const box = $('#segs');
   const knapp = (s, box, skadade) => {
     const st = segState(s), hide = s.id === 12 && !S.decoded[12];
@@ -546,6 +548,7 @@ async function renderThread() {
   if (my !== threadAnim) return;
   const next = SEGMENTS.find((s) => segState(s) === 'next' || segState(s) === 'ready');
   view.onclick = null;
+  if (S.played[1]) box.append(signalRuta());   // rapporten 19 dec (s1): nattinläggen och kortet sist, där tråden stannar
   if (next && !S.ending) { const b = el('button', 'btn primary wide', esc(next.id === 1 ? t('OPEN THE FILE') : t('CONTINUE: SEG {0}', pad(pos(next))))); b.onclick = () => show('files'); box.append(b); }
   view.scrollTop = view.scrollHeight;
   G.visa('thread');
@@ -630,6 +633,43 @@ async function flerSpel() {
 
 // ---------- pussel ----------
 let curPz = null, pzStart = 0;
+// ---------- nattens signal (rapporten 19 dec, s1): ett pussel per dygn som ger ett nattinlägg, js/signal.js ----------
+const sigDatum = (k) => new Date(k + 'T12:00:00').toLocaleDateString(LANG, { month: 'short', day: 'numeric' }).toUpperCase();
+function signalKort() {
+  const d = SIG.dag(), klar = S.signal?.[d];
+  const b = el('button', 'signalkort' + (klar ? ' klar' : ''), klar
+    ? `✓ ${esc(t('SIGNAL DECODED'))}<small>${esc(t('next at 03:14'))}</small>`
+    : `<i></i>${esc(t("TONIGHT'S SIGNAL · {0}", sigDatum(d)))}<b>${esc(t('DECODE'))} ›</b>`);
+  if (!klar) b.onclick = (e) => { e.stopPropagation(); openSignal(d); };
+  return b;
+}
+function signalRuta() {
+  const box = el('div', 'signal');
+  for (const k of Object.keys(S.signal || {}).sort().slice(-3)) {
+    const [u0, text] = SIG.post(k), u = sub(u0);
+    box.append(el('div', 'post signalpost' + (u0 === 'hollow_hour' ? ' creepy' : ''), `<div class="u" style="color:${userCol(u)}">${esc(u)}<small>◉ ${esc(t('SIGNAL'))} · ${esc(sigDatum(k))}</small></div><div class="b">${esc(tt(text))}</div>`));
+  }
+  box.append(signalKort());
+  return box;
+}
+function openSignal(d) {
+  const def = SIG.pussel(d), start = Date.now();
+  stat('signal_oppnad', { typ: def.type });
+  A.setMusic(0); ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>◉ ${esc(t('SIGNAL'))} · ${esc(sigDatum(d))}</span><button class="x">✕</button></div><div class="pz"></div>`;
+  A.setDrone(0.3);
+  const pz = curPz = mountPuzzle($('.pz', ov), def, {
+    segId: 0,
+    onSolve: (hjalp) => {
+      S.signal = { ...(S.signal || {}), [d]: true }; save();
+      stat('signal_klar', { typ: def.type, sek: Math.round((Date.now() - start) / 1000), hjalp: hjalp || 'ingen', antal: Object.keys(S.signal).length });
+      ov.append(el('div', 'dekodad', esc(t('DECODED')))); A.glitchSnd(0.35);
+      setTimeout(() => { if (!ov.hidden) { closeOv(); if (tab !== 'thread') show('thread'); } }, 1300);   // inlägget syns sist i tråden
+    },
+    onFail: () => { ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 300); },
+  });
+  $('.x', ov).onclick = () => { pz.stop(); closeOv(); };
+}
+
 function openPuzzle(s) {
   A.setMusic(0); ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>SEG ${pad(pos(s))} · ${s.id === 12 ? '▒▒▒▒▒▒▒▒' : esc(t(s.title))}</span><button class="x">✕</button></div><div class="pz"></div>`;
   A.setDrone(0.3); pzStart = Date.now();

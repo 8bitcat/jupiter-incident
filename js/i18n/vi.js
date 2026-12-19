@@ -967,5 +967,20 @@ export default {
   "You saw it too. Most people never look up.": "Bạn cũng thấy nó. Hầu hết mọi người chẳng bao giờ ngước lên.",
   "SHARE THIS MOMENT": "CHIA SẺ KHOẢNH KHẮC NÀY",
   "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "hollow_hour là ai? Ai đó đã làm rò rỉ hộp đen của một chuyến bay vũ trụ mất tích năm 2011.",
-  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Ngày 210 trên buổi livestream của Halcyon. Có thứ gì đó đang gõ vào thân tàu."
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Ngày 210 trên buổi livestream của Halcyon. Có thứ gì đó đang gõ vào thân tàu.",
+  "SIGNAL DECODED": "ĐÃ GIẢI MÃ TÍN HIỆU",
+  "next at 03:14": "lần tới lúc 03:14",
+  "TONIGHT'S SIGNAL · {0}": "TÍN HIỆU ĐÊM NAY · {0}",
+  "SIGNAL": "TÍN HIỆU",
+  "Something new on the Halcyon frequency.": "Có gì đó mới trên tần số của Halcyon.",
+  "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.": "Bắt được thứ gì đó ở 20,1 MHz lúc 03:14. Cùng sóng mang với FDR. Không ai khác trên diễn đàn nghe thấy.",
+  "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.": "Cho mảnh đêm nay chạy qua bộ giải mã. Đó là một dấu thời gian: MET 211d 03:14. Tức là sau khi buổi stream tắt.",
+  "is anyone else getting these at night or just me": "có ai khác nhận được mấy cái này ban đêm không hay chỉ mình tôi",
+  "you came back. good. keep listening.": "bạn đã quay lại. tốt. hãy tiếp tục lắng nghe.",
+  "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.": "Gói tin đêm nay có chat trong đó. Những tên người dùng tôi không nhận ra. Tất cả đều gõ cùng một từ.",
+  "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?": "Kestrel nói ăng-ten của Halcyon đã bị tắt sau ngày 211. Vậy ai đang phát?",
+  "decoded tonight's in 40 seconds. the waveform had my handle in it": "giải mã cái đêm nay trong 40 giây. trong dạng sóng có tên tôi",
+  "{handle}. same time tomorrow.": "{handle}. giờ này ngày mai.",
+  "Signal strength goes UP every night. It's not drifting away. It's getting closer.": "Cường độ tín hiệu TĂNG mỗi đêm. Nó không trôi xa. Nó đang đến gần hơn.",
+  "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.": "Đếm tiếng gõ trong âm thanh đêm nay. Bốn. Rồi một. Rồi không gì cả cho đến 03:14."
 };

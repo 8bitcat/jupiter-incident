@@ -10,12 +10,13 @@
 import { VERSION } from './config.js';
 import { LANG, t } from './i18n.js';
 import { LITE } from './variant.js';
+import { nasta as nastaSignal } from './signal.js';
 
 const P = (() => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins || null : null; } catch { return null; } })();
 const LN = P?.LocalNotifications || null, BR = P?.BackgroundRunner || null;
 const WEBB = 'https://8bitcat.github.io/jupiter-incident/version.json';
 const RUNNER = 'io.eightbitcat.jupiter.kolla';
-const ID_TILLBAKA = 2011, ID_NASTA = 2012;
+const ID_TILLBAKA = 2011, ID_NASTA = 2012, ID_SIGNAL = 2013;
 const FRAGAT = 'jupiter2011:notisfraga', NASTA = 'jupiter2011:nasta';
 const DYGN = 86400000;
 
@@ -65,6 +66,8 @@ export function startaNotiser(spel) {
   document.addEventListener('visibilitychange', async () => {
     if (!document.hidden) { try { await LN.cancel({ notifications: [{ id: ID_TILLBAKA }] }); } catch { /* ok */ } tillstand().then(berattaForRunner); return; }
     const s = spel();
+    // rapporten 19 dec (s1): nattens signal kl. 03:14, en gång per gång appen lämnas (öppnar man inte appen kommer ingen fler)
+    if (pa && s.spelade >= 1) schemalagg(ID_SIGNAL, nastaSignal(), '2011 Jupiter Incident', t('Something new on the Halcyon frequency.'));
     if (!pa || s.slut || s.spelade < 1 || s.spelade >= s.totalt) return;
     schemalagg(ID_TILLBAKA, Date.now() + 3 * DYGN, '2011 Jupiter Incident', t('There are still files left on HALCYON_FDR.bin. You were the first to listen.'));
   });
