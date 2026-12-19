@@ -3192,6 +3192,26 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "EVIDENCE BOARD",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Tap two facts that belong together.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "{0} OF {1} CONNECTED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "LOCKED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "OPEN {0}",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "you already read this, {handle}. we watched you read it.",
   "ctx": "user interface text in main.js"
  },
@@ -4074,5 +4094,73 @@
  {
   "k": "\"{0}\" – you said that, {handle}. i remember.",
   "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "hollow_hour replies 2.9 s after Tyler speaks",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "Earth to Jupiter: 27 light-minutes, one way",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "write-in vote \"listening\" · account created 1970-01-01",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "no account called hollow_hour on Livewire, then or now",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "the knocks hit the hull sensors first, from outside",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "00:00:00 · pattern 3,1 · source: INBOARD",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "23:58 · pattern 3,1 next to crew bunk 2 – TORRES",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "03:14:02 · figures at hatch: 2",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "3,880,112 viewers on launch day",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "\"you are all witnesses\"",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "The reply was sent from much closer than Earth.",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "Something without an account was there before the launch.",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "At midnight the knocking stopped coming from outside.",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "It went to Torres first. Then Torres went to the hatch.",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "BOARD NOTES · compiled by /deepsig/ · do not repost",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "Five people launched. Something else was counted every time.",
+  "ctx": "user interface text in tavla.js"
+ },
+ {
+  "k": "If you are reading this, it already knows your handle.",
+  "ctx": "user interface text in tavla.js"
  }
 ]

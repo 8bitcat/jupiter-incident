@@ -18,6 +18,7 @@ import * as G from './guide.js';
 import * as SIG from './signal.js';
 import * as SV from './svar.js';
 import * as IG from './igen.js';
+import * as TV from './tavla.js';
 // appens id i App Store: «Betygsätt», delningen (alltid App Store-länken, Carl 2026-12-15) och «Fler spel».
 // Webbversionen delar fullversionens länk.
 const APP_ID = LITE ? '6843678986' : '6843643256';
@@ -315,6 +316,45 @@ function renderDocs() {
     b.onclick = () => { A.initAudio(); A.blip(700, 0.03, 0.04); openDoc(d); };
     box.append(b);
   }
+  // rapporten 19 dec (s5): bevistavlan, och det dolda dokumentet när alla kopplingar är gjorda
+  const funna = TV.PAR.filter((p) => S.tavla?.[p.id]).length;
+  const tb = el('button', 'doc tavlarad', `<span class="ik">◇</span><span class="nm">${esc(t('EVIDENCE BOARD'))} · ${funna}/${TV.PAR.length}</span>`);
+  tb.onclick = () => { A.initAudio(); A.blip(700, 0.03, 0.04); openTavla(); };
+  box.append(tb);
+  if (funna === TV.PAR.length) {
+    const d = doltDok(), b = el('button', 'doc' + (S.read[d.id] ? '' : ' ny'), `<span class="ik">${S.read[d.id] ? '▤' : '●'}</span><span class="nm">${esc(d.name)}</span>`);
+    b.onclick = () => { A.initAudio(); openDoc(d); }; box.append(b);
+  }
+}
+const doltDok = () => ({ ...TV.DOLT, raw: true, lines: TV.DOLT.lines.map((l) => (l.startsWith('— ') ? '— ' + t(l.slice(2)) : t(l))) });
+function openTavla() {
+  stat('tavla_oppnad'); runId++; A.setMusic(0.35);
+  ov.hidden = false; ov.innerHTML = `<div class="ov-top"><span>◇ ${esc(t('EVIDENCE BOARD'))}</span><button class="x">✕</button></div><div class="tavla"></div>`;
+  $('.x', ov).onclick = () => { ov.hidden = true; ov.innerHTML = ''; show('files'); };
+  const box = $('.tavla', ov); let vald = null;
+  const rita = () => {
+    const funna = TV.PAR.filter((p) => S.tavla?.[p.id]);
+    box.innerHTML = `<div class="tv-info">${esc(t('Tap two facts that belong together.'))}<b>${esc(t('{0} OF {1} CONNECTED', funna.length, TV.PAR.length))}</b></div>`;
+    if (funna.length) box.append(el('div', 'tv-slutsatser', funna.map((p) => `<div>— ${esc(t(p.slutsats))}</div>`).join('')));
+    const grid = el('div', 'tv-grid'); box.append(grid);
+    for (const k of TV.KORT) {
+      const seg = SEGMENTS.find((x) => x.id === k.efter), oppen = !!S.played[k.efter], par = funna.find((p) => p.kort.includes(k.id));
+      const b = el('button', 'tv-kort' + (oppen ? '' : ' last') + (par ? ' kopplad' : '') + (vald === k.id ? ' vald' : ''), oppen
+        ? `<small>${esc(k.kalla)}</small>${esc(t(k.text))}${par ? `<i>${TV.PAR.indexOf(par) + 1}</i>` : ''}`
+        : `<small>${esc(t('LOCKED'))} · SEG ${pad(pos(seg))}</small>▒▒▒▒▒▒▒▒`);
+      b.dataset.kort = k.id;
+      if (oppen && !par) b.onclick = () => {
+        if (!vald || vald === k.id) { vald = vald === k.id ? null : k.id; A.blip(900, 0.03, 0.04); rita(); return; }
+        const p = TV.parFor(vald, k.id); vald = null;
+        if (p) { S.tavla = { ...(S.tavla || {}), [p.id]: true }; save(); stat('tavla_koppling', { par: p.id, antal: Object.keys(S.tavla).length }); A.glitchSnd(0.3); if (TV.PAR.every((x) => S.tavla[x.id])) stat('tavla_klar'); }
+        else { ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 300); A.glitchSnd(1); }
+        rita();
+      };
+      grid.append(b);
+    }
+    if (TV.PAR.every((x) => S.tavla?.[x.id])) { const o = el('button', 'btn primary wide fill', esc(t('OPEN {0}', 'board_notes.txt'))); o.onclick = () => openDoc(doltDok()); box.append(o); }
+  };
+  rita();
 }
 
 async function openDoc(d) {
