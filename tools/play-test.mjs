@@ -10,7 +10,7 @@ const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, dev
 const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 const ok = (c, m) => { if (!c) { console.log('✗ ' + m); process.exitCode = 1; } else console.log('✓ ' + m); };
 const LANG = process.argv[3] || 'en';
-await p.goto(`http://localhost:${process.env.PORT || 8941}/?voices=${process.env.ROSTER ? 1 : 0}&lang=${LANG}&skram=0`);
+await p.goto(`http://localhost:${process.env.PORT || 8941}/?voices=${process.env.ROSTER ? 1 : 0}&lang=${LANG}&skram=0&guide=0`);
 if (LANG !== 'en') { console.log('(språk ' + LANG + ': bara start + pussel 1–3 + spärren)'); }
 await p.click('#go'); await p.waitForSelector('#h', { timeout: 10000 });
 await p.fill('#h', 'carl_test'); await p.click('#ok');
@@ -42,7 +42,8 @@ for (let nr = 1; nr <= N; nr++) {
   await p.click('text=BACK TO FILES');
   if (nr === 1) { // dokumenten: läs det första till slutet
     await p.click('.doc'); await p.waitForSelector('.docbody .btn', { timeout: 20000 }); ok(true, 'dokument läst');
-    await p.click('.docbody .btn');
+    ok(await p.isVisible('.docbody .btn.primary'), 'NEXT DOCUMENT till nästa olästa');
+    await p.click('.docbody .btn:not(.primary)');
   }
 }
 await p.screenshot({ path: path.join(HERE, '../shots/play-seg12.png') });

@@ -2944,6 +2944,58 @@
   "ctx": "user interface text in feed.js"
  },
  {
+  "k": "The signal",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "Someone leaked the black box of a lost spaceship. Tap TAP TO CONNECT to open the board where it is shared.",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "Your handle",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "This is your name on the board. Keep it or type your own, then tap JOIN THE THREAD.",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "The thread",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "The board decodes the file together, and the posts tell you what to look for. Now tap OPEN THE FILE.",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "The first segment",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "Each segment of the black box is locked behind a signal. Tap the segment to decode it.",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "Decode",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "GUIDE {0} / {1}",
+  "ctx": "user interface text in guide.js"
+ },
+ {
+  "k": "SKIP GUIDE",
+  "ctx": "user interface text in guide.js"
+ },
+ {
   "k": "FILES",
   "ctx": "user interface text in main.js"
  },
@@ -3040,6 +3092,10 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "{0} CORRUPTED SEGMENTS",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "START OVER (new run)",
   "ctx": "user interface text in main.js"
  },
@@ -3089,6 +3145,10 @@
  },
  {
   "k": "you already read this, {handle}. we watched you read it.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "NEXT DOCUMENT",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3156,11 +3216,47 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "{0} more segments, about an hour",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "The animated series with voices",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "A new minigame in every segment",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Both endings",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Your progress and handle stay",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "The purchase is waiting for approval. It unlocks when it is done.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "No purchase to restore on this Apple ID.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "The purchase did not go through. Try again in a moment.",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "THE REST OF THE FILE IS LOCKED",
   "ctx": "user interface text in main.js"
  },
  {
-  "k": "Segments 4–{0}: the knocking, the Io flux tube, the call, the airlock, the hull camera, the last logs, and the segment with your name in it. Two endings.",
+  "k": "NEXT: SEG {0} · {1}",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Something is knocking on the hull.",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3189,18 +3285,6 @@
  },
  {
   "k": "NOT NOW",
-  "ctx": "user interface text in main.js"
- },
- {
-  "k": "The purchase is waiting for approval. It unlocks when it is done.",
-  "ctx": "user interface text in main.js"
- },
- {
-  "k": "No purchase to restore on this Apple ID.",
-  "ctx": "user interface text in main.js"
- },
- {
-  "k": "The purchase did not go through. Try again in a moment.",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3233,6 +3317,10 @@
  },
  {
   "k": "{0}h ago",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "TAP TO SKIP",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3289,6 +3377,14 @@
  },
  {
   "k": "UNLOCKED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "How to play",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "START",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3360,6 +3456,10 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "DECODED",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "LIVE CHAT · REPLAY",
   "ctx": "user interface text in main.js"
  },
@@ -3376,6 +3476,10 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "Tap the video to skip a line.",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "END OF SEGMENT",
   "ctx": "user interface text in main.js"
  },
@@ -3384,11 +3488,23 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "NEXT: SEG {0}",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "NEXT: DECODE SEG {0}",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "OPEN THREAD ({0} new)",
   "ctx": "user interface text in main.js"
  },
  {
   "k": "OPEN THREAD",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Something flickers. Tap it.",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3433,6 +3549,14 @@
  },
  {
   "k": "Thanks.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "A second file has surfaced: GROUND_SHIFT.bin. Christmas Eve 2011, the ground station that listened to Halcyon.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "OPEN GROUND_SHIFT.bin",
   "ctx": "user interface text in main.js"
  },
  {
@@ -3492,7 +3616,59 @@
   "ctx": "user interface text in notiser.js"
  },
  {
+  "k": "The orange marks show where the signal is. Slide to them and let go.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Start with the date stamp in the top left corner, then line up the planet and the crew.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Watch the window, not the planet. Tap the moment a pale shape slides past.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Count the knocks. A short pause starts a new group. The dots show the pattern.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "The orange mark shows where the letters line up. Then pick the word.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Green edges join packets that belong together. Grow the green chains.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Compare the two times on each row. A message cannot be sent before it is typed.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Let go a moment before the needle reaches the green band. It keeps moving.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Go row by row from the top. For each system still on, flip the switch right below it.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Press a moment before the needle enters the window. It speeds up after each burn.",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "Who walked to the airlock first? She always signed off with \":)\"",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
   "k": "DECODE · SEG {0}",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "HINT",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
+  "k": "SKIP · USE A ROUGH DECODE",
   "ctx": "user interface text in puzzles.js"
  },
  {
@@ -3512,6 +3688,10 @@
   "ctx": "user interface text in puzzles.js"
  },
  {
+  "k": "HOLD STEADY",
+  "ctx": "user interface text in puzzles.js"
+ },
+ {
   "k": "Packets arrived out of order. Tap two packets to swap them until the signal runs unbroken.",
   "ctx": "user interface text in puzzles.js"
  },
@@ -3520,7 +3700,7 @@
   "ctx": "user interface text in puzzles.js"
  },
  {
-  "k": "SEG 12 is encrypted.",
+  "k": "SEG {0} is encrypted.",
   "ctx": "user interface text in puzzles.js"
  },
  {
@@ -3537,10 +3717,6 @@
  },
  {
   "k": "KEY REJECTED",
-  "ctx": "user interface text in puzzles.js"
- },
- {
-  "k": "Who walked to the airlock first? She always signed off with \":)\"",
   "ctx": "user interface text in puzzles.js"
  },
  {

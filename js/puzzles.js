@@ -16,19 +16,54 @@ import { SEGMENTS } from './story.js';
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
 
+// Hjälpen (rapporten 19 dec, u2: «66 % slutar mellan forumnamnet och slutet av segment 1»): efter 20 s eller två fel kommer
+// en ledtråd (HINT), efter 45 s eller tre fel en SKIP som avkodar ändå. Ingen ska fastna innan köpet.
+const tx = (s) => s;   // märker texten för tools/i18n-nycklar.mjs
+const HINTS = {
+  tune: tx('The orange marks show where the signal is. Slide to them and let go.'),
+  photo: tx('Start with the date stamp in the top left corner, then line up the planet and the crew.'),
+  motion: tx('Watch the window, not the planet. Tap the moment a pale shape slides past.'),
+  knock: tx('Count the knocks. A short pause starts a new group. The dots show the pattern.'),
+  spectro: tx('The orange mark shows where the letters line up. Then pick the word.'),
+  order: tx('Green edges join packets that belong together. Grow the green chains.'),
+  stamps: tx('Compare the two times on each row. A message cannot be sent before it is typed.'),
+  hatch: tx('Let go a moment before the needle reaches the green band. It keeps moving.'),
+  breakers: tx('Go row by row from the top. For each system still on, flip the switch right below it.'),
+  burn: tx('Press a moment before the needle enters the window. It speeds up after each burn.'),
+  key: tx('Who walked to the airlock first? She always signed off with ":)"'),
+};
+const SNABB = typeof location !== 'undefined' && new URLSearchParams(location.search).get('hjalp') === 'snabb';   // proven
+export const HINT_TID = SNABB ? 1500 : 20000, SKIP_TID = SNABB ? 3000 : 45000;
 export function mountPuzzle(root, def, { onSolve, onFail, segId }) {
   root.innerHTML = '';
   const head = el('div', 'pz-head', `<div class="pz-title">${t('DECODE · SEG {0}', String(segId).padStart(2, '0'))}</div><div class="pz-sub"></div>`);
   root.append(head);
   const sub = head.querySelector('.pz-sub');
-  const api = { stop() {}, solve: () => done() };
-  let solved = false;
-  const done = () => { if (solved) return; solved = true; api.stop(); A.setTone(false); A.setStatic(0); A.blip(660, 0.08, 0.08); setTimeout(() => A.blip(990, 0.12, 0.08), 90); onSolve(); };
+  const api = { stop() {}, solve: () => done(), hint: null };
+  let solved = false, hjalp = 'ingen', fel = 0, hintT = 0, skipT = 0;
+  const done = () => { if (solved) return; solved = true; clearTimeout(hintT); clearTimeout(skipT); api.stop(); A.setTone(false); A.setStatic(0); A.blip(660, 0.08, 0.08); setTimeout(() => A.blip(990, 0.12, 0.08), 90); onSolve(hjalp); };
+  const felet = () => { fel++; if (fel >= 2) visaHint(); if (fel >= 3) visaSkip(); onFail && onFail(); };
   if (def.type === 'tune') tune(root, def, sub, done, api);
   else if (def.type === 'order') order(root, def, sub, done, api);
-  else if (def.type === 'spectro') spectro(root, def, sub, done, api, onFail);
-  else if (def.type === 'key') key(root, def, sub, done, api, onFail);
-  else if (NYA[def.type]) NYA[def.type](root, def, sub, done, api, onFail);
+  else if (def.type === 'spectro') spectro(root, def, sub, done, api, felet);
+  else if (def.type === 'key') key(root, def, sub, done, api, felet, segId);
+  else if (NYA[def.type]) NYA[def.type](root, def, sub, done, api, felet);
+  const hjalpBox = el('div', 'pz-help'); root.append(hjalpBox);
+  const visaHint = () => {
+    if (solved || hjalpBox.querySelector('.pz-hint')) return;
+    if (hjalp === 'ingen') hjalp = 'ledtrad';
+    hjalpBox.prepend(el('div', 'pz-hint', `<b>${t('HINT')}</b> ${t(HINTS[def.type] || HINTS.tune)}`));
+    api.hint?.(); A.blip(1500, 0.05, 0.04);
+  };
+  const visaSkip = () => {
+    if (solved || hjalpBox.querySelector('.pz-skip')) return;
+    const b = el('button', 'btn wide pz-skip', '⏭ ' + t('SKIP · USE A ROUGH DECODE'));
+    b.onclick = () => { hjalp = 'hoppat'; done(); };
+    hjalpBox.append(b);
+  };
+  hintT = setTimeout(visaHint, def.tutorial ? HINT_TID * 0.75 : HINT_TID);
+  skipT = setTimeout(visaSkip, SKIP_TID);
+  const inre = api.stop; api.stop = () => { clearTimeout(hintT); clearTimeout(skipT); inre(); };
   return api;
 }
 
@@ -39,7 +74,12 @@ function canvasBox(root, h = 0.5) {
 }
 function slider(root, label, val) {
   const row = el('label', 'pz-slider', `<span>${label}</span>`); const inp = el('input'); inp.type = 'range'; inp.min = 0; inp.max = 1000; inp.value = Math.round(val * 1000);
-  row.append(inp); root.append(row); return { get: () => inp.value / 1000, inp };
+  const spar = el('div', 'pz-track'), mal = el('i', 'pz-mal'); mal.hidden = true; spar.append(inp, mal);
+  row.append(spar); root.append(row);
+  // målet på reglaget (ledtråden): tummen är 30 px bred, så målet räknas in i spåret innanför den. insetInlineStart: på
+  // arabiska (höger till vänster) speglas reglaget, och målet räknas då från högerkanten
+  const mark = (v) => { mal.hidden = false; mal.style.insetInlineStart = `calc(15px + (100% - 30px) * ${Math.max(0, Math.min(1, v))})`; };
+  return { get: () => inp.value / 1000, inp, mark };
 }
 
 // ---------- tune ----------
@@ -49,7 +89,9 @@ function tune(root, def, sub, done, api) {
   const meter = el('div', 'pz-meter', `<div></div><span>${t('CARRIER LOCK')}</span>`); root.append(meter);
   const r = rng(def.f * 1000);
   const sf = slider(root, 'FREQ', (def.f + 0.4 + r() * 0.2) % 1), sp = slider(root, 'PHASE', (def.p + 0.35 + r() * 0.3) % 1);
-  let lock = 0, run = true, tm = 0, last = performance.now();
+  let lock = 0, run = true, tm = 0, last = performance.now(), visaMal = false;
+  api.hint = () => { visaMal = true; };
+  const mtxt = meter.lastChild;
   A.setTone(true, 300, 0);
   const cyc = (v) => 1.2 + v * 6;
   const loop = (now) => {
@@ -60,6 +102,8 @@ function tune(root, def, sub, done, api) {
     const inTol = df < def.tol && dp < def.tol * 1.3;
     lock = Math.max(0, Math.min(1, lock + (inTol ? dt / 1.3 : -dt / 0.8)));
     meter.firstChild.style.width = (lock * 100) + '%'; meter.classList.toggle('on', inTol);
+    mtxt.textContent = lock > 0.02 ? `${t('HOLD STEADY')} · ${Math.round(lock * 100)} %` : t('CARRIER LOCK');
+    if (visaMal) { sf.mark(tf); sp.mark(tp); }
     A.setStatic(0.15 + err * 0.6, 0.1); A.setTone(true, 180 + sf.get() * 520, 1 - err);
     // rita
     const w = cv.width, h = cv.height; ctx.fillStyle = '#05070a'; ctx.fillRect(0, 0, w, h);
@@ -123,6 +167,7 @@ function spectro(root, def, sub, done, api, onFail) {
   const { cv, ctx } = canvasBox(root, 0.5);
   const target = 0.15 + ((def.word.charCodeAt(0) * 37) % 70) / 100;
   const sk = slider(root, 'SKEW', (target + 0.5) % 1);
+  api.hint = () => sk.mark(target);
   // ordet som bitmapp
   const tw = 120, th = 40, tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
   const tx = tc.getContext('2d'); tx.fillStyle = '#000'; tx.fillRect(0, 0, tw, th); tx.fillStyle = '#fff'; tx.font = 'bold 30px Arial, sans-serif'; tx.textAlign = 'center'; tx.textBaseline = 'middle'; tx.fillText(def.word, tw / 2, th / 2 + 1);
@@ -155,8 +200,8 @@ function spectro(root, def, sub, done, api, onFail) {
 }
 
 // ---------- key ----------
-function key(root, def, sub, done, api, onFail) {
-  sub.innerHTML = t('SEG 12 is encrypted.') + '<br><i>' + t('"The key to the last file is the name of the first one we lost." – Cmdr. Okafor') + '</i>';
+function key(root, def, sub, done, api, onFail, segId) {
+  sub.innerHTML = t('SEG {0} is encrypted.', String(segId).padStart(2, '0')) + '<br><i>' + t('"The key to the last file is the name of the first one we lost." – Cmdr. Okafor') + '</i>';
   const box = el('div', 'pz-key'); const inp = el('input'); inp.type = 'text'; inp.placeholder = t('DECRYPTION KEY'); inp.autocomplete = 'off'; inp.autocapitalize = 'characters'; inp.spellcheck = false;
   const b = el('button', 'btn primary', t('DECRYPT')); const msg = el('div', 'pz-msg'); box.append(inp, b, msg); root.append(box);
   let wrong = 0;
@@ -268,11 +313,12 @@ function knock(root, def, sub, done, api, onFail) {
     const g = []; taps.forEach((x, i) => { if (!i || x - taps[i - 1] > 0.5) g.push(0); g[g.length - 1]++; });
     dots.textContent = g.map((k) => '●'.repeat(k)).join('   ');
   };
+  // rapporten 19 dec (a1): mönstret syns medan det spelas – prickarna fylls och panelen skakar – så att det går utan ljud
   const spela = () => {
-    const p = rounds[rnd]; spelar = true; taps = []; visaDots(); hull.classList.add('listen');
+    const p = rounds[rnd]; spelar = true; taps = []; dots.textContent = ''; dots.classList.add('lyssna'); hull.classList.add('listen');
     lbl.textContent = t('ROUND {0}/{1}', rnd + 1, rounds.length) + ' · ' + t('LISTEN');
-    A.knock(p); let at = 50;
-    p.forEach((k, gi) => { for (let i = 0; i < k; i++) { setTimeout(() => { if (!run) return; hull.classList.add('hit'); setTimeout(() => hull.classList.remove('hit'), 140); }, at); at += 260; } at += gi < p.length - 1 ? 700 : 0; });
+    A.knock(p); let at = 50; const g = [];
+    p.forEach((k, gi) => { for (let i = 0; i < k; i++) { setTimeout(() => { if (!run) return; if (i === 0) g.push(0); g[g.length - 1]++; dots.textContent = g.map((x) => '●'.repeat(x)).join('   '); hull.classList.remove('hit'); void hull.offsetWidth; hull.classList.add('hit'); setTimeout(() => hull.classList.remove('hit'), 220); }, at); at += 260; } at += gi < p.length - 1 ? 700 : 0; });
     setTimeout(() => { if (!run) return; spelar = false; hull.classList.remove('listen'); lbl.textContent = t('ROUND {0}/{1}', rnd + 1, rounds.length) + ' · ' + t('YOUR TURN'); }, at + 300);
   };
   const bedom = () => {
@@ -285,7 +331,7 @@ function knock(root, def, sub, done, api, onFail) {
   };
   hull.onpointerdown = () => {
     if (spelar || !run) return;
-    taps.push(tid()); visaDots(); A.knock([1]); hull.classList.add('hit'); setTimeout(() => hull.classList.remove('hit'), 120);
+    dots.classList.remove('lyssna'); taps.push(tid()); visaDots(); A.knock([1]); hull.classList.add('hit'); setTimeout(() => hull.classList.remove('hit'), 120);
     clearTimeout(timer); timer = setTimeout(bedom, 1200);
   };
   igen.onclick = () => { if (!spelar) spela(); };

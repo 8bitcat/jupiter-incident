@@ -26,7 +26,7 @@ for (const f of Object.values(FYND || {})) add(f.text, `description of a piece o
 for (const d of DOCS) if (!d.raw) d.lines.forEach((l) => add(l, `line in a recovered document "${d.name}" (keep log/CSV layout, numbers, handles and file names as they are)`));
 for (const f of fs.readdirSync(path.join(ROOT, 'js')).filter((x) => x.endsWith('.js'))) {
   const src = fs.readFileSync(path.join(ROOT, 'js', f), 'utf8');
-  for (const m of src.matchAll(/\bt\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) {
+  for (const m of src.matchAll(/\b(?:t|tx)\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) {
     const k = (m[1] ?? m[2]).replace(/\\(['"\\])/g, '$1');
     add(k, `user interface text in ${f}`);
   }
