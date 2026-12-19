@@ -1,9 +1,28 @@
-# HANDOVER – Jupiter Incident (2026-12-19, avslutande)
+# HANDOVER – Jupiter Incident (2026-12-19 kväll, rapportens förslag + inskick)
+
+Skriven av sessionen `kingensdator-soft-sonnet` efter tornets uppdrag «apprapport + bygg alla förslag» (start-1797685709291.txt).
+Testservern är stoppad och byggmappen C:\GamesProjects\jupiter-bygg borttagen.
+
+## Läget nu (19 dec 19:15)
+
+| Vad | Status |
+|---|---|
+| **Full 1.5 (bygge 10)** | **WAITING_FOR_REVIEW**, inskick ef9f0389-fc8a-4f0b-a5b8-9ba474e0d2f8, AFTER_APPROVAL. Butikstexten om köp rättad på 15 språk, 3 nya prestationer med. 1.4 READY_FOR_SALE med ny reklamtext |
+| **Lite 1.7 (bygge 8)** | **WAITING_FOR_REVIEW**, inskick 28449a11-a0a9-4b97-99e8-e88b072c20d0. Ett tomt utkast 11c17b04 (READY_FOR_REVIEW, utan innehåll) är kvar och ofarligt |
+| **Webben + OTA** | **0.9.2** (1a85bae): rapportens 32 förslag (p7 hoppad). 0.9.0 guide/pusselhjälp/spärr, 0.9.1 nattens signal/dela/prestationer, 0.9.2 svar i tråden/andra genomspelningen/bevistavlan |
+| Rapporten | https://kingensdator.taildec823.ts.net/rapport/jupiter-incident/ (32/32 i tornet) |
+| Animefilmerna | Sats 1/6 fortfarande **ocommittad** i `film/del` (stashades vid varje släpp och lades tillbaka) |
+| Väntar på Carls val | Statistikrapportens åtgärd 1: köpet i Lite efter första vinsten + rad i FILES. Var koden ska ligga står i svaret till App Store-läget (play()-foten ~rad 930, paywall() rad 537, renderFiles) |
+
+Prov: `tools/s1-test.mjs`, `s3-`, `s4-`, `s5-` (`[lang]`), `s6-test.mjs`, `rapport-test.mjs`, `play-test.mjs` – alla kräver `node tools/serve.mjs <port>` och `PORT=<port>` (play-test har 8941 som standard).
+
+## Föregående omgång (köp- och felmätningen)
+
 
 Skriven av sessionen `kingensdator-jazzy-pancake` efter tornets uppdrag «köp- och felmätningen» (start-1797642329939.txt).
 Fönstret stängs av kontrolltornet. Inga bakgrundsskal, vakter, loopar eller testservrar körs från sessionen.
 
-## Läget nu (kollat 12-19)
+### Läget då (kollat 12-19 förmiddag)
 
 | Vad | Status |
 |---|---|
