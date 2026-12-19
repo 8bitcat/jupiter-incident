@@ -11,6 +11,7 @@
 //   node app/tools/asc-app.mjs bygge       koppla senaste bygget i ASC till 1.0
 //   node app/tools/asc-app.mjs allt        info + version + bilder + granskning + pris (+ bygge om det finns)
 //   node app/tools/asc-app.mjs skicka      Add for Review – körs BARA när Carl sagt till
+//   node app/tools/asc-app.mjs promo       bara reklamtexten, på versionen som är ute (ingen granskning)
 //   node app/tools/asc-app.mjs nyversion --version 1.1   ny version när den förra är ute (sedan version, bilder, bygge)
 //   node app/tools/asc-app.mjs slapp       släpp en godkänd version (Pending Developer Release) – BARA när Carl sagt till
 //   node app/tools/asc-app.mjs autoslapp   versionen släpps själv när Apple godkänt den – BARA när Carl sagt till
@@ -410,6 +411,21 @@ async function autoslapp() {
   console.log(`✓ ${app.attributes.name} ${v.attributes.versionString} släpps automatiskt när den är godkänd`);
 }
 
-const K = { koll, info, version, bilder, granskning, film, forhand, forhandkoll, pris, betalpris, bygge, skicka, slapp, autoslapp, nyversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Kvar före inskick: film från iPhone (node app/tools/asc-app.mjs film <fil>) och Carls ja (skicka).'); } };
+// Reklamtexten (Promotional Text) går att byta på versionen som redan är ute, utan granskning. Byter bara den.
+async function promo() {
+  const app = await appen();
+  const vs = await alla(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`);
+  const v = vs.find((x) => (x.attributes.appStoreState || x.attributes.appVersionState) === 'READY_FOR_SALE');
+  if (!v) throw new Error('ingen version är ute (READY_FOR_SALE)');
+  const lok = await alla(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`);
+  for (const [loc, T] of Object.entries(SPRAK)) {
+    const finns = lokal(lok, loc);
+    if (!finns) { console.log(`– ${loc}: språket finns inte på ${v.attributes.versionString}`); continue; }
+    await call('PATCH', `/v1/appStoreVersionLocalizations/${finns.id}`, { data: { type: 'appStoreVersionLocalizations', id: finns.id, attributes: { promotionalText: T.promo } } });
+    console.log(`✓ ${v.attributes.versionString} ${loc}: promo (${T.promo.length})`);
+  }
+}
+
+const K = { promo, koll, info, version, bilder, granskning, film, forhand, forhandkoll, pris, betalpris, bygge, skicka, slapp, autoslapp, nyversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Kvar före inskick: film från iPhone (node app/tools/asc-app.mjs film <fil>) och Carls ja (skicka).'); } };
 if (!K[cmd]) { console.log('okänt kommando', cmd); process.exit(1); }
 await K[cmd]();
