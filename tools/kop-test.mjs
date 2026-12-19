@@ -1,6 +1,6 @@
 // Köptratten i statistiken (stats8 format 2, 19 dec 2026): spärr → köpförsök → händelserna i sändningen.
 // Låtsas vara iPhone-appen (falsk Capacitor + StoreKit) och fångar sändningarna till stats.8bitcat.io.
-// Kropparna kontrolleras här och skickas sedan till servern som provappen «prov-statistik» (riktig statistik rörs inte).
+// Kropparna kontrolleras här och skickas sedan till servern som provappen «prov-jupiter» (riktig statistik rörs inte).
 //   node tools/serve.mjs <port> &  PORT=<port> node tools/kop-test.mjs [lite|full]
 import { createRequire } from 'node:module';
 const { chromium } = createRequire('D:/GamesProjects/eldvakt/tools/_npm/')('playwright');
@@ -13,7 +13,7 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile
 const kroppar = [], server = [];
 await ctx.route('https://stats.8bitcat.io/p', async (r) => {
   const k = JSON.parse(r.request().postData() || '{}'); kroppar.push(k);
-  const res = await fetch('https://stats.8bitcat.io/p', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...k, a: 'prov-statistik' }) });
+  const res = await fetch('https://stats.8bitcat.io/p', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...k, a: 'prov-jupiter' }) });
   server.push(res.status);
   r.fulfill({ status: 200, body: 'ok' });
 });
@@ -95,6 +95,6 @@ if (LITE) {
   ok(finns('full_tryck', { plats: 'seg' }), 'full_tryck plats=seg');
 }
 ok(kroppar.length > 0 && kroppar.every((k) => k.a === (LITE ? 'jupiter-incident-lite' : 'jupiter-incident') && k.p === 'ios' && k.sn >= 1), `kropparna: app, plattform ios och sn (${kroppar.length} st)`);
-ok(server.length > 0 && server.every((s) => s >= 200 && s < 300), `servern tog emot alla som prov-statistik (${server.join(',')})`);
+ok(server.length > 0 && server.every((s) => s >= 200 && s < 300), `servern tog emot alla som prov-jupiter (${server.join(',')})`);
 ok(!errs.length, 'inga JS-fel' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await b.close();
