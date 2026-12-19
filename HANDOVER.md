@@ -1,4 +1,9 @@
-# HANDOVER – Jupiter Incident (12-17, avslutande)
+# HANDOVER – Jupiter Incident (12-17, avslutande; tillägg 12-19)
+
+> **12-19 (tornet, köpmätningen):** full 1.4 och Lite 1.6 är ute. **0.8.2 är släppt** (b4eb309) med stats8 format 2,
+> GROUND_SHIFT-rösterna och notisen groundshift.json. Steg 1 och 2 nedan är därmed **klara**. Animefilmerna (steg 3–4)
+> står kvar: film/del sats 1 är ocommittad. Nästa bygge: Stats8Brygga (stats-server README steg 4) och URL-schemat.
+
 
 Skriven av sessionen `jupiter-incident-c2` efter tornets väckning «Lite 1.6 är ute». Fönstret stängs av kontrolltornet.
 Inga bakgrundsskal, vakter eller loopar körs i sessionen. Ingen testserver är igång.
