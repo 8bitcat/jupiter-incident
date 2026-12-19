@@ -49,5 +49,5 @@ horror,straszne,strach,tajemnica,kosmos,obcy,sygnał,historia,zagadki,radio,thri
 
 **What's New** (max 4000)
 ```
-NOWY PLIK: GROUND_SHIFT.bin. Wigilia 2011, Stacja Naziemna Kestrel 4: sześć nowych segmentów z nocnej zmiany, która nie przestała nasłuchiwać Halcyon. Nowi ludzie, sześć dowodów do uchwycenia, zanim migną i znikną, ukryta szpula i dwa nowe zakończenia. Pierwszy segment jest za darmo. Nowość: osiągnięcia Game Center i ranking nocnej zmiany.
+Krótki przewodnik przy pierwszym uruchomieniu pokazuje, jak odkodować czarną skrzynkę. Utknąłeś na zagadce? Po kilku próbach pojawia się podpowiedź, a zagadkę można pominąć z przybliżonym odkodowaniem. Przycisk NEXT na końcu każdego segmentu, czytelniejsza lista plików, a pukanie teraz widać, nie tylko słychać.
 ```

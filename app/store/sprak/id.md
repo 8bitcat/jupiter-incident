@@ -12,7 +12,7 @@ Pecahkan Kode Kotak Hitam
 
 **Promotional Text** (max 170)
 ```
-Tahun 2011, livestream pertama dari Bumi tiba di Jupiter. Lalu chat mulai menjawab sebelum ada yang mengetik. Kini jadi serial animasi horor. Dekode kotak hitamnya.
+Livestream pertama dari Bumi tiba di Jupiter. Lalu chat menjawab sebelum ada yang mengetik. Mau coba dulu? Segmen-segmen pertama gratis di 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Lima belas tahun kemudian, sebuah file mulai beredar: HALCYON_FDR.bin. Perekam d
 
 Kamu bergabung dengan forum anonim para pemburu sinyal, memilih nama, lalu mulai mendekodenya, segmen demi segmen.
 
-SATU HARGA, SEMUA SUDAH TERMASUK
-Kedelapan belas segmen, semua minigame, semua file, dan kedua akhir cerita. Tanpa pembelian dalam aplikasi, tanpa langganan, tanpa iklan.
+SATU HARGA, SELURUH CERITA
+Kedelapan belas segmen, semua minigame, semua file, dan kedua akhir cerita sudah termasuk. Tanpa langganan, tanpa iklan. GROUND_SHIFT.bin, rekaman kedua dengan enam segmen tambahan, adalah pembelian dalam aplikasi opsional.
 
 SAKSIKAN PARA KRU
 Rekaman diputar sebagai serial animasi: para kru saling bicara di stream, bertengkar di ruang radio, dan berbisik sepanjang shift malam sementara sesuatu mengetuk lambung kapal. Bab-bab pertama sudah dianimasikan, dan bab berikutnya datang lewat pembaruan gratis.
@@ -56,5 +56,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-FILE BARU: GROUND_SHIFT.bin. Malam Natal 2011, Stasiun Bumi Kestrel 4: enam segmen baru dari sif malam yang terus mendengarkan Halcyon. Orang-orang baru, enam barang bukti yang harus kamu tangkap sebelum berkedip dan lenyap, satu gulungan tersembunyi, dan dua akhir cerita baru. Segmen pertama gratis. Juga baru: pencapaian Game Center dan papan peringkat sif malam.
+Panduan singkat saat pertama kali bermain menunjukkan cara mendekode kotak hitam. Buntu di sebuah teka-teki? Setelah beberapa kali mencoba, petunjuk muncul, dan kamu bisa melewatinya dengan dekode kasar. Tombol NEXT di akhir setiap segmen, daftar file yang lebih rapi, dan ketukan kini bisa dilihat, bukan hanya didengar.
 ```

@@ -12,7 +12,7 @@ Decodifica la scatola nera
 
 **Promotional Text** (max 170)
 ```
-Nel 2011 la prima diretta dalla Terra arrivò su Giove. Poi la chat rispose prima che qualcuno scrivesse. Ora è una serie horror animata. Decodifica la scatola nera.
+La prima diretta dalla Terra arrivò su Giove. Poi la chat rispose prima che qualcuno scrivesse. Vuoi provare? I primi segmenti sono gratis in 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Quindici anni dopo, in rete inizia a girare un file: HALCYON_FDR.bin. Il registr
 
 Entri in una board anonima di cacciatori di segnali, scegli un nickname e inizi a decodificarlo, segmento dopo segmento.
 
-UN SOLO PREZZO, TUTTO INCLUSO
-Tutti e diciotto i segmenti, ogni minigioco, ogni file ed entrambi i finali. Nessun acquisto in-app, nessun abbonamento, nessuna pubblicità.
+UN SOLO PREZZO, TUTTA LA STORIA
+Tutti e diciotto i segmenti, ogni minigioco, ogni file ed entrambi i finali sono inclusi. Nessun abbonamento, nessuna pubblicità. GROUND_SHIFT.bin, una seconda registrazione con altri sei segmenti, è un acquisto in-app facoltativo.
 
 GUARDA L'EQUIPAGGIO
 La registrazione scorre come una serie animata: i membri dell'equipaggio parlano tra loro in diretta, litigano nella sala radio e sussurrano durante il turno di notte mentre qualcosa bussa sullo scafo. I primi capitoli sono già animati, e altri arriveranno con aggiornamenti gratuiti.
@@ -56,5 +56,5 @@ horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquieta
 
 **What's New** (max 4000)
 ```
-NUOVO FILE: GROUND_SHIFT.bin. Vigilia di Natale 2011, Stazione di Terra Kestrel 4: sei nuovi segmenti dal turno di notte che ha continuato ad ascoltare Halcyon. Persone nuove, sei prove da cogliere prima che svaniscano in uno sfarfallio, una bobina nascosta e due nuovi finali. Il primo segmento è gratis. Novità anche: obiettivi di Game Center e una classifica del turno di notte.
+Una breve guida al primo avvio ti mostra come decodificare la scatola nera. Bloccato su un enigma? Dopo qualche tentativo arriva un indizio, e puoi saltarlo con una decodifica approssimativa. Un pulsante NEXT alla fine di ogni segmento, un elenco dei file più ordinato, e i colpi ora si vedono oltre a sentirsi.
 ```

@@ -12,7 +12,7 @@ Décodez la boîte noire
 
 **Promotional Text** (max 170)
 ```
-En 2011, le premier livestream à quitter la Terre atteignait Jupiter. Puis le chat a répondu avant qu'on écrive. Désormais en série animée. Décodez la boîte noire.
+Le premier livestream hors de la Terre a atteint Jupiter. Puis le chat a répondu avant qu'on écrive. Essayez gratis les premiers segments : 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Quinze ans plus tard, un fichier se met à circuler : HALCYON_FDR.bin. L'enregis
 
 Vous rejoignez un forum anonyme de chasseurs de signaux, choisissez un pseudo et commencez à le décoder, segment après segment.
 
-UN SEUL PRIX, TOUT EST INCLUS
-Les dix-huit segments, tous les mini-jeux, tous les fichiers et les deux fins. Aucun achat intégré, pas d'abonnement, pas de pub.
+UN SEUL PRIX, TOUTE L'HISTOIRE
+Les dix-huit segments, tous les mini-jeux, tous les fichiers et les deux fins sont inclus. Pas d'abonnement, pas de pub. GROUND_SHIFT.bin, un second enregistrement avec six segments de plus, est un achat intégré facultatif.
 
 REGARDEZ L'ÉQUIPAGE
 L'enregistrement se déroule comme une série animée : l'équipage se parle en live, se dispute dans la salle radio et chuchote pendant le quart de nuit, tandis que quelque chose frappe contre la coque. Les premiers chapitres sont déjà animés, et d'autres arrivent avec des mises à jour gratuites.
@@ -56,5 +56,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-NOUVEAU FICHIER : GROUND_SHIFT.bin. Réveillon de Noël 2011, station au sol Kestrel 4 : six nouveaux segments de l'équipe de nuit qui n'a jamais cessé d'écouter Halcyon. De nouveaux visages, six preuves à saisir avant qu'elles ne s'effacent dans un grésillement, une bobine cachée et deux nouvelles fins. Le premier segment est gratuit. Nouveau aussi : des succès Game Center et un classement de l'équipe de nuit.
+Un court guide au premier lancement vous montre comment décoder la boîte noire. Bloqué sur une énigme ? Un indice apparaît après quelques essais, et vous pouvez la passer avec un décodage approximatif. Un bouton NEXT à la fin de chaque segment, une liste de fichiers plus claire, et les coups se voient désormais autant qu'ils s'entendent.
 ```

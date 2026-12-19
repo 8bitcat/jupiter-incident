@@ -49,5 +49,5 @@ gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,g
 
 **What's New** (max 4000)
 ```
-NY FIL: GROUND_SHIFT.bin. Juleaften 2011, Kestrel Jordstation 4: seks nye segmenter fra nattevagten, der blev ved med at lytte til Halcyon. Nye mennesker, seks beviser, du skal nå at fange, før de flimrer væk, en skjult spole og to nye slutninger. Det første segment er gratis. Også nyt: Game Center-præstationer og en rangliste for nattevagten.
+En kort guide første gang viser dig, hvordan du afkoder den sorte boks. Sidder du fast i et puslespil? Efter nogle forsøg kommer et tip, og du kan springe over med en grov afkodning. En NEXT-knap i slutningen af hvert segment, en mere overskuelig filliste, og bankelydene kan nu ses lige så tydeligt, som de høres.
 ```

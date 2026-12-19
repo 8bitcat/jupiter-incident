@@ -14,7 +14,7 @@ Decodifique a caixa-preta
 
 **Promotional Text** (max 170)
 ```
-Em 2011, a primeira live a sair da Terra chegou a Júpiter. Então o chat respondeu antes de alguém digitar. Agora é série animada de terror. Decodifique a caixa-preta.
+A primeira live a sair da Terra chegou a Júpiter. Então o chat respondeu antes de alguém digitar. Teste grátis os primeiros segmentos no 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -25,8 +25,8 @@ Quinze anos depois, um arquivo começa a circular: HALCYON_FDR.bin. O gravador d
 
 Você entra num fórum anônimo de caçadores de sinais, escolhe um nick e começa a decodificar o arquivo, segmento por segmento.
 
-UM PREÇO, TUDO INCLUÍDO
-Os dezoito segmentos, todos os minigames, todos os arquivos e os dois finais. Sem compras no app, sem assinatura, sem anúncios.
+UM PREÇO, A HISTÓRIA INTEIRA
+Os dezoito segmentos, todos os minigames, todos os arquivos e os dois finais estão incluídos. Sem assinatura, sem anúncios. GROUND_SHIFT.bin, uma segunda gravação com mais seis segmentos, é uma compra opcional no app.
 
 VEJA A TRIPULAÇÃO
 A gravação vira uma série animada: a tripulação conversa entre si na live, discute na sala de rádio e sussurra durante o turno da noite enquanto algo bate no casco. Os primeiros capítulos já estão animados, e outros chegam em atualizações gratuitas.
@@ -58,5 +58,5 @@ terror,medo,mistério,espaço,alien,sinal,história,enigma,quebra-cabeça,rádio
 
 **What's New** (max 4000)
 ```
-NOVO ARQUIVO: GROUND_SHIFT.bin. Véspera de Natal de 2011, Estação Terrestre 4 da Kestrel: seis segmentos novos do turno da noite que continuou ouvindo a Halcyon. Gente nova, seis evidências para pegar antes que pisquem e sumam, um rolo escondido e dois finais novos. O primeiro segmento é grátis. Também novo: conquistas do Game Center e uma classificação do turno da noite.
+Um guia curto na primeira vez mostra como decodificar a caixa-preta. Travou em um enigma? Depois de algumas tentativas aparece uma dica, e dá para pular com uma decodificação aproximada. Um botão NEXT no fim de cada segmento, uma lista de arquivos mais clara, e as batidas agora aparecem na tela além de serem ouvidas.
 ```

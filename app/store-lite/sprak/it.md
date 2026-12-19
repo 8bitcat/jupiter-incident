@@ -49,5 +49,5 @@ horror,paura,mistero,spazio,alieni,segnale,storia,enigmi,radio,thriller,inquieta
 
 **What's New** (max 4000)
 ```
-NUOVO FILE: GROUND_SHIFT.bin. Vigilia di Natale 2011, Stazione di Terra Kestrel 4: sei nuovi segmenti dal turno di notte che ha continuato ad ascoltare Halcyon. Persone nuove, sei prove da cogliere prima che svaniscano in uno sfarfallio, una bobina nascosta e due nuovi finali. Il primo segmento è gratis. Novità anche: obiettivi di Game Center e una classifica del turno di notte.
+Una breve guida al primo avvio ti mostra come decodificare la scatola nera. Bloccato su un enigma? Dopo qualche tentativo arriva un indizio, e puoi saltarlo con una decodifica approssimativa. Un pulsante NEXT alla fine di ogni segmento, un elenco dei file più ordinato, e i colpi ora si vedono oltre a sentirsi.
 ```

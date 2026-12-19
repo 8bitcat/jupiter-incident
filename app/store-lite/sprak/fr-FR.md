@@ -49,5 +49,5 @@ horreur,peur,flippant,found footage,mystère,espace,alien,signal,histoire,énigm
 
 **What's New** (max 4000)
 ```
-NOUVEAU FICHIER : GROUND_SHIFT.bin. Réveillon de Noël 2011, station au sol Kestrel 4 : six nouveaux segments de l'équipe de nuit qui n'a jamais cessé d'écouter Halcyon. De nouveaux visages, six preuves à saisir avant qu'elles ne s'effacent dans un grésillement, une bobine cachée et deux nouvelles fins. Le premier segment est gratuit. Nouveau aussi : des succès Game Center et un classement de l'équipe de nuit.
+Un court guide au premier lancement vous montre comment décoder la boîte noire. Bloqué sur une énigme ? Un indice apparaît après quelques essais, et vous pouvez la passer avec un décodage approximatif. Un bouton NEXT à la fin de chaque segment, une liste de fichiers plus claire, et les coups se voient désormais autant qu'ils s'entendent.
 ```

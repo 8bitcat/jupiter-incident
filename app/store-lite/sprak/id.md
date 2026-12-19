@@ -49,5 +49,5 @@ horor,seram,menyeramkan,misteri,antariksa,alien,sinyal,cerita,teka-teki,radio,th
 
 **What's New** (max 4000)
 ```
-FILE BARU: GROUND_SHIFT.bin. Malam Natal 2011, Stasiun Bumi Kestrel 4: enam segmen baru dari sif malam yang terus mendengarkan Halcyon. Orang-orang baru, enam barang bukti yang harus kamu tangkap sebelum berkedip dan lenyap, satu gulungan tersembunyi, dan dua akhir cerita baru. Segmen pertama gratis. Juga baru: pencapaian Game Center dan papan peringkat sif malam.
+Panduan singkat saat pertama kali bermain menunjukkan cara mendekode kotak hitam. Buntu di sebuah teka-teki? Setelah beberapa kali mencoba, petunjuk muncul, dan kamu bisa melewatinya dengan dekode kasar. Tombol NEXT di akhir setiap segmen, daftar file yang lebih rapi, dan ketukan kini bisa dilihat, bukan hanya didengar.
 ```

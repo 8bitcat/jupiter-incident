@@ -12,7 +12,7 @@ Afkod den sorte boks
 
 **Promotional Text** (max 170)
 ```
-I 2011 nåede den første livestream fra Jorden frem til Jupiter. Så begyndte chatten at svare, før nogen havde skrevet. Nu som animeret gyserserie. Afkod den sorte boks.
+Den første livestream fra Jorden nåede Jupiter. Så svarede chatten, før nogen skrev. Vil du prøve først? De første segmenter er gratis i 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Femten år senere begynder en fil at gå rundt: HALCYON_FDR.bin. Flyverekorderen
 
 Du melder dig ind på et anonymt forum for signaljægere, vælger et brugernavn og begynder at afkode den, segment for segment.
 
-ÉN PRIS, ALT ER MED
-Alle atten segmenter, alle minispil, alle filer og begge slutninger. Ingen køb i appen, intet abonnement, ingen reklamer.
+ÉN PRIS, HELE HISTORIEN
+Alle atten segmenter, alle minispil, alle filer og begge slutninger er med. Intet abonnement, ingen reklamer. GROUND_SHIFT.bin, en anden optagelse med seks segmenter mere, er et valgfrit køb i appen.
 
 SE BESÆTNINGEN
 Optagelsen afspilles som en animeret serie: besætningen taler med hinanden på streamen, skændes i radiorummet og hvisker sig gennem nattevagten, mens noget banker på skroget. De første kapitler er animeret nu, og flere kommer med gratis opdateringer.
@@ -56,5 +56,5 @@ gyser,uhyggelig,skræk,found footage,mysterie,rummet,rumvæsen,signal,historie,g
 
 **What's New** (max 4000)
 ```
-NY FIL: GROUND_SHIFT.bin. Juleaften 2011, Kestrel Jordstation 4: seks nye segmenter fra nattevagten, der blev ved med at lytte til Halcyon. Nye mennesker, seks beviser, du skal nå at fange, før de flimrer væk, en skjult spole og to nye slutninger. Det første segment er gratis. Også nyt: Game Center-præstationer og en rangliste for nattevagten.
+En kort guide første gang viser dig, hvordan du afkoder den sorte boks. Sidder du fast i et puslespil? Efter nogle forsøg kommer et tip, og du kan springe over med en grov afkodning. En NEXT-knap i slutningen af hvert segment, en mere overskuelig filliste, og bankelydene kan nu ses lige så tydeligt, som de høres.
 ```

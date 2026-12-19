@@ -12,7 +12,7 @@ Giải Mã Hộp Đen Sao Mộc
 
 **Promotional Text** (max 170)
 ```
-Năm 2011, buổi livestream đầu tiên rời Trái Đất đã tới Sao Mộc. Rồi khung chat trả lời trước khi có ai kịp gõ. Giờ là series hoạt hình kinh dị. Hãy giải mã hộp đen.
+Buổi livestream đầu tiên rời Trái Đất đã tới Sao Mộc. Rồi chat trả lời trước khi ai kịp gõ. Muốn thử trước? Các đoạn đầu được miễn phí trong 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Mười lăm năm sau, một tệp bắt đầu lan truyền trên mạng: HALCY
 
 Bạn tham gia một diễn đàn ẩn danh của những người săn tín hiệu, chọn một biệt danh và bắt đầu giải mã, từng đoạn một.
 
-MỘT GIÁ, TRỌN BỘ
-Đủ mười tám đoạn, mọi minigame, mọi tệp và cả hai kết thúc. Không mua trong ứng dụng, không thuê bao, không quảng cáo.
+MỘT GIÁ, TRỌN CÂU CHUYỆN
+Đã gồm đủ mười tám đoạn, mọi minigame, mọi tệp và cả hai kết thúc. Không thuê bao, không quảng cáo. GROUND_SHIFT.bin, bản ghi thứ hai với thêm sáu đoạn, là giao dịch mua trong ứng dụng không bắt buộc.
 
 XEM PHI HÀNH ĐOÀN
 Bản ghi được trình chiếu như một series hoạt hình: phi hành đoàn trò chuyện với nhau trên stream, cãi vã trong phòng radio và thì thầm suốt ca đêm trong khi có thứ gì đó gõ vào thân tàu. Những chương đầu đã có hoạt hình, và các chương tiếp theo sẽ đến qua các bản cập nhật miễn phí.
@@ -56,5 +56,5 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-TỆP MỚI: GROUND_SHIFT.bin. Đêm Giáng sinh 2011, Trạm Mặt Đất Kestrel 4: sáu đoạn mới từ ca đêm vẫn tiếp tục lắng nghe Halcyon. Những con người mới, sáu bằng chứng phải bắt kịp trước khi chúng chớp tắt, một cuộn phim bị giấu và hai kết thúc mới. Đoạn đầu tiên miễn phí. Cũng mới: thành tích Game Center và bảng xếp hạng ca đêm.
+Hướng dẫn ngắn ở lần mở đầu tiên chỉ cho bạn cách giải mã hộp đen. Bị kẹt ở một câu đố? Sau vài lần thử sẽ có gợi ý, và bạn có thể bỏ qua bằng một bản giải mã thô. Nút NEXT ở cuối mỗi đoạn, danh sách tệp gọn gàng hơn, và tiếng gõ giờ đây vừa nghe được vừa nhìn thấy được.
 ```

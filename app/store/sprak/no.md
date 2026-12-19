@@ -12,7 +12,7 @@ Knekk den svarte boksen
 
 **Promotional Text** (max 170)
 ```
-I 2011 nådde den første livestreamen fra jorda fram til Jupiter. Så begynte chatten å svare før noen hadde skrevet. Nå som animert skrekkserie. Knekk den svarte boksen.
+Den første livestreamen fra jorda nådde Jupiter. Så svarte chatten før noen skrev. Vil du prøve først? De første segmentene er gratis i 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Femten år senere begynner en fil å gå rundt på nettet: HALCYON_FDR.bin. Ferd
 
 Du blir med i et anonymt forum for signaljegere, velger et kallenavn og begynner å dekode den, segment for segment.
 
-ÉN PRIS, ALT ER MED
-Alle atten segmentene, alle minispillene, alle filene og begge sluttene. Ingen kjøp i appen, ingen abonnement, ingen reklame.
+ÉN PRIS, HELE HISTORIEN
+Alle atten segmentene, alle minispillene, alle filene og begge sluttene er med. Ingen abonnement, ingen reklame. GROUND_SHIFT.bin, et andre opptak med seks segmenter til, er et valgfritt kjøp i appen.
 
 SE MANNSKAPET
 Opptaket spilles av som en animert serie: mannskapet snakker med hverandre på streamen, krangler i radiorommet og hvisker seg gjennom nattskiftet mens noe banker på skroget. De første kapitlene er animert nå, og flere kommer med gratis oppdateringer.
@@ -56,5 +56,5 @@ skrekk,skummelt,grøsser,found footage,mysterium,verdensrommet,romvesen,signal,p
 
 **What's New** (max 4000)
 ```
-NY FIL: GROUND_SHIFT.bin. Julaften 2011, Kestrel bakkestasjon 4: seks nye segmenter fra nattskiftet som fortsatte å lytte til Halcyon. Nye folk, seks bevis du må fange før de flimrer bort, en skjult spole og to nye slutter. Det første segmentet er gratis. Også nytt: Game Center-prestasjoner og en toppliste for nattskiftet.
+En kort guide første gang viser deg hvordan du knekker den svarte boksen. Står du fast i et puslespill? Etter noen forsøk kommer et hint, og du kan hoppe over med en grov dekoding. En NEXT-knapp på slutten av hvert segment, en ryddigere filliste, og bankingen kan nå ses like tydelig som den høres.
 ```

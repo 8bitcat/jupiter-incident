@@ -14,7 +14,7 @@ Decodifica la caja negra
 
 **Promotional Text** (max 170)
 ```
-En 2011, el primer stream fuera de la Tierra llegó a Júpiter. El chat respondió antes de que nadie escribiera. Ahora, serie animada de terror. Decodifica la caja negra.
+El primer stream fuera de la Tierra llegó a Júpiter. El chat respondió antes de que nadie escribiera. Prueba gratis los primeros segmentos en 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -25,8 +25,8 @@ Quince años después empieza a circular un archivo: HALCYON_FDR.bin. El registr
 
 Te unes a un foro anónimo de cazadores de señales, eliges un alias y empiezas a decodificarlo, segmento a segmento.
 
-UN PRECIO, TODO INCLUIDO
-Los dieciocho segmentos, todos los minijuegos, todos los archivos y los dos finales. Sin compras dentro de la app, sin suscripción, sin anuncios.
+UN PRECIO, TODA LA HISTORIA
+Incluye los dieciocho segmentos, todos los minijuegos, todos los archivos y los dos finales. Sin suscripción, sin anuncios. GROUND_SHIFT.bin, una segunda grabación con seis segmentos más, es una compra opcional dentro de la app.
 
 MIRA A LA TRIPULACIÓN
 La grabación se reproduce como una serie animada: la tripulación habla entre sí en el stream, discute en la sala de radio y susurra durante el turno de noche mientras algo golpea el casco. Los primeros capítulos ya están animados y llegarán más con actualizaciones gratuitas.
@@ -58,5 +58,5 @@ terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspens
 
 **What's New** (max 4000)
 ```
-NUEVO ARCHIVO: GROUND_SHIFT.bin. Nochebuena de 2011, Estación Terrena 4 de Kestrel: seis segmentos nuevos del turno de noche que siguió escuchando a Halcyon. Gente nueva, seis evidencias que debes captar antes de que parpadeen y desaparezcan, una cinta oculta y dos finales nuevos. El primer segmento es gratis. Además: logros de Game Center y una clasificación del turno de noche.
+Una guía breve al empezar te enseña a decodificar la caja negra. ¿Te atascas en un acertijo? Tras unos intentos aparece una pista, y puedes saltarlo con una decodificación aproximada. Un botón NEXT al final de cada segmento, una lista de archivos más clara, y los golpes ahora se ven además de oírse.
 ```

@@ -49,5 +49,5 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-NEUE DATEI: GROUND_SHIFT.bin. Heiligabend 2011, Kestrel Bodenstation 4: sechs neue Segmente aus der Nachtschicht, die nicht aufhörte, Halcyon zuzuhören. Neue Leute, sechs Beweisstücke, die du erwischen musst, bevor sie wegflackern, ein verstecktes Band und zwei neue Enden. Das erste Segment ist kostenlos. Außerdem neu: Game-Center-Erfolge und eine Bestenliste für die Nachtschicht.
+Eine kurze Anleitung beim ersten Start zeigt dir, wie du die Blackbox entschlüsselst. Hängst du bei einem Rätsel fest? Nach ein paar Versuchen kommt ein Hinweis, und du kannst es mit einer groben Entschlüsselung überspringen. Ein NEXT-Knopf am Ende jedes Segments, eine aufgeräumte Dateiliste, und das Klopfen ist jetzt auch zu sehen, nicht nur zu hören.
 ```

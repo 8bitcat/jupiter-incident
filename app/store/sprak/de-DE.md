@@ -12,7 +12,7 @@ Entschlüssle die Blackbox
 
 **Promotional Text** (max 170)
 ```
-2011 erreichte der erste Livestream von der Erde den Jupiter. Dann antwortete der Chat, bevor jemand schrieb. Jetzt als animierte Horrorserie. Entschlüssle die Blackbox.
+Der erste Livestream der Erde erreichte Jupiter. Dann antwortete der Chat, bevor jemand schrieb. Teste die ersten Segmente gratis in 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Fünfzehn Jahre später taucht im Netz eine Datei auf: HALCYON_FDR.bin. Der Flug
 
 Du trittst einem anonymen Board von Signaljägern bei, wählst einen Namen und beginnst, die Datei zu entschlüsseln – Segment für Segment.
 
-EIN PREIS, ALLES DRIN
-Alle achtzehn Segmente, alle Minispiele, alle Dateien und beide Enden. Keine In-App-Käufe, kein Abo, keine Werbung.
+EIN PREIS, DIE GANZE GESCHICHTE
+Alle achtzehn Segmente, alle Minispiele, alle Dateien und beide Enden sind enthalten. Kein Abo, keine Werbung. GROUND_SHIFT.bin, eine zweite Aufnahme mit sechs weiteren Segmenten, ist ein optionaler In-App-Kauf.
 
 ERLEBE DIE CREW
 Die Aufnahme läuft als Animationsserie: Die Crew redet im Stream miteinander, streitet im Funkraum und flüstert sich durch die Nachtschicht, während etwas an die Hülle klopft. Die ersten Kapitel sind schon animiert, weitere kommen mit kostenlosen Updates.
@@ -56,5 +56,5 @@ horror,gruselig,grusel,found footage,mystery,weltraum,alien,signal,story,rätsel
 
 **What's New** (max 4000)
 ```
-NEUE DATEI: GROUND_SHIFT.bin. Heiligabend 2011, Kestrel Bodenstation 4: sechs neue Segmente aus der Nachtschicht, die nicht aufhörte, Halcyon zuzuhören. Neue Leute, sechs Beweisstücke, die du erwischen musst, bevor sie wegflackern, ein verstecktes Band und zwei neue Enden. Das erste Segment ist kostenlos. Außerdem neu: Game-Center-Erfolge und eine Bestenliste für die Nachtschicht.
+Eine kurze Anleitung beim ersten Start zeigt dir, wie du die Blackbox entschlüsselst. Hängst du bei einem Rätsel fest? Nach ein paar Versuchen kommt ein Hinweis, und du kannst es mit einer groben Entschlüsselung überspringen. Ein NEXT-Knopf am Ende jedes Segments, eine aufgeräumte Dateiliste, und das Klopfen ist jetzt auch zu sehen, nicht nur zu hören.
 ```

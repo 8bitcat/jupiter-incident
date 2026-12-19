@@ -49,5 +49,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-NIEUW BESTAND: GROUND_SHIFT.bin. Kerstavond 2011, Kestrel Grondstation 4: zes nieuwe segmenten van de nachtdienst die naar de Halcyon bleef luisteren. Nieuwe mensen, zes bewijsstukken die je moet vangen voordat ze wegflikkeren, een verborgen spoel en twee nieuwe eindes. Het eerste segment is gratis. Ook nieuw: Game Center-prestaties en een ranglijst voor de nachtdienst.
+Een korte handleiding bij de eerste start laat zien hoe je de zwarte doos decodeert. Vast bij een puzzel? Na een paar pogingen verschijnt een hint, en je kunt hem overslaan met een ruwe decodering. Een NEXT-knop aan het eind van elk segment, een overzichtelijkere bestandslijst, en het kloppen is nu ook te zien, niet alleen te horen.
 ```

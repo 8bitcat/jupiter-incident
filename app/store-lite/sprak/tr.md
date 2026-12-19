@@ -49,5 +49,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-YENİ DOSYA: GROUND_SHIFT.bin. 2011 Noel arifesi, Kestrel Yer İstasyonu 4: Halcyon'u dinlemeyi sürdüren gece vardiyasından altı yeni segment. Yeni insanlar, titreyip kaybolmadan yakalaman gereken altı kanıt, gizli bir makara ve iki yeni son. İlk segment ücretsiz. Ayrıca yeni: Game Center başarıları ve gece vardiyası liderlik tablosu.
+İlk açılışta kısa bir rehber kara kutunun nasıl çözüleceğini gösteriyor. Bir bulmacada mı takıldın? Birkaç denemeden sonra bir ipucu çıkıyor ve kaba bir çözümle bulmacayı geçebiliyorsun. Her segmentin sonunda bir NEXT düğmesi, daha düzenli bir dosya listesi ve artık vuruşlar duyulduğu kadar görülüyor da.
 ```

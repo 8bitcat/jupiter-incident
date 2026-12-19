@@ -12,7 +12,7 @@ Avkoda svarta lådan
 
 **Promotional Text** (max 170)
 ```
-2011 nådde den första livestreamen från jorden fram till Jupiter. Sedan började chatten svara innan någon skrivit. Nu som animerad skräckserie. Avkoda svarta lådan.
+Den första livestreamen från jorden nådde Jupiter. Sedan svarade chatten innan någon skrev. Prova först: de första segmenten är gratis i 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Femton år senare börjar en fil gå runt på nätet: HALCYON_FDR.bin. Färdregi
 
 Du går med i ett anonymt forum för signaljägare, väljer ett alias och börjar avkoda den, segment för segment.
 
-ETT PRIS, ALLT INGÅR
-Alla arton segment, alla minispel, alla filer och båda sluten. Inga köp i appen, ingen prenumeration, ingen reklam.
+ETT PRIS, HELA BERÄTTELSEN
+Alla arton segment, alla minispel, alla filer och båda sluten ingår. Ingen prenumeration, ingen reklam. GROUND_SHIFT.bin, en andra inspelning med sex segment till, är ett valfritt köp i appen.
 
 SE BESÄTTNINGEN
 Inspelningen spelas upp som en animerad serie: besättningen pratar med varandra i streamen, grälar i radiorummet och viskar sig igenom nattpasset medan något knackar på skrovet. De första kapitlen är animerade nu, och fler kommer med gratis uppdateringar.
@@ -56,5 +56,5 @@ skräck,läskigt,rysare,found footage,mysterium,rymden,utomjording,signal,berät
 
 **What's New** (max 4000)
 ```
-NY FIL: GROUND_SHIFT.bin. Julafton 2011, Kestrel Markstation 4: sex nya segment från nattskiftet som fortsatte att lyssna på Halcyon. Nya människor, sex bevis att fånga innan de flimrar bort, en dold rulle och två nya slut. Det första segmentet är gratis. Också nytt: Game Center-prestationer och en topplista för nattskiftet.
+En kort guide första gången visar hur du avkodar svarta lådan. Fastnat i ett pussel? Efter några försök kommer en ledtråd, och du kan hoppa över det med en grov avkodning. En NEXT-knapp i slutet av varje segment, en snyggare fillista, och knackningarna syns nu lika tydligt som de hörs.
 ```

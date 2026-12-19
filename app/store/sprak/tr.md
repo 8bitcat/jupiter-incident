@@ -12,7 +12,7 @@ Kara Kutuyu Çöz
 
 **Promotional Text** (max 170)
 ```
-2011'de Dünya'dan ayrılan ilk canlı yayın Jüpiter'e ulaştı. Sonra chat, kimse yazmadan cevap vermeye başladı. Artık animasyonlu bir korku dizisi. Kara kutuyu çöz.
+Dünya'dan çıkan ilk canlı yayın Jüpiter'e ulaştı. Sonra sohbet, kimse yazmadan cevap verdi. Önce dene: ilk segmentler 2011 Jupiter Incident Lite'ta ücretsiz.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ On beş yıl sonra bir dosya elden ele dolaşmaya başlar: HALCYON_FDR.bin. Uçu
 
 Sinyal avcılarının toplandığı anonim bir foruma katılıyor, bir rumuz seçiyor ve dosyayı segment segment çözmeye başlıyorsun.
 
-TEK FİYAT, HER ŞEY DAHİL
-On sekiz segmentin tamamı, tüm mini oyunlar, tüm dosyalar ve iki son. Uygulama içi satın alma yok, abonelik yok, reklam yok.
+TEK FİYAT, TÜM HİKÂYE
+On sekiz segmentin tamamı, tüm mini oyunlar, tüm dosyalar ve iki son dahildir. Abonelik yok, reklam yok. GROUND_SHIFT.bin, altı segment daha içeren ikinci bir kayıt, isteğe bağlı bir uygulama içi satın alımdır.
 
 EKİBİ İZLE
 Kayıt, animasyonlu bir dizi olarak oynatılıyor: ekip yayında birbiriyle konuşuyor, telsiz odasında tartışıyor ve bir şey gövdeye vururken gece vardiyası boyunca fısıldaşıyor. İlk bölümler şimdiden animasyonlu, yenileri ücretsiz güncellemelerle geliyor.
@@ -56,5 +56,5 @@ korku,gerilim,ürkütücü,found footage,gizem,uzay,uzaylı,sinyal,hikaye,bulmac
 
 **What's New** (max 4000)
 ```
-YENİ DOSYA: GROUND_SHIFT.bin. 2011 Noel arifesi, Kestrel Yer İstasyonu 4: Halcyon'u dinlemeyi sürdüren gece vardiyasından altı yeni segment. Yeni insanlar, titreyip kaybolmadan yakalaman gereken altı kanıt, gizli bir makara ve iki yeni son. İlk segment ücretsiz. Ayrıca yeni: Game Center başarıları ve gece vardiyası liderlik tablosu.
+İlk açılışta kısa bir rehber kara kutunun nasıl çözüleceğini gösteriyor. Bir bulmacada mı takıldın? Birkaç denemeden sonra bir ipucu çıkıyor ve kaba bir çözümle bulmacayı geçebiliyorsun. Her segmentin sonunda bir NEXT düğmesi, daha düzenli bir dosya listesi ve artık vuruşlar duyulduğu kadar görülüyor da.
 ```

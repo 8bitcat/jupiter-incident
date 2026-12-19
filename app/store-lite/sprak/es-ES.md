@@ -49,5 +49,5 @@ terror,miedo,misterio,espacio,alien,señal,historia,puzle,acertijo,radio,suspens
 
 **What's New** (max 4000)
 ```
-NUEVO ARCHIVO: GROUND_SHIFT.bin. Nochebuena de 2011, Estación Terrena 4 de Kestrel: seis segmentos nuevos del turno de noche que siguió escuchando a Halcyon. Gente nueva, seis evidencias que debes captar antes de que parpadeen y desaparezcan, una cinta oculta y dos finales nuevos. El primer segmento es gratis. Además: logros de Game Center y una clasificación del turno de noche.
+Una guía breve al empezar te enseña a decodificar la caja negra. ¿Te atascas en un acertijo? Tras unos intentos aparece una pista, y puedes saltarlo con una decodificación aproximada. Un botón NEXT al final de cada segmento, una lista de archivos más clara, y los golpes ahora se ven además de oírse.
 ```

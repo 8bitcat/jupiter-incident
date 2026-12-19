@@ -12,7 +12,7 @@ Decodeer de zwarte doos
 
 **Promotional Text** (max 170)
 ```
-In 2011 bereikte de eerste livestream vanaf de aarde Jupiter. Toen antwoordde de chat voordat iemand iets typte. Nu als geanimeerde horrorserie. Decodeer de zwarte doos.
+De eerste livestream vanaf de aarde bereikte Jupiter. Toen antwoordde de chat voordat iemand typte. Probeer de eerste segmenten gratis in 2011 Jupiter Incident Lite.
 ```
 
 **Description** (max 4,000)
@@ -23,8 +23,8 @@ Vijftien jaar later duikt er een bestand op: HALCYON_FDR.bin. De vluchtrecorder.
 
 Je sluit je aan bij een anoniem forum van signaaljagers, kiest een naam en begint het te decoderen, segment voor segment.
 
-ÉÉN PRIJS, ALLES INBEGREPEN
-Alle achttien segmenten, elke minigame, elk bestand en beide eindes. Geen in-app-aankopen, geen abonnement, geen advertenties.
+ÉÉN PRIJS, HET HELE VERHAAL
+Alle achttien segmenten, elke minigame, elk bestand en beide eindes zijn inbegrepen. Geen abonnement, geen advertenties. GROUND_SHIFT.bin, een tweede opname met nog zes segmenten, is een optionele in-app-aankoop.
 
 ZIE DE BEMANNING
 De opname wordt afgespeeld als animatieserie: de bemanning praat met elkaar op de stream, maakt ruzie in de radiokamer en fluistert de nachtdienst door terwijl er iets op de romp klopt. De eerste hoofdstukken zijn nu geanimeerd, en er komen er meer met gratis updates.
@@ -56,5 +56,5 @@ horror,eng,griezelig,found footage,mysterie,ruimte,alien,signaal,verhaal,puzzel,
 
 **What's New** (max 4000)
 ```
-NIEUW BESTAND: GROUND_SHIFT.bin. Kerstavond 2011, Kestrel Grondstation 4: zes nieuwe segmenten van de nachtdienst die naar de Halcyon bleef luisteren. Nieuwe mensen, zes bewijsstukken die je moet vangen voordat ze wegflikkeren, een verborgen spoel en twee nieuwe eindes. Het eerste segment is gratis. Ook nieuw: Game Center-prestaties en een ranglijst voor de nachtdienst.
+Een korte handleiding bij de eerste start laat zien hoe je de zwarte doos decodeert. Vast bij een puzzel? Na een paar pogingen verschijnt een hint, en je kunt hem overslaan met een ruwe decodering. Een NEXT-knop aan het eind van elk segment, een overzichtelijkere bestandslijst, en het kloppen is nu ook te zien, niet alleen te horen.
 ```

@@ -49,5 +49,5 @@ kinh dị,rùng rợn,ma,bí ẩn,vũ trụ,không gian,ngoài hành tinh,tín h
 
 **What's New** (max 4000)
 ```
-TỆP MỚI: GROUND_SHIFT.bin. Đêm Giáng sinh 2011, Trạm Mặt Đất Kestrel 4: sáu đoạn mới từ ca đêm vẫn tiếp tục lắng nghe Halcyon. Những con người mới, sáu bằng chứng phải bắt kịp trước khi chúng chớp tắt, một cuộn phim bị giấu và hai kết thúc mới. Đoạn đầu tiên miễn phí. Cũng mới: thành tích Game Center và bảng xếp hạng ca đêm.
+Hướng dẫn ngắn ở lần mở đầu tiên chỉ cho bạn cách giải mã hộp đen. Bị kẹt ở một câu đố? Sau vài lần thử sẽ có gợi ý, và bạn có thể bỏ qua bằng một bản giải mã thô. Nút NEXT ở cuối mỗi đoạn, danh sách tệp gọn gàng hơn, và tiếng gõ giờ đây vừa nghe được vừa nhìn thấy được.
 ```
