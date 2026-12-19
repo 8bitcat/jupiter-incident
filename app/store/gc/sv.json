@@ -44,6 +44,21 @@
       "name": "Beviskedjan",
       "before": "Fånga alla sex bevis på Ground Station 4.",
       "after": "Du fångade alla sex bevis."
+    },
+    "decode.first": {
+      "name": "Första avkodningen",
+      "before": "Avkoda ditt första segment av svarta lådan.",
+      "after": "Du låste bärvågen och avkodade ditt första segment."
+    },
+    "docs.first": {
+      "name": "Pappersspåret",
+      "before": "Läs alla dokument från de tre första segmenten.",
+      "after": "Du läste alla dokument från de tre första segmenten."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "En dold prestation.",
+      "after": "Du såg klockan stanna. Du tittade upp."
     }
   },
   "leaderboards": {

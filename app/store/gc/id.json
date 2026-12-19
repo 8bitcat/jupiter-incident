@@ -44,6 +44,21 @@
       "name": "Rantai Barang Bukti",
       "before": "Tangkap keenam barang bukti di Ground Station 4.",
       "after": "Kamu menangkap keenam barang bukti."
+    },
+    "decode.first": {
+      "name": "Dekode Pertama",
+      "before": "Dekode segmen pertamamu dari kotak hitam.",
+      "after": "Kamu mengunci gelombang pembawa dan mendekode segmen pertamamu."
+    },
+    "docs.first": {
+      "name": "Jejak Kertas",
+      "before": "Baca semua dokumen dari tiga segmen pertama.",
+      "after": "Kamu membaca semua dokumen dari tiga segmen pertama."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Pencapaian tersembunyi.",
+      "after": "Kamu melihat jam berhenti. Kamu mendongak."
     }
   },
   "leaderboards": {

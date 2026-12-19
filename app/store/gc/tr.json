@@ -44,6 +44,21 @@
       "name": "Kanıt Zinciri",
       "before": "Ground Station 4'teki altı kanıtın tamamını yakala.",
       "after": "Altı kanıtın tamamını yakaladın."
+    },
+    "decode.first": {
+      "name": "İlk Çözüm",
+      "before": "Kara kutunun ilk segmentini çöz.",
+      "after": "Taşıyıcı dalgayı kilitledin ve ilk segmentini çözdün."
+    },
+    "docs.first": {
+      "name": "Kâğıt İzi",
+      "before": "İlk üç segmentteki tüm belgeleri oku.",
+      "after": "İlk üç segmentteki tüm belgeleri okudun."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Gizli bir başarım.",
+      "after": "Saatin durduğunu gördün. Başını kaldırdın."
     }
   },
   "leaderboards": {

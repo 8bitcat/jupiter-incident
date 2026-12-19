@@ -44,6 +44,21 @@
       "name": "Chaîne de preuves",
       "before": "Capturez les six preuves de Ground Station 4.",
       "after": "Vous avez capturé les six preuves."
+    },
+    "decode.first": {
+      "name": "Premier décodage",
+      "before": "Décodez votre premier segment de la boîte noire.",
+      "after": "Vous avez verrouillé la porteuse et décodé votre premier segment."
+    },
+    "docs.first": {
+      "name": "La piste papier",
+      "before": "Lisez tous les documents des trois premiers segments.",
+      "after": "Vous avez lu tous les documents des trois premiers segments."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Un succès caché.",
+      "after": "Vous avez vu l'horloge s'arrêter. Vous avez levé les yeux."
     }
   },
   "leaderboards": {

@@ -44,6 +44,21 @@
       "name": "Chuỗi bằng chứng",
       "before": "Bắt đủ 6 bằng chứng ở Ground Station 4.",
       "after": "Bạn đã bắt đủ 6 bằng chứng."
+    },
+    "decode.first": {
+      "name": "Giải mã đầu tiên",
+      "before": "Giải mã đoạn đầu tiên của hộp đen.",
+      "after": "Bạn đã khóa sóng mang và giải mã đoạn đầu tiên."
+    },
+    "docs.first": {
+      "name": "Dấu vết giấy tờ",
+      "before": "Đọc mọi tài liệu từ ba đoạn đầu.",
+      "after": "Bạn đã đọc mọi tài liệu từ ba đoạn đầu."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Một thành tích ẩn.",
+      "after": "Bạn đã thấy đồng hồ dừng lại. Bạn đã ngước lên."
     }
   },
   "leaderboards": {

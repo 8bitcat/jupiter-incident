@@ -963,5 +963,9 @@ export default {
   "Each segment of the black box is locked behind a signal. Tap the segment to decode it.": "Jedes Segment des Flugschreibers ist hinter einem Signal gesperrt. Tippe auf das Segment, um es zu dekodieren.",
   "Decode": "Dekodieren",
   "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.": "Löse das Signal, um das Segment zu öffnen. Die Zeile oben sagt, wie. Kommst du nicht weiter, erscheint ein TIPP und dann ÜBERSPRINGEN.",
-  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Zieh FREQ, bis die Wellen denselben Rhythmus haben, dann PHASE, bis die blaue Welle auf der orangen liegt."
+  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Zieh FREQ, bis die Wellen denselben Rhythmus haben, dann PHASE, bis die blaue Welle auf der orangen liegt.",
+  "You saw it too. Most people never look up.": "Du hast es auch gesehen. Die meisten schauen nie hoch.",
+  "SHARE THIS MOMENT": "DIESEN MOMENT TEILEN",
+  "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Wer ist hollow_hour? Jemand hat den Flugschreiber eines verschollenen Raumflugs von 2011 geleakt.",
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Tag 210 im Halcyon-Livestream. Etwas klopft an die Außenhülle."
 };

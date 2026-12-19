@@ -44,6 +44,21 @@
       "name": "Beviskæden",
       "before": "Fang alle seks beviser på Ground Station 4.",
       "after": "Du fangede alle seks beviser."
+    },
+    "decode.first": {
+      "name": "Første afkodning",
+      "before": "Afkod dit første segment af den sorte boks.",
+      "after": "Du låste bærebølgen og afkodede dit første segment."
+    },
+    "docs.first": {
+      "name": "Papirsporet",
+      "before": "Læs alle dokumenter fra de første tre segmenter.",
+      "after": "Du læste alle dokumenter fra de første tre segmenter."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "En skjult præstation.",
+      "after": "Du så uret gå i stå. Du kiggede op."
     }
   },
   "leaderboards": {

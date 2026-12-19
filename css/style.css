@@ -193,7 +193,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .seg.spok .t div { color: #e8e2d0; }
 .seg.spok .s { color: var(--red); }
 @keyframes spokpuls { 50% { border-color: #2a0f0f; } }
-#clock.spok { color: var(--red); }
+#clock.spok { color: var(--red); cursor: pointer; padding: 12px; margin: -12px; position: relative; z-index: 2; }   /* s6: går att trycka på medan den står på 03:14 */
 body.dimma #app { filter: brightness(0.35); transition: filter 0.4s; }
 body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 @keyframes flimmer { 50% { filter: brightness(1.6) contrast(1.4); transform: translateX(1px); } }
@@ -293,3 +293,4 @@ body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 .g-bubbla p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: var(--text); }
 .g-hoppa { color: var(--dim); font-size: 11px; padding: 8px 12px; min-height: 40px; }
 @media (prefers-reduced-motion: reduce) { .g-ring, .fynd::before, .pz-hull.hit, .paywall.glitchin, .ov-foot.glid { animation: none; } }
+.btn.dela { border-style: dashed; color: var(--amber); }   /* rapporten 19 dec (s2): dela ett ögonblick */

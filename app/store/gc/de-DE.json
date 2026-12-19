@@ -44,6 +44,21 @@
       "name": "Beweiskette",
       "before": "Sichere alle sechs Beweise auf Ground Station 4.",
       "after": "Du hast alle sechs Beweise gesichert."
+    },
+    "decode.first": {
+      "name": "Erste Entschlüsselung",
+      "before": "Entschlüssle dein erstes Segment der Blackbox.",
+      "after": "Du hast die Trägerwelle gehalten und dein erstes Segment entschlüsselt."
+    },
+    "docs.first": {
+      "name": "Papierspur",
+      "before": "Lies alle Dokumente aus den ersten drei Segmenten.",
+      "after": "Du hast alle Dokumente aus den ersten drei Segmenten gelesen."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Ein verborgener Erfolg.",
+      "after": "Du hast die Uhr stehen sehen. Du hast hochgeschaut."
     }
   },
   "leaderboards": {

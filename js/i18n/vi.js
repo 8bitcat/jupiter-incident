@@ -963,5 +963,9 @@ export default {
   "Each segment of the black box is locked behind a signal. Tap the segment to decode it.": "Mỗi đoạn của hộp đen bị khóa sau một tín hiệu. Chạm vào đoạn để giải mã.",
   "Decode": "Giải mã",
   "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.": "Giải tín hiệu để mở đoạn. Dòng trên cùng cho biết cách làm. Bị kẹt? Sẽ có GỢI Ý, rồi BỎ QUA.",
-  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Kéo FREQ đến khi các sóng có cùng nhịp, rồi PHASE đến khi sóng xanh nằm trên sóng cam."
+  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Kéo FREQ đến khi các sóng có cùng nhịp, rồi PHASE đến khi sóng xanh nằm trên sóng cam.",
+  "You saw it too. Most people never look up.": "Bạn cũng thấy nó. Hầu hết mọi người chẳng bao giờ ngước lên.",
+  "SHARE THIS MOMENT": "CHIA SẺ KHOẢNH KHẮC NÀY",
+  "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "hollow_hour là ai? Ai đó đã làm rò rỉ hộp đen của một chuyến bay vũ trụ mất tích năm 2011.",
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Ngày 210 trên buổi livestream của Halcyon. Có thứ gì đó đang gõ vào thân tàu."
 };

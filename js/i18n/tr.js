@@ -963,5 +963,9 @@ export default {
   "Each segment of the black box is locked behind a signal. Tap the segment to decode it.": "Kara kutunun her segmenti bir sinyalin arkasında kilitli. Çözmek için segmente dokun.",
   "Decode": "Çöz",
   "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.": "Segmenti açmak için sinyali çöz. Üstteki satır nasıl yapılacağını söyler. Takıldın mı? Önce İPUCU gelir, sonra ATLA.",
-  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Dalgalar aynı ritme gelene kadar FREQ'i, sonra mavi dalga turuncunun üstüne binene kadar PHASE'i kaydır."
+  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Dalgalar aynı ritme gelene kadar FREQ'i, sonra mavi dalga turuncunun üstüne binene kadar PHASE'i kaydır.",
+  "You saw it too. Most people never look up.": "Sen de gördün. Çoğu insan başını hiç kaldırmaz.",
+  "SHARE THIS MOMENT": "BU ANI PAYLAŞ",
+  "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "hollow_hour kim? Biri 2011'de kaybolan bir uzay uçuşunun kara kutusunu sızdırdı.",
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Halcyon canlı yayınında 210. gün. Bir şey gövdeye vuruyor."
 };

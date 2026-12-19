@@ -44,6 +44,21 @@
       "name": "Cadena de evidencias",
       "before": "Captura las seis evidencias de Ground Station 4.",
       "after": "Capturaste las seis evidencias."
+    },
+    "decode.first": {
+      "name": "Primera decodificación",
+      "before": "Decodifica tu primer segmento de la caja negra.",
+      "after": "Fijaste la portadora y decodificaste tu primer segmento."
+    },
+    "docs.first": {
+      "name": "Rastro de papel",
+      "before": "Lee todos los documentos de los tres primeros segmentos.",
+      "after": "Leíste todos los documentos de los tres primeros segmentos."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Un logro oculto.",
+      "after": "Viste el reloj detenerse. Levantaste la vista."
     }
   },
   "leaderboards": {

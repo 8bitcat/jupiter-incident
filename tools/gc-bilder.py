@@ -19,6 +19,9 @@ BILDER = {
     'ending.onshift': ('E4', 'ON SHIFT', ROD, False),
     'evidence.first': ('1/6', 'EVIDENCE', BARN, True),
     'evidence.all': ('6/6', 'EVIDENCE', BARN, True),
+    'decode.first': ('01', 'DECODED', GRON, False),
+    'docs.first': ('4/4', 'FILES', ORANGE, False),
+    'clock.0314': ('03:14', 'CLOCK', ROD, False),
 }
 
 def bild(stor, liten, farg, ruter):

@@ -963,5 +963,9 @@ export default {
   "Each segment of the black box is locked behind a signal. Tap the segment to decode it.": "Każdy segment czarnej skrzynki jest zablokowany za sygnałem. Dotknij segmentu, żeby go zdekodować.",
   "Decode": "Dekodowanie",
   "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.": "Rozwiąż sygnał, by otworzyć segment. Linijka na górze mówi jak. Utknąłeś? Pojawi się PODPOWIEDŹ, a potem POMIŃ.",
-  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Przesuń FREQ, aż fale będą miały ten sam rytm, a potem PHASE, aż niebieska fala nałoży się na pomarańczową."
+  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Przesuń FREQ, aż fale będą miały ten sam rytm, a potem PHASE, aż niebieska fala nałoży się na pomarańczową.",
+  "You saw it too. Most people never look up.": "Ty też to widziałeś. Większość nigdy nie podnosi wzroku.",
+  "SHARE THIS MOMENT": "UDOSTĘPNIJ TEN MOMENT",
+  "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Kim jest hollow_hour? Ktoś ujawnił czarną skrzynkę zaginionego lotu kosmicznego z 2011 roku.",
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dzień 210 na streamie Halcyon. Coś puka w kadłub."
 };

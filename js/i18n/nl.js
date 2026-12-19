@@ -963,5 +963,9 @@ export default {
   "Each segment of the black box is locked behind a signal. Tap the segment to decode it.": "Elk segment van de zwarte doos zit achter een signaal op slot. Tik op het segment om het te decoderen.",
   "Decode": "Decoderen",
   "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.": "Los het signaal op om het segment te openen. De regel bovenaan zegt hoe. Zit je vast? Dan komt er een TIP en daarna OVERSLAAN.",
-  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Sleep FREQ tot de golven hetzelfde ritme hebben, en dan PHASE tot de blauwe golf op de oranje ligt."
+  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Sleep FREQ tot de golven hetzelfde ritme hebben, en dan PHASE tot de blauwe golf op de oranje ligt.",
+  "You saw it too. Most people never look up.": "Jij zag het ook. De meesten kijken nooit op.",
+  "SHARE THIS MOMENT": "DEEL DIT MOMENT",
+  "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Wie is hollow_hour? Iemand heeft de zwarte doos van een verdwenen ruimtevlucht uit 2011 gelekt.",
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dag 210 op de Halcyon-livestream. Er klopt iets op de romp."
 };

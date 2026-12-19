@@ -44,6 +44,21 @@
       "name": "Catena di prove",
       "before": "Cattura tutte e sei le prove a Ground Station 4.",
       "after": "Hai catturato tutte e sei le prove."
+    },
+    "decode.first": {
+      "name": "Prima decodifica",
+      "before": "Decodifica il tuo primo segmento della scatola nera.",
+      "after": "Hai agganciato la portante e decodificato il tuo primo segmento."
+    },
+    "docs.first": {
+      "name": "Traccia di carta",
+      "before": "Leggi tutti i documenti dei primi tre segmenti.",
+      "after": "Hai letto tutti i documenti dei primi tre segmenti."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Un obiettivo nascosto.",
+      "after": "Hai visto l'orologio fermarsi. Hai alzato lo sguardo."
     }
   },
   "leaderboards": {

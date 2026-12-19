@@ -44,6 +44,21 @@
       "name": "Łańcuch dowodów",
       "before": "Uchwyć wszystkie sześć dowodów w Ground Station 4.",
       "after": "Uchwycono wszystkie sześć dowodów."
+    },
+    "decode.first": {
+      "name": "Pierwsze odkodowanie",
+      "before": "Odkoduj swój pierwszy segment czarnej skrzynki.",
+      "after": "Złapałeś nośną i odkodowałeś swój pierwszy segment."
+    },
+    "docs.first": {
+      "name": "Papierowy ślad",
+      "before": "Przeczytaj wszystkie dokumenty z trzech pierwszych segmentów.",
+      "after": "Przeczytałeś wszystkie dokumenty z trzech pierwszych segmentów."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Ukryte osiągnięcie.",
+      "after": "Widziałeś, jak zegar staje. Podniosłeś wzrok."
     }
   },
   "leaderboards": {

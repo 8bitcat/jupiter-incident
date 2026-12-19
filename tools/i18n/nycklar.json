@@ -3004,6 +3004,10 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "You saw it too. Most people never look up.",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "A FOUND-FOOTAGE HORROR GAME",
   "ctx": "user interface text in main.js"
  },
@@ -3504,6 +3508,22 @@
   "ctx": "user interface text in main.js"
  },
  {
+  "k": "SHARE THIS MOMENT",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "LINK COPIED",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.",
+  "ctx": "user interface text in main.js"
+ },
+ {
+  "k": "Day 210 on the Halcyon livestream. Something is knocking on the hull.",
+  "ctx": "user interface text in main.js"
+ },
+ {
   "k": "Something flickers. Tap it.",
   "ctx": "user interface text in main.js"
  },
@@ -3605,10 +3625,6 @@
  },
  {
   "k": "I decoded the Halcyon black box. Don't listen to the last segment.",
-  "ctx": "user interface text in main.js"
- },
- {
-  "k": "LINK COPIED",
   "ctx": "user interface text in main.js"
  },
  {

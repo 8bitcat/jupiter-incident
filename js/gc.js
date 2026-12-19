@@ -10,6 +10,7 @@ export const PRESTATIONER = {
   fil1: 'file1', fil2: 'file2', reel15: 'reel15',
   slut_purge: 'ending.silence', slut_mirror: 'ending.chorus', slut_seal: 'ending.one', slut_answer: 'ending.onshift',
   fynd_1: 'evidence.first', fynd_6: 'evidence.all',
+  forsta: 'decode.first', dok3: 'docs.first', klocka: 'clock.0314',   // s6: tre i gratisdelen (segment 1–3)
 };
 export const TOPPLISTOR = { groundshift_tid: 'groundshift.time' };
 

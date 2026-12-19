@@ -38,6 +38,7 @@ const PRESTATIONER = {
   'file1': [50, true], 'file2': [100, true], 'reel15': [100, true],
   'ending.silence': [50, false], 'ending.chorus': [50, false], 'ending.one': [100, false], 'ending.onshift': [100, false],
   'evidence.first': [25, true], 'evidence.all': [100, true],
+  'decode.first': [10, true], 'docs.first': [25, true], 'clock.0314': [25, false],   // s6, gratisdelen
 };
 const TOPPLISTOR = { 'groundshift.time': { defaultFormatter: 'ELAPSED_TIME_SECOND', submissionType: 'BEST_SCORE', scoreSortType: 'ASC', scoreRangeStart: '1', scoreRangeEnd: '86400', visibility: 'SHOW_FOR_ALL' } };
 const TEXT = Object.fromEntries(fs.readdirSync(GC).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(GC, f), 'utf8'))]));

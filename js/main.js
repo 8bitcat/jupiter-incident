@@ -53,6 +53,7 @@ const sub = (s) => String(s).replaceAll('{handle}', S.handle || 'anon').replaceA
 const tt = (s) => sub(t(s));   // översatt + namn/datum insatta
 const fil2Oppen = () => !!(S.endings.purge || S.endings.mirror) || window.__jup?.opp === true;
 // samlingen (E3): alla sex föremål hittade och alla dokument i fil 2 lästa
+const dok3 = () => DOCS.filter((d) => d.after <= 3).every((d) => S.read[d.id]);
 const fil2Docs = () => DOCS.filter((d) => FIL2.some((x) => x.id === d.after));
 const samlingKlar = () => Object.keys(FYND).every((k) => S.found[k]) && fil2Docs().every((d) => S.read[d.id]);
 
@@ -64,6 +65,12 @@ $('#tabs [data-tab=thread]').firstChild.textContent = t('THREAD') + ' ';
 let klockSpok = 0;   // skrämseln «03:14» låser klockan en stund
 setInterval(() => { if (Date.now() > klockSpok) { $('#clock').textContent = new Date().toTimeString().slice(0, 5); $('#clock').classList.remove('spok'); } }, 1000);
 $('#clock').textContent = new Date().toTimeString().slice(0, 5);
+// s6: den som trycker på klockan medan den står på 03:14 har sett det
+$('#clock').onclick = () => {
+  if (Date.now() > klockSpok) return;
+  if (!S.klocka) { S.klocka = true; save(); stat('klocka_0314'); }
+  GC.prestation('klocka'); A.glitchSnd(0.3); notis('03:14', t('You saw it too. Most people never look up.'));
+};
 
 // ---------- trådens inlägg ----------
 const SATURN_POST = ['kat_static', 'New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.'];
@@ -296,6 +303,7 @@ async function openDoc(d) {
   if (my !== runId) return;
   if (!S.read[d.id]) stat('doc_las', { doc: String(d.id).slice(0, 40) });
   S.read[d.id] = true; save();
+  if (dok3()) GC.prestation('dok3');   // s6: alla dokument från segment 1–3
   if (d.scare === 'knock') { await sleep0(900); if (my !== runId) return; A.knock([3, 1]); ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 400); }
   if (d.scare === 'name') { await sleep0(900); if (my !== runId) return; document.body.classList.add('flimmer'); await A.sayName(S.handle || 'anon'); document.body.classList.remove('flimmer'); }
   if (igen) {
@@ -354,6 +362,7 @@ async function openRum() {
 // (ordningen i listan = vilken som kommer först om flera väntar; högst en per 45 s)
 const SKRAMSEL = [
   { id: 'notis', after: 2, tab: 'thread', kind: 'notis' },     // finns i Lite också
+  { id: 'klocka0', after: 3, tab: 'files', kind: 'clock' },   // s6: klockan 03:14 redan i gratisdelen (tryck på den = prestationen)
   { id: 'andning', after: 4, tab: 'files', kind: 'breath' },
   { id: 'knack', after: 13, tab: 'thread', kind: 'knock' },
   { id: 'klocka', after: 7, tab: 'files', kind: 'clock' },
@@ -628,7 +637,7 @@ function openPuzzle(s) {
     segId: pos(s),
     onSolve: (hjalp) => {
       stat('pussel_klar', { seg: pos(s), fil: s.fil || 1, typ: s.puzzle.type, sek: Math.round((Date.now() - pzStart) / 1000), hjalp: hjalp || 'ingen' });
-      S.decoded[s.id] = true;
+      S.decoded[s.id] = true; GC.prestation('forsta');   // s6: första avkodningen
       if (s.fil === 2 && !S.tid2[s.id]) {   // avkodningstiden i fil 2 → topplistan när alla sex är klara
         S.tid2[s.id] = Math.max(1, Math.round((Date.now() - pzStart) / 1000));
         if (FIL2.every((x) => S.tid2[x.id])) GC.topplista('groundshift_tid', FIL2.reduce((a, x) => a + S.tid2[x.id], 0));
@@ -820,7 +829,22 @@ async function play(s, franPussel = false) {
   const bt = el('button', 'btn primary wide', esc(nNew > 0 ? t('OPEN THREAD ({0} new)', nNew) : t('OPEN THREAD'))); bt.onclick = tillTrad;
   const bf = el('button', 'btn wide', esc(t('BACK TO FILES'))); bf.onclick = () => { stopFeed(); closeOv(); };
   foot.append(bt, bf);
+  // rapporten 19 dec (s2): dela ett ögonblick utan avslöjanden efter segment 1 och efter knackningarna, med App Store-länken
+  if (DELA[s.id]) {
+    const bd = el('button', 'btn wide dela', '↗ ' + esc(t('SHARE THIS MOMENT')));
+    bd.onclick = async () => {
+      stat('dela', { seg: pos(s) });
+      const r = await window.flerspel8?.dela({ id: APP_ID, titel: '2011 Jupiter Incident', text: t(DELA[s.id]) + ' #2011JupiterIncident' });
+      if (r === 'kopierad') bd.textContent = t('LINK COPIED');
+    };
+    foot.append(bd);
+  }
 }
+const tx = (x) => x;   // markerar texter för i18n-nycklar.mjs som översätts först när de visas
+const DELA = {
+  1: tx('Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.'),
+  13: tx('Day 210 on the Halcyon livestream. Something is knocking on the hull.'),
+};
 const sleep0 = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // E3: ett föremål flimrar till i bilden i sex sekunder; trycker man på det hamnar det i EVIDENCE
@@ -1003,5 +1027,8 @@ if (GC.harGC()) {
   const nf = Object.keys(FYND).filter((k) => S.found[k]).length;
   if (nf >= 1) GC.prestation('fynd_1');
   if (nf >= Object.keys(FYND).length) GC.prestation('fynd_6');
+  if (Object.keys(S.decoded || {}).length) GC.prestation('forsta');
+  if (dok3()) GC.prestation('dok3');
+  if (S.klocka) GC.prestation('klocka');
 }
 startaNotiser(() => ({ spelade: SEGMENTS.filter((s) => S.played[s.id]).length, totalt: NSEG, slut: !!S.ending }));

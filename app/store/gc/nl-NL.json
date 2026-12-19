@@ -44,6 +44,21 @@
       "name": "Bewijsketen",
       "before": "Leg alle zes bewijsstukken vast op Ground Station 4.",
       "after": "Je hebt alle zes bewijsstukken vastgelegd."
+    },
+    "decode.first": {
+      "name": "Eerste decodering",
+      "before": "Decodeer je eerste segment van de zwarte doos.",
+      "after": "Je hebt de draaggolf vastgezet en je eerste segment gedecodeerd."
+    },
+    "docs.first": {
+      "name": "Papieren spoor",
+      "before": "Lees alle documenten uit de eerste drie segmenten.",
+      "after": "Je hebt alle documenten uit de eerste drie segmenten gelezen."
+    },
+    "clock.0314": {
+      "name": "03:14",
+      "before": "Een verborgen prestatie.",
+      "after": "Je zag de klok stilstaan. Je keek op."
     }
   },
   "leaderboards": {

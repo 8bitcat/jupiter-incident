@@ -963,5 +963,9 @@ export default {
   "Each segment of the black box is locked behind a signal. Tap the segment to decode it.": "Setiap segmen kotak hitam terkunci di balik sinyal. Ketuk segmennya untuk mendekodenya.",
   "Decode": "Dekode",
   "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.": "Pecahkan sinyalnya untuk membuka segmen. Baris di atas menjelaskan caranya. Buntu? PETUNJUK akan muncul, lalu LEWATI.",
-  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Geser FREQ sampai gelombangnya punya ritme yang sama, lalu PHASE sampai gelombang biru menumpuk di atas yang oranye."
+  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Geser FREQ sampai gelombangnya punya ritme yang sama, lalu PHASE sampai gelombang biru menumpuk di atas yang oranye.",
+  "You saw it too. Most people never look up.": "Kamu juga melihatnya. Kebanyakan orang tidak pernah mendongak.",
+  "SHARE THIS MOMENT": "BAGIKAN MOMEN INI",
+  "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Siapa hollow_hour? Seseorang membocorkan kotak hitam penerbangan luar angkasa yang hilang pada 2011.",
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Hari ke-210 di livestream Halcyon. Ada yang mengetuk lambung kapal."
 };

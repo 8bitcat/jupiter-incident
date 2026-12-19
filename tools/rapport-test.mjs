@@ -43,6 +43,8 @@ await p.waitForSelector('.skylt', { timeout: 8000 }); await p.screenshot({ path:
 const spela = async () => { for (let k = 0; k < 1500 && !(await p.isVisible('.ov-foot')); k++) { await p.click('.feedwrap', { position: { x: 5, y: 5 } }).catch(() => {}); await p.waitForTimeout(50); } };
 await spela(); await p.waitForTimeout(600); await p.screenshot({ path: SH('slut1') });
 ok((await p.textContent('.ov-foot .btn.fill')).includes('NEXT: DECODE SEG 02'), 'slutet av segment 1: NEXT: DECODE SEG 02');
+ok(/SHARE THIS MOMENT|↗/.test(await p.textContent('.ov-foot .btn.dela').catch(() => '')), 'slutet av segment 1: dela ögonblicket (s2)');
+await p.screenshot({ path: SH('dela') });
 await p.click('.ov-foot .btn.fill');
 await p.waitForSelector('.pz-photo', { timeout: 5000 }); ok(true, 'Lite segment 2 = fotot (m3)');
 await p.evaluate(() => window.__jup.solve()); await p.waitForSelector('.feedwrap', { timeout: 8000 }); await spela();

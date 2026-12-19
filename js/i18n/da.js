@@ -963,5 +963,9 @@ export default {
   "Each segment of the black box is locked behind a signal. Tap the segment to decode it.": "Hvert segment i den sorte boks er låst bag et signal. Tryk på segmentet for at dekode det.",
   "Decode": "Dekod",
   "Solve the signal to open the segment. The line at the top says how. Stuck? A HINT comes, then SKIP.": "Løs signalet for at åbne segmentet. Linjen øverst siger hvordan. Sidder du fast, kommer en LEDETRÅD og så SPRING OVER.",
-  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Træk FREQ, til bølgerne har samme rytme, og så PHASE, til den blå bølge ligger på den orange."
+  "Drag FREQ until the waves have the same rhythm, then PHASE until the blue wave lies on the orange one.": "Træk FREQ, til bølgerne har samme rytme, og så PHASE, til den blå bølge ligger på den orange.",
+  "You saw it too. Most people never look up.": "Du så det også. De fleste kigger aldrig op.",
+  "SHARE THIS MOMENT": "DEL DETTE ØJEBLIK",
+  "Who is hollow_hour? Someone leaked the black box of a lost 2011 spaceflight.": "Hvem er hollow_hour? Nogen har lækket den sorte boks fra en forsvundet rumrejse i 2011.",
+  "Day 210 on the Halcyon livestream. Something is knocking on the hull.": "Dag 210 i Halcyons livestream. Noget banker på skroget."
 };
