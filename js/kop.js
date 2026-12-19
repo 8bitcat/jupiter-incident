@@ -31,13 +31,17 @@ export const last = (segId) => segId > FREE && segId < FREE2 && !ager();
 export const ager2 = () => agd2 || window.__jup?.opp === true;
 export const last2 = (segId) => segId > FREE2 && !ager2();
 
-const priser = {};
+const priser = {}, belopp = {}, valuta = {};   // belopp/valuta: kundpriset till köpstatistiken (stats8 format 2)
 export async function hamtaPris(sku = SKU) {
   const P = plugg(); if (!P) return null;
   if (priser[sku]) return priser[sku];
-  try { const r = await P.getProducts({ productIdentifiers: [sku], productType: 'inapp' }); priser[sku] = r?.products?.[0]?.priceString || null; } catch { /* ok */ }
+  try {
+    const p = (await P.getProducts({ productIdentifiers: [sku], productType: 'inapp' }))?.products?.[0];
+    priser[sku] = p?.priceString || null; belopp[sku] = p?.price; valuta[sku] = p?.currencyCode;
+  } catch { /* ok */ }
   return priser[sku];
 }
+const s8 = (f) => { try { f(window.stats8); } catch { /* ok */ } };   // statistiken får aldrig stoppa ett köp
 function bokfor(tx) {
   const id = tx?.productIdentifier;
   if (id !== SKU && id !== SKU2) return false;
@@ -49,18 +53,24 @@ function bokfor(tx) {
 export async function kopa(sku = SKU) {
   const P = plugg(); if (!P) return 'webb';
   const har = () => (sku === SKU ? agd : agd2), fore = har();
+  s8((s) => s.kopStart(sku));   // plats = senaste stats8.butik() (paywall, paywall2)
   try {
     const tx = await P.purchaseProduct({ productIdentifier: sku, productType: 'inapp', quantity: 1, isConsumable: false });
     bokfor(tx);
-    if (har() && !fore) { try { window.stats8?.h(sku === SKU ? 'kop' : 'kop2'); } catch { /* ok */ } }   // statistik (stats8.js)
+    if (har() && !fore) s8((s) => s.kop(sku, belopp[sku] ?? priser[sku], valuta[sku]));
+    else if (!har()) s8((s) => s.kopFel(sku, undefined, 'ingen_upplasning'));
     return har() ? 'ok' : 'fel';
   } catch (e) {
     const m = String(e?.message || e || '');
-    return /pending/i.test(m) ? 'vantar' : /cancel/i.test(m) ? 'avbrutet' : 'fel';
+    if (/cancel/i.test(m)) { s8((s) => s.kopAvbrutet(sku, undefined, 'avbrutet')); return 'avbrutet'; }
+    if (/pending/i.test(m)) { s8((s) => s.kopVantar(sku)); return 'vantar'; }
+    s8((s) => s.kopFel(sku, undefined, m.slice(0, 80)));
+    return 'fel';
   }
 }
 export async function aterstall(tyst = false) {
   const P = plugg(); if (!P) return 'webb';
+  if (!tyst) s8((s) => s.aterstall());   // bara när spelaren trycker, inte den tysta vid start
   try {
     if (!tyst) await P.restorePurchases();
     const r = await P.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true });

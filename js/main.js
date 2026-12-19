@@ -405,7 +405,16 @@ function samtal() {
 }
 
 // ---------- köpet ----------
-async function paywall(after) {
+// 📊 Köpmätningen (stats8 format 2, 19 dec): plats = varifrån spärren öppnades (seg = låst segment, installningar).
+// Med köpknapp: stats8.butik(plats) → kopStart/kop… i kop.js. Utan köpknapp (webben, Lite före godkännandet):
+// länken till fullversionen/appen mäts som full_visad/full_tryck, och länken har kampanjkod.
+const s8 = (f) => { try { f(window.stats8); } catch { /* ok */ } };
+const FULL_URL = `${K.APPSTORE}?pt=129555837&ct=${LITE ? 'jil-full' : 'jupiter-incident-webb'}&mt=8`;
+const matFull = (plats) => {
+  s8((s) => s.h('full_visad', { plats }));
+  const a = $('#get'); if (a) a.addEventListener('click', () => s8((s) => s.h('full_tryck', { plats })));
+};
+async function paywall(after, plats = 'seg') {
   // Lite: köpknappen bara när App Store har produkten (före godkännandet finns den inte) – annars länken till fullversionen
   const app = K.iApp() && (!LITE || !!(await K.hamtaPris()));
   ov.hidden = false;
@@ -416,13 +425,14 @@ async function paywall(after) {
       <p>${esc(t('Segments 4–{0}: the knocking, the Io flux tube, the call, the airlock, the hull camera, the last logs, and the segment with your name in it. Two endings.', NSEG))}</p>
       ${app ? `<button class="btn primary wide" id="buy">${esc(t('UNLOCK THE FULL FILE'))}<span id="pris">${K.prisText() ? ' · ' + esc(K.prisText()) : ''}</span></button>
         <button class="btn wide" id="rest">${esc(t('RESTORE PURCHASE'))}</button>`
-      : `<p>${esc(LITE ? t('The full file is in the full version of the game.') : t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${K.APPSTORE}" target="_blank" rel="noopener">${esc(LITE ? t('GET THE FULL VERSION') : t('GET THE APP'))}</a>`}
+      : `<p>${esc(LITE ? t('The full file is in the full version of the game.') : t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${FULL_URL}" target="_blank" rel="noopener">${esc(LITE ? t('GET THE FULL VERSION') : t('GET THE APP'))}</a>`}
       <p class="pz-msg" id="msg"></p>
       <button class="btn wide" id="later">${esc(t('NOT NOW'))}</button>
     </div>`;
   const close = () => { ov.hidden = true; ov.innerHTML = ''; };
   $('.x', ov).onclick = close; $('#later').onclick = close;
-  if (!app) return;
+  if (!app) { matFull(plats); return; }
+  s8((s) => s.butik(plats));
   K.hamtaPris().then((p) => { if (p && $('#pris')) $('#pris').textContent = ' · ' + p; });
   const res = (r) => {
     if (r === 'ok') { A.blip(990, 0.12, 0.08); close(); after?.(); return; }
@@ -433,7 +443,7 @@ async function paywall(after) {
 }
 
 // köpet för GROUND_SHIFT.bin (E4): segment 02–06 i fil 2. Utan produkt i App Store (före godkännandet) står det «snart».
-async function paywall2(after) {
+async function paywall2(after, plats = 'gs_seg') {
   const iapp = K.iApp(), pris = iapp ? await K.hamtaPris(K.SKU2) : null, app = iapp && !!pris;
   ov.hidden = false;
   ov.innerHTML = `<div class="ov-top"><span>GROUND_SHIFT.bin</span><button class="x">✕</button></div>
@@ -444,13 +454,14 @@ async function paywall2(after) {
       ${app ? `<button class="btn primary wide" id="buy">${esc(t('UNLOCK GROUND_SHIFT.bin'))} · ${esc(pris)}</button>
         <button class="btn wide" id="rest">${esc(t('RESTORE PURCHASE'))}</button>`
       : iapp ? `<p>${esc(t('The night shift opens very soon. Check back in a day or two.'))}</p>`
-      : `<p>${esc(t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${K.APPSTORE}" target="_blank" rel="noopener">${esc(t('GET THE APP'))}</a>`}
+      : `<p>${esc(t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${FULL_URL}" target="_blank" rel="noopener">${esc(t('GET THE APP'))}</a>`}
       <p class="pz-msg" id="msg"></p>
       <button class="btn wide" id="later">${esc(t('NOT NOW'))}</button>
     </div>`;
   const close = () => { ov.hidden = true; ov.innerHTML = ''; };
   $('.x', ov).onclick = close; $('#later').onclick = close;
-  if (!app) return;
+  if (!app) { if (!iapp) matFull(plats); return; }
+  s8((s) => s.butik(plats));
   const res = (r) => {
     if (r === 'ok') { A.blip(990, 0.12, 0.08); close(); after?.(); return; }
     $('#msg').textContent = { vantar: t('The purchase is waiting for approval. It unlocks when it is done.'), inget: t('No purchase to restore on this Apple ID.'), fel: t('The purchase did not go through. Try again in a moment.'), avbrutet: '' }[r] || '';
@@ -512,14 +523,15 @@ function renderSettings() {
     <div class="set-row">${esc(t('More games from 8bitcat'))} <button class="btn" id="more">📡 ${esc(t('SHOW'))}</button></div>
     <div class="set-row">${esc(t('Erase all progress'))} <button class="btn danger" id="wipe">${esc(t('ERASE'))}</button></div>
     <div class="credits">2011 JUPITER INCIDENT${LITE ? ' LITE' : ''} ${VERSION}${app ? ' (app)' : ''}<br>${esc(t('A game by 8bitcat.'))}<br>${esc(t('A work of fiction. Halcyon, Kestrel Aerospace, Livewire and every person in the recording are invented.'))}<br>${esc(t('Endings found: {0} / {1}', antalSlut(), 4))}</div>`;
-  if ($('#unl2')) $('#unl2').onclick = () => paywall2(renderSettings);
+  if ($('#unl2')) $('#unl2').onclick = () => paywall2(renderSettings, 'gs_installningar');
   if ($('#gc')) $('#gc').onclick = () => GC.visaTopplista();
   $('#lng').onclick = pickLang;
   $('#snd').onclick = () => { S.sound = !S.sound; A.setMuted(!S.sound); save(); renderSettings(); };
   $('#vo').onclick = () => { S.voices = !S.voices; save(); renderSettings(); };
   $('#spd').onclick = () => { S.fast = !S.fast; save(); renderSettings(); };
-  if ($('#unl')) $('#unl').onclick = () => paywall(renderSettings);
+  if ($('#unl')) $('#unl').onclick = () => paywall(renderSettings, 'installningar');
   $('#more').onclick = () => { A.blip(900, 0.03, 0.04); flerSpel(); };
+  if ($('#rate')) $('#rate').addEventListener('click', () => s8((s) => s.betyg('knapp')));   // öppnar Apples skrivsida direkt
   if ($('#rst')) $('#rst').onclick = async () => { $('#rst').textContent = '…'; const r = await K.aterstall(); $('#rst').textContent = r === 'ok' ? t('UNLOCKED') : r === 'inget' ? t('NOTHING TO RESTORE') : t('TRY AGAIN'); };
   $('#wipe').onclick = () => { if (!confirm(t('Erase all progress and your handle?'))) return; const keep = { sound: S.sound, voices: S.voices }; S = { ...fresh(), ...keep }; save(); boot(); };
 }
@@ -557,7 +569,7 @@ async function flerSpel() {
     const img = $('img', r);   // utan nät laddas inte Apples ikon: byt till den inbyggda eller dölj
     img.onerror = () => { const egen = reserv.get(a.id); if (egen && !img.src.endsWith(egen)) img.src = egen; else img.style.visibility = 'hidden'; };
     r.href = a.url || `https://apps.apple.com/app/id${a.id}`; r.target = '_blank'; r.rel = 'noopener';
-    r.onclick = () => A.blip(1200, 0.03, 0.04);
+    r.onclick = () => { A.blip(1200, 0.03, 0.04); s8((s) => s.flerSpel(String(a.bundle || '').split('.').pop() || a.id)); };
     box.append(r);
   });
 }
