@@ -2230,5 +2230,905 @@
 "ok": true,
 "fel": 0.0,
 "ton": 6.76
+},
+"s19-00": {
+"motor": "zonos",
+"kansla": [
+"glad",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.19
+},
+"s19-01": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.18,
+"ton": 4.54
+},
+"s19-02": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 3.65
+},
+"s19-03": {
+"motor": "zonos",
+"kansla": [
+"glad",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.21
+},
+"s19-04": {
+"motor": "zonos",
+"kansla": [
+"sorg",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.43
+},
+"s19-05": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.13
+},
+"s19-06": {
+"motor": "zonos",
+"kansla": [
+"saker",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.45
+},
+"s19-07": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.13,
+"ton": 5.03
+},
+"s19-08": {
+"motor": "zonos",
+"kansla": [
+"saker",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.08,
+"ton": 4.97
+},
+"s19-09": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.57
+},
+"s19-10": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.22
+},
+"s19-11": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.33
+},
+"s19-12": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 7.06
+},
+"s20-00": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.15,
+"ton": 5.08
+},
+"s20-01": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.82
+},
+"s20-02": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.2
+},
+"s20-03": {
+"motor": "zonos",
+"kansla": [
+"saker",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.69
+},
+"s20-04": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.06,
+"ton": 4.61
+},
+"s20-05": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.15
+},
+"s20-06": {
+"motor": "zonos",
+"kansla": [
+"sorg",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 3.32
+},
+"s20-07": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.1,
+"ton": 5.7
+},
+"s20-08": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.57
+},
+"s20-09": {
+"motor": "zonos",
+"kansla": [
+"panik",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.42
+},
+"s21-00": {
+"motor": "zonos",
+"kansla": [
+"saker",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.63
+},
+"s21-01": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 7.09
+},
+"s21-02": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": false,
+"fel": 1.0,
+"ton": 6.69
+},
+"s21-03": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "MC.wav",
+"datum": "2026-12-16",
+"ok": false,
+"fel": 0.5,
+"ton": 7.33
+},
+"s21-04": {
+"motor": "zonos",
+"kansla": [
+"kall",
+0
+],
+"ref": "KESTREL.wav",
+"datum": "2026-12-16",
+"ok": false,
+"fel": 0.1,
+"ton": 8.85
+},
+"s21-05": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": false,
+"fel": 0.08,
+"ton": 7.41
+},
+"s21-06": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 7.34
+},
+"s21-07": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.28
+},
+"s21-08": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 7.59
+},
+"s21-09": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "MC.wav",
+"datum": "2026-12-16",
+"ok": false,
+"fel": 0.1,
+"ton": 6.82
+},
+"s21-10": {
+"motor": "zonos",
+"kansla": [
+"panik",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.06,
+"ton": 5.91
+},
+"s21-11": {
+"motor": "zonos",
+"kansla": [
+"kall",
+0
+],
+"ref": "bf_emma.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.46
+},
+"s21-12": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 7.35
+},
+"s21-13": {
+"motor": "zonos",
+"kansla": [
+"kall",
+0
+],
+"ref": "bf_emma.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.97
+},
+"s22-00": {
+"motor": "zonos",
+"kansla": [
+"saker",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.41
+},
+"s22-01": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.53
+},
+"s22-02": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.46
+},
+"s22-03": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.98
+},
+"s22-04": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.34
+},
+"s22-05": {
+"motor": "zonos",
+"kansla": [
+"panik",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.53
+},
+"s22-06": {
+"motor": "zonos",
+"kansla": [
+"panik",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.26
+},
+"s22-07": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.47
+},
+"s22-08": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.79
+},
+"s22-09": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.29
+},
+"s22-10": {
+"motor": "zonos",
+"kansla": [
+"panik",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.2
+},
+"s23-00": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.12,
+"ton": 4.11
+},
+"s23-01": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.63
+},
+"s23-02": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.39
+},
+"s23-03": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.62
+},
+"s23-04": {
+"motor": "zonos",
+"kansla": [
+"glad",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.18
+},
+"s23-05": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.11
+},
+"s23-06": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.82
+},
+"s23-07": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.69
+},
+"s23-08": {
+"motor": "zonos",
+"kansla": [
+"saker",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.08,
+"ton": 5.31
+},
+"s23-09": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.81
+},
+"s23-10": {
+"motor": "zonos",
+"kansla": [
+"panik",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.72
+},
+"s23-11": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.06
+},
+"s24-00": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.92
+},
+"s24-01": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.71
+},
+"s24-02": {
+"motor": "zonos",
+"kansla": [
+"saker",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.85
+},
+"s24-03": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 3.69
+},
+"s24-04": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "MC.wav",
+"datum": "2026-12-16",
+"ok": false,
+"fel": 1.0,
+"ton": 9.48
+},
+"s24-05": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "KESTREL.wav",
+"datum": "2026-12-16",
+"ok": false,
+"fel": 1.0,
+"ton": 11.77
+},
+"s24-06": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.7
+},
+"s24-07": {
+"motor": "zonos",
+"kansla": [
+"radd",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 6.56
+},
+"s24-08": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "MARCUS.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 7.77
+},
+"s24-09": {
+"motor": "zonos",
+"kansla": [
+"orolig",
+0
+],
+"ref": "DANA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 5.74
+},
+"s24-10": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.92
+},
+"s24-11": {
+"motor": "zonos",
+"kansla": [
+"lugn",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 3.53
+},
+"s24-12-0": {
+"motor": "zonos",
+"kansla": [
+"kall",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.28
+},
+"s24-12-1": {
+"motor": "zonos",
+"kansla": [
+"kall",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 7.53
+},
+"s24-13": {
+"motor": "zonos",
+"kansla": [
+"viskar",
+0
+],
+"ref": "PRIYA.wav",
+"datum": "2026-12-16",
+"ok": true,
+"fel": 0.0,
+"ton": 4.71
 }
 }
