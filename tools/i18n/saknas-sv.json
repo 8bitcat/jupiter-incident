@@ -1,154 +1,42 @@
 [
  {
-  "k": "REPLY AS {0}",
-  "ctx": "user interface text in main.js"
+  "k": "hi {handle}. again.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "I heard it too. Something answered them.",
-  "ctx": "user interface text in svar.js"
+  "k": "{handle} came back. they always come back.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "That wasn't a glitch. Look at the timestamps.",
-  "ctx": "user interface text in svar.js"
+  "k": "you already know what happens next, {handle}.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "They weren't alone up there.",
-  "ctx": "user interface text in svar.js"
+  "k": "this part was your favourite last time.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "I believe them. All of it.",
-  "ctx": "user interface text in svar.js"
+  "k": "don't skip this one, {handle}.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "Something was listening. I'm sure of it.",
-  "ctx": "user interface text in svar.js"
+  "k": "we kept your seat warm, {handle}.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "Same thing on my end. The audio moved.",
-  "ctx": "user interface text in svar.js"
+  "k": "you mirrored it last time. thank you. there are so many of us now.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "This is edited. Someone is messing with us.",
-  "ctx": "user interface text in svar.js"
+  "k": "you purged it last time. it came back anyway. it always comes back.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "Fake. Nobody could pull this off in 2011.",
-  "ctx": "user interface text in svar.js"
+  "k": "welcome back, {handle}. you know how this ends.",
+  "ctx": "user interface text in igen.js"
  },
  {
-  "k": "Lag and compression. That's all it is.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Somebody built this to go viral.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "I'll believe it when someone finds the source.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Too clean. Real recordings are messier.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Keep decoding. Don't stop now.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Next segment. I need to know.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Saving everything locally, just in case.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Decoding the next one right now.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Whatever it is, I'm not stopping.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Who's still awake? Let's do the next one.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Same. And it gets clearer the more of the file you open.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Thank you. I thought I was the only one.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "please be careful. they would want us to be careful.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "ok you are scaring me a bit now",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Write down what you heard. Exact words. Before it changes.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Then we listen together.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "finally someone with sense. ARG all the way",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Maybe. Then explain the 2.9 seconds.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "I wanted it to be fake too.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Their families would like a word.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Checked the metadata. Nothing edited. I wish it was.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "respect. still opening the next one tho",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "With you. Post what you get.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Careful. Sleep between segments.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "same lol. one more and then bed",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "go. i can't watch it alone",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Mirror your progress somewhere safe.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "Keep the lights on.",
-  "ctx": "user interface text in svar.js"
- },
- {
-  "k": "\"{0}\" – you said that, {handle}. i remember.",
-  "ctx": "user interface text in svar.js"
+  "k": "Wait. Why does the file look different this time? The timestamps moved.",
+  "ctx": "user interface text in igen.js"
  }
 ]

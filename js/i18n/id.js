@@ -1020,5 +1020,15 @@ export default {
   "go. i can't watch it alone": "lanjut. aku tak sanggup nonton sendirian",
   "Mirror your progress somewhere safe.": "Simpan progresmu di tempat aman.",
   "Keep the lights on.": "Biarkan lampunya menyala.",
-  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – itu katamu, {handle}. aku ingat."
+  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – itu katamu, {handle}. aku ingat.",
+  "hi {handle}. again.": "hai {handle}. lagi.",
+  "{handle} came back. they always come back.": "{handle} kembali. mereka selalu kembali.",
+  "you already know what happens next, {handle}.": "kamu sudah tahu apa yang terjadi berikutnya, {handle}.",
+  "this part was your favourite last time.": "bagian ini favoritmu waktu itu.",
+  "don't skip this one, {handle}.": "jangan lewati yang ini, {handle}.",
+  "we kept your seat warm, {handle}.": "kursimu kami jaga tetap hangat, {handle}.",
+  "you mirrored it last time. thank you. there are so many of us now.": "terakhir kali kamu menyebarkannya. terima kasih. kami sangat banyak sekarang.",
+  "you purged it last time. it came back anyway. it always comes back.": "terakhir kali kamu menghapusnya. tetap saja kembali. selalu kembali.",
+  "welcome back, {handle}. you know how this ends.": "selamat datang kembali, {handle}. kamu tahu bagaimana ini berakhir.",
+  "Wait. Why does the file look different this time? The timestamps moved.": "Tunggu. Kenapa filenya terlihat beda kali ini? Stempel waktunya bergeser."
 };

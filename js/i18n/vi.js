@@ -1020,5 +1020,15 @@ export default {
   "go. i can't watch it alone": "làm đi. tôi không dám xem một mình",
   "Mirror your progress somewhere safe.": "Lưu tiến trình của bạn ở nơi an toàn.",
   "Keep the lights on.": "Đừng tắt đèn.",
-  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – bạn đã nói vậy, {handle}. tôi nhớ."
+  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – bạn đã nói vậy, {handle}. tôi nhớ.",
+  "hi {handle}. again.": "chào {handle}. lại nữa.",
+  "{handle} came back. they always come back.": "{handle} đã quay lại. họ luôn quay lại.",
+  "you already know what happens next, {handle}.": "bạn đã biết chuyện gì xảy ra tiếp theo rồi, {handle}.",
+  "this part was your favourite last time.": "lần trước đây là đoạn bạn thích nhất.",
+  "don't skip this one, {handle}.": "đừng bỏ qua đoạn này, {handle}.",
+  "we kept your seat warm, {handle}.": "chúng tôi vẫn giữ chỗ cho bạn, {handle}.",
+  "you mirrored it last time. thank you. there are so many of us now.": "lần trước bạn đã nhân bản nó. cảm ơn. giờ chúng tôi đông lắm.",
+  "you purged it last time. it came back anyway. it always comes back.": "lần trước bạn đã xóa nó. nó vẫn quay lại. nó luôn quay lại.",
+  "welcome back, {handle}. you know how this ends.": "chào mừng trở lại, {handle}. bạn biết chuyện này kết thúc thế nào.",
+  "Wait. Why does the file look different this time? The timestamps moved.": "Khoan. Sao lần này tệp trông khác vậy? Dấu thời gian đã dịch chuyển."
 };

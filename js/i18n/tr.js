@@ -1020,5 +1020,15 @@ export default {
   "go. i can't watch it alone": "devam et. tek başıma izleyemem",
   "Mirror your progress somewhere safe.": "İlerlemeni güvenli bir yere kaydet.",
   "Keep the lights on.": "Işıkları açık bırak.",
-  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – bunu sen söyledin, {handle}. hatırlıyorum."
+  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – bunu sen söyledin, {handle}. hatırlıyorum.",
+  "hi {handle}. again.": "selam {handle}. yine.",
+  "{handle} came back. they always come back.": "{handle} geri geldi. hep geri gelirler.",
+  "you already know what happens next, {handle}.": "sırada ne olacağını zaten biliyorsun, {handle}.",
+  "this part was your favourite last time.": "geçen sefer en sevdiğin kısım buydu.",
+  "don't skip this one, {handle}.": "bunu atlama, {handle}.",
+  "we kept your seat warm, {handle}.": "yerini sıcak tuttuk, {handle}.",
+  "you mirrored it last time. thank you. there are so many of us now.": "geçen sefer yansıttın. teşekkürler. artık çok kalabalığız.",
+  "you purged it last time. it came back anyway. it always comes back.": "geçen sefer sildin. yine de geri geldi. hep geri gelir.",
+  "welcome back, {handle}. you know how this ends.": "tekrar hoş geldin, {handle}. bunun nasıl bittiğini biliyorsun.",
+  "Wait. Why does the file look different this time? The timestamps moved.": "Bekle. Dosya bu sefer neden farklı görünüyor? Zaman damgaları kaymış."
 };

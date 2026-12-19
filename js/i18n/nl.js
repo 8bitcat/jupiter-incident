@@ -1020,5 +1020,15 @@ export default {
   "go. i can't watch it alone": "ga. ik kan het niet alleen kijken",
   "Mirror your progress somewhere safe.": "Sla je voortgang ergens veilig op.",
   "Keep the lights on.": "Laat de lampen aan.",
-  "\"{0}\" – you said that, {handle}. i remember.": "‘{0}’ – dat zei jij, {handle}. ik weet het nog."
+  "\"{0}\" – you said that, {handle}. i remember.": "‘{0}’ – dat zei jij, {handle}. ik weet het nog.",
+  "hi {handle}. again.": "hoi {handle}. alweer.",
+  "{handle} came back. they always come back.": "{handle} is terug. ze komen altijd terug.",
+  "you already know what happens next, {handle}.": "je weet al wat er nu gebeurt, {handle}.",
+  "this part was your favourite last time.": "dit stuk was vorige keer je favoriet.",
+  "don't skip this one, {handle}.": "sla deze niet over, {handle}.",
+  "we kept your seat warm, {handle}.": "we hebben je plek warm gehouden, {handle}.",
+  "you mirrored it last time. thank you. there are so many of us now.": "vorige keer heb je het gespiegeld. dank je. we zijn nu met zovelen.",
+  "you purged it last time. it came back anyway. it always comes back.": "vorige keer heb je het gewist. het kwam toch terug. het komt altijd terug.",
+  "welcome back, {handle}. you know how this ends.": "welkom terug, {handle}. je weet hoe dit afloopt.",
+  "Wait. Why does the file look different this time? The timestamps moved.": "Wacht. Waarom ziet het bestand er deze keer anders uit? De tijdstempels zijn verschoven."
 };

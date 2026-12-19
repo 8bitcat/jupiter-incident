@@ -2996,6 +2996,46 @@
   "ctx": "user interface text in guide.js"
  },
  {
+  "k": "hi {handle}. again.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "{handle} came back. they always come back.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "you already know what happens next, {handle}.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "this part was your favourite last time.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "don't skip this one, {handle}.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "we kept your seat warm, {handle}.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "you mirrored it last time. thank you. there are so many of us now.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "you purged it last time. it came back anyway. it always comes back.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "welcome back, {handle}. you know how this ends.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
+  "k": "Wait. Why does the file look different this time? The timestamps moved.",
+  "ctx": "user interface text in igen.js"
+ },
+ {
   "k": "FILES",
   "ctx": "user interface text in main.js"
  },

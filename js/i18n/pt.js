@@ -1020,5 +1020,15 @@ export default {
   "go. i can't watch it alone": "vai. não consigo assistir sozinho",
   "Mirror your progress somewhere safe.": "Salve seu progresso num lugar seguro.",
   "Keep the lights on.": "Deixa as luzes acesas.",
-  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – foi o que você disse, {handle}. eu lembro."
+  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – foi o que você disse, {handle}. eu lembro.",
+  "hi {handle}. again.": "oi {handle}. de novo.",
+  "{handle} came back. they always come back.": "{handle} voltou. eles sempre voltam.",
+  "you already know what happens next, {handle}.": "você já sabe o que acontece agora, {handle}.",
+  "this part was your favourite last time.": "essa parte era a sua favorita da última vez.",
+  "don't skip this one, {handle}.": "não pula essa, {handle}.",
+  "we kept your seat warm, {handle}.": "guardamos o seu lugar, {handle}.",
+  "you mirrored it last time. thank you. there are so many of us now.": "da última vez você espelhou. obrigado. agora somos tantos.",
+  "you purged it last time. it came back anyway. it always comes back.": "da última vez você apagou. voltou mesmo assim. sempre volta.",
+  "welcome back, {handle}. you know how this ends.": "bem-vindo de volta, {handle}. você sabe como isso termina.",
+  "Wait. Why does the file look different this time? The timestamps moved.": "Espera. Por que o arquivo está diferente desta vez? Os carimbos de tempo mudaram."
 };

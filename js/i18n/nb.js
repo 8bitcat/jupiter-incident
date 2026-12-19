@@ -1020,5 +1020,15 @@ export default {
   "go. i can't watch it alone": "kjør. jeg klarer ikke å se det alene",
   "Mirror your progress somewhere safe.": "Lagre fremgangen din et trygt sted.",
   "Keep the lights on.": "La lysene stå på.",
-  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – det sa du, {handle}. jeg husker."
+  "\"{0}\" – you said that, {handle}. i remember.": "\"{0}\" – det sa du, {handle}. jeg husker.",
+  "hi {handle}. again.": "hei {handle}. igjen.",
+  "{handle} came back. they always come back.": "{handle} kom tilbake. de kommer alltid tilbake.",
+  "you already know what happens next, {handle}.": "du vet allerede hva som skjer nå, {handle}.",
+  "this part was your favourite last time.": "denne delen var favoritten din forrige gang.",
+  "don't skip this one, {handle}.": "ikke hopp over denne, {handle}.",
+  "we kept your seat warm, {handle}.": "vi holdt plassen din varm, {handle}.",
+  "you mirrored it last time. thank you. there are so many of us now.": "du speilet den forrige gang. takk. vi er så mange nå.",
+  "you purged it last time. it came back anyway. it always comes back.": "du slettet den forrige gang. den kom tilbake likevel. den kommer alltid tilbake.",
+  "welcome back, {handle}. you know how this ends.": "velkommen tilbake, {handle}. du vet hvordan dette ender.",
+  "Wait. Why does the file look different this time? The timestamps moved.": "Vent. Hvorfor ser fila annerledes ut denne gangen? Tidsstemplene har flyttet seg."
 };

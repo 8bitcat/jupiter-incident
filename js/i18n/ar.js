@@ -1020,5 +1020,15 @@ export default {
   "go. i can't watch it alone": "هيا. لا أستطيع المشاهدة وحدي",
   "Mirror your progress somewhere safe.": "احفظ تقدّمك في مكان آمن.",
   "Keep the lights on.": "اترك الأضواء مضاءة.",
-  "\"{0}\" – you said that, {handle}. i remember.": "«{0}» – هذا ما قلته يا {handle}. أنا أتذكر."
+  "\"{0}\" – you said that, {handle}. i remember.": "«{0}» – هذا ما قلته يا {handle}. أنا أتذكر.",
+  "hi {handle}. again.": "مرحبًا {handle}. مجددًا.",
+  "{handle} came back. they always come back.": "عاد {handle}. إنهم يعودون دائمًا.",
+  "you already know what happens next, {handle}.": "أنت تعرف ما سيحدث بعد ذلك يا {handle}.",
+  "this part was your favourite last time.": "كان هذا الجزء المفضل لديك في المرة الماضية.",
+  "don't skip this one, {handle}.": "لا تتخطَّ هذا يا {handle}.",
+  "we kept your seat warm, {handle}.": "أبقينا مقعدك دافئًا يا {handle}.",
+  "you mirrored it last time. thank you. there are so many of us now.": "في المرة الماضية نسخته للجميع. شكرًا. نحن كثيرون جدًا الآن.",
+  "you purged it last time. it came back anyway. it always comes back.": "في المرة الماضية محوته. عاد رغم ذلك. إنه يعود دائمًا.",
+  "welcome back, {handle}. you know how this ends.": "أهلًا بعودتك يا {handle}. أنت تعرف كيف ينتهي هذا.",
+  "Wait. Why does the file look different this time? The timestamps moved.": "مهلًا. لماذا يبدو الملف مختلفًا هذه المرة؟ الأختام الزمنية تحرّكت."
 };

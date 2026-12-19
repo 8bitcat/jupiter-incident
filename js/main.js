@@ -17,6 +17,7 @@ import { FLERSPEL } from './flerspel.js';
 import * as G from './guide.js';
 import * as SIG from './signal.js';
 import * as SV from './svar.js';
+import * as IG from './igen.js';
 // appens id i App Store: «Betygsätt», delningen (alltid App Store-länken, Carl 2026-12-15) och «Fler spel».
 // Webbversionen delar fullversionens länk.
 const APP_ID = LITE ? '6843678986' : '6843643256';
@@ -78,6 +79,8 @@ $('#clock').onclick = () => {
 const SATURN_POST = ['kat_static', 'New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.'];
 function allPosts() {
   const out = INTRO_POSTS.map((p) => ({ p, seg: 0 }));
+  // rapporten 19 dec (s4): andra genomspelningen – tråden minns förra slutet
+  if (S.runs > 0) IG.poster(S.forraSlut || (S.endings.mirror ? 'mirror' : S.endings.purge ? 'purge' : null)).forEach((p) => out.push({ p, seg: 0 }));
   const citat = citatPlats();
   for (const s of SEGMENTS) if (S.played[s.id]) {
     s.posts.forEach((p) => out.push({ p, seg: s.id }));
@@ -805,6 +808,8 @@ async function play(s, franPussel = false) {
   const sp = S.fast ? 0.55 : 1;
   const ev = [...s.ev];
   if (s.id === 1 && S.endings.mirror) ev.splice(ev.length - 2, 0, { k: 'chat', user: '{handle}', text: 'hello chat' });
+  // rapporten 19 dec (s4): andra genomspelningen – hollow_hour vet spelarens namn från början
+  if (S.runs > 0 && !s.fil) ev.splice(Math.floor(ev.length * 0.6), 0, { k: 'chat', user: 'hollow_hour', text: IG.chatt(s.id) });
   // förladda segmentets röster medan bilden startar
   let sayIdx = 0;
   if (S.voices) s.ev.forEach((e) => { if (e.k === 'say') voiceParts(s.id, sayIdx++, e.text).forEach((u) => u && A.loadVoice(u)); });
@@ -1069,6 +1074,8 @@ async function share() {
 
 function restart() {
   for (const x of FIL1) { delete S.decoded[x.id]; delete S.played[x.id]; }   // fil 2 och samlingen ligger kvar
+  if (S.svar) for (const x of FIL1) delete S.svar[x.id];   // s3: nya svar i nästa genomspelning
+  S.forraSlut = S.ending || S.forraSlut;   // s4: tråden och chatten minns förra slutet
   S.scares = {}; S.seen = 0; S.ending = null; S.runs++; save();
   $('#top').classList.remove('mirror'); $('#topfile').textContent = 'HALCYON_FDR.bin';
   ov.hidden = true; ov.innerHTML = ''; show('thread');
