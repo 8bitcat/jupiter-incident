@@ -1,62 +1,154 @@
 [
  {
-  "k": "SIGNAL DECODED",
+  "k": "REPLY AS {0}",
   "ctx": "user interface text in main.js"
  },
  {
-  "k": "next at 03:14",
-  "ctx": "user interface text in main.js"
+  "k": "I heard it too. Something answered them.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "TONIGHT'S SIGNAL · {0}",
-  "ctx": "user interface text in main.js"
+  "k": "That wasn't a glitch. Look at the timestamps.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "SIGNAL",
-  "ctx": "user interface text in main.js"
+  "k": "They weren't alone up there.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "Something new on the Halcyon frequency.",
-  "ctx": "user interface text in notiser.js"
+  "k": "I believe them. All of it.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "Caught something on 20.1 MHz at 03:14. Same carrier as the FDR. Nobody else on the board heard it.",
-  "ctx": "user interface text in signal.js"
+  "k": "Something was listening. I'm sure of it.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "Ran tonight's fragment through the decoder. It's a timestamp: MET 211d 03:14. That's after the stream went dark.",
-  "ctx": "user interface text in signal.js"
+  "k": "Same thing on my end. The audio moved.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "is anyone else getting these at night or just me",
-  "ctx": "user interface text in signal.js"
+  "k": "This is edited. Someone is messing with us.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "you came back. good. keep listening.",
-  "ctx": "user interface text in signal.js"
+  "k": "Fake. Nobody could pull this off in 2011.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "Tonight's packet had chat in it. Usernames I don't recognise. All typing the same word.",
-  "ctx": "user interface text in signal.js"
+  "k": "Lag and compression. That's all it is.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "Kestrel says the Halcyon antenna was switched off after day 211. Then who is transmitting?",
-  "ctx": "user interface text in signal.js"
+  "k": "Somebody built this to go viral.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "decoded tonight's in 40 seconds. the waveform had my handle in it",
-  "ctx": "user interface text in signal.js"
+  "k": "I'll believe it when someone finds the source.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "{handle}. same time tomorrow.",
-  "ctx": "user interface text in signal.js"
+  "k": "Too clean. Real recordings are messier.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "Signal strength goes UP every night. It's not drifting away. It's getting closer.",
-  "ctx": "user interface text in signal.js"
+  "k": "Keep decoding. Don't stop now.",
+  "ctx": "user interface text in svar.js"
  },
  {
-  "k": "Counted the knocks in tonight's audio. Four. Then one. Then nothing until 03:14.",
-  "ctx": "user interface text in signal.js"
+  "k": "Next segment. I need to know.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Saving everything locally, just in case.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Decoding the next one right now.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Whatever it is, I'm not stopping.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Who's still awake? Let's do the next one.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Same. And it gets clearer the more of the file you open.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Thank you. I thought I was the only one.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "please be careful. they would want us to be careful.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "ok you are scaring me a bit now",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Write down what you heard. Exact words. Before it changes.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Then we listen together.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "finally someone with sense. ARG all the way",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Maybe. Then explain the 2.9 seconds.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "I wanted it to be fake too.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Their families would like a word.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Checked the metadata. Nothing edited. I wish it was.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "respect. still opening the next one tho",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "With you. Post what you get.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Careful. Sleep between segments.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "same lol. one more and then bed",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "go. i can't watch it alone",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Mirror your progress somewhere safe.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "Keep the lights on.",
+  "ctx": "user interface text in svar.js"
+ },
+ {
+  "k": "\"{0}\" – you said that, {handle}. i remember.",
+  "ctx": "user interface text in svar.js"
  }
 ]

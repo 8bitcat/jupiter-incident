@@ -301,3 +301,7 @@ body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 .signalkort b, .signalkort small { margin-inline-start: auto; }
 .signalkort.klar { border-color: var(--line); color: var(--dim); cursor: default; }
 .signalpost { border-left-color: var(--amber); }
+/* rapporten 19 dec (s3): svara i tråden */
+.svar { margin: 6px 0 14px; padding: 10px 0 0; border-top: 1px dashed var(--line); }
+.svar-h { font-size: 11px; color: var(--dim); letter-spacing: 0.1em; margin-bottom: 8px; }
+.svar-val { display: block; width: 100%; text-align: start; letter-spacing: 0; margin-bottom: 8px; line-height: 1.4; }

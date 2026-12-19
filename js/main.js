@@ -16,6 +16,7 @@ import { betygOgonblick } from './betyg.js';
 import { FLERSPEL } from './flerspel.js';
 import * as G from './guide.js';
 import * as SIG from './signal.js';
+import * as SV from './svar.js';
 // appens id i App Store: «Betygsätt», delningen (alltid App Store-länken, Carl 2026-12-15) och «Fler spel».
 // Webbversionen delar fullversionens länk.
 const APP_ID = LITE ? '6843678986' : '6843643256';
@@ -77,12 +78,39 @@ $('#clock').onclick = () => {
 const SATURN_POST = ['kat_static', 'New dump on the board. Same anonymous uploader as HALCYON_FDR.bin: twelve tape reels from a 2011 reality show on its way to Saturn. Kestrel flew that one too. Look for 2011 Saturn Incident in the App Store.'];
 function allPosts() {
   const out = INTRO_POSTS.map((p) => ({ p, seg: 0 }));
-  for (const s of SEGMENTS) if (S.played[s.id]) s.posts.forEach((p) => out.push({ p, seg: s.id }));
+  const citat = citatPlats();
+  for (const s of SEGMENTS) if (S.played[s.id]) {
+    s.posts.forEach((p) => out.push({ p, seg: s.id }));
+    // rapporten 19 dec (s3): spelarens svar och forumets svar, och hollow_hour som citerar det tre segment senare
+    const h = S.svar?.[s.id];
+    if (h) out.push({ p: ['{handle}', SV.svarText(s.id, h)], seg: s.id }, { p: SV.forumSvar(s.id, h), seg: s.id });
+    if (citat && citat.seg === s.id) out.push({ p: ['hollow_hour', t(SV.CITAT, t(citat.text))], seg: s.id });
+  }
   if (S.ending) ENDINGS[S.ending].posts.forEach((p) => out.push({ p, seg: 99 }));
   if (S.ending2) ENDINGS[S.ending2].posts.forEach((p) => out.push({ p, seg: 98 }));
   // Saturn-rapporten 17 dec (p4): efter ett slut kommer nästa dump från samma uppladdare – 2011 Saturn Incident
   if (S.ending || S.ending2) out.push({ p: SATURN_POST, seg: 97 });
   return out;
+}
+// första svaret spelaren gav, och segmentet tre steg senare i samma fil där hollow_hour citerar det (s3)
+function citatPlats() {
+  for (const lista of [FIL1, FIL2]) for (let k = 0; k < lista.length; k++) {
+    const h = S.svar?.[lista[k].id];
+    if (h) { const mal = lista[k + 3]; return mal ? { seg: mal.id, text: SV.svarText(lista[k].id, h) } : null; }
+  }
+  return null;
+}
+function svarRuta(seg) {
+  const d = el('div', 'svar', `<div class="svar-h">${esc(t('REPLY AS {0}', S.handle || 'anon'))}</div>`);
+  for (const h of SV.HALLNING) {
+    const b = el('button', 'btn wide svar-val', esc(t(SV.svarText(seg, h))));
+    b.onclick = (e) => {
+      e.stopPropagation(); S.svar = { ...(S.svar || {}), [seg]: h }; save();
+      stat('svar', { seg: pos(SEGMENTS.find((x) => x.id === seg)), val: h }); A.blip(1600, 0.04, 0.04); renderThread();
+    };
+    d.append(b);
+  }
+  return d;
 }
 function updateBadge() {
   const n = allPosts().length - S.seen; const b = $('#badge'); b.hidden = n <= 0; b.textContent = n;
@@ -548,6 +576,8 @@ async function renderThread() {
   if (my !== threadAnim) return;
   const next = SEGMENTS.find((s) => segState(s) === 'next' || segState(s) === 'ready');
   view.onclick = null;
+  const sista = posts.filter((x) => x.seg > 0 && x.seg < 97).at(-1);
+  if (sista && !S.svar?.[sista.seg] && sista.seg !== 12 && sista.seg !== 24) box.append(svarRuta(sista.seg));   // s3: svara på senaste segmentet
   if (S.played[1]) box.append(signalRuta());   // rapporten 19 dec (s1): nattinläggen och kortet sist, där tråden stannar
   if (next && !S.ending) { const b = el('button', 'btn primary wide', esc(next.id === 1 ? t('OPEN THE FILE') : t('CONTINUE: SEG {0}', pad(pos(next))))); b.onclick = () => show('files'); box.append(b); }
   view.scrollTop = view.scrollHeight;
