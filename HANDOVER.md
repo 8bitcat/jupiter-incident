@@ -1,7 +1,7 @@
-# HANDOVER – 2011 Jupiter Incident (2026-12-19 kväll, avslutande)
+# HANDOVER – 2011 Jupiter Incident (2026-12-22, avslutande – innehållet från 19 dec gäller)
 
 Skriven av sessionen `kingensdator-soft-sonnet` efter tornets uppdrag «apprapport + bygg alla förslag» (start-1797685709291.txt).
-Inga bakgrundsskal, vakter, loopar, testservrar eller köjobb körs från sessionen. Byggmappen C:\GamesProjects\jupiter-bygg är borttagen.
+Inga bakgrundsskal, vakter, loopar, testservrar eller köjobb körs från sessionen (kollat igen 22 dec när tornet stängde fönstret; inget nytt arbete sedan 19 dec). Apples läge nedan är från 19 dec och har inte kollats om – tornet väcker sessionen när det ändras. Byggmappen C:\GamesProjects\jupiter-bygg är borttagen.
 
 ## Läget nu (19 dec 19:20)
 
