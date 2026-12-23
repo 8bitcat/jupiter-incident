@@ -544,11 +544,11 @@ async function paywall(after, plats = 'seg', vidStang) {
       <h2>${esc(t('THE REST OF THE FILE IS LOCKED'))}</h2>
       ${ingar()}
       <p class="nasta">${esc(t('NEXT: SEG {0} · {1}', pad(K.FREE + 1), t(FIL1[K.FREE].title)))} — ${esc(t('Something is knocking on the hull.'))}</p>
-      ${app ? `<button class="btn primary wide fill" id="buy">${esc(t('UNLOCK THE FULL FILE'))}<span id="pris">${K.prisText() ? ' · ' + esc(K.prisText()) : ''}</span></button>
-        <button class="btn wide" id="rest">${esc(t('RESTORE PURCHASE'))}</button>`
+      ${app ? `<button class="btn primary wide fill" id="buy">${esc(t('UNLOCK THE FULL FILE'))}<span id="pris">${K.prisText() ? ' · ' + esc(K.prisText()) : ''}</span></button>`
       : `<p>${esc(LITE ? t('The full file is in the full version of the game.') : t('The full file is in the iPhone app.'))}</p><a class="btn primary wide fill" id="get" href="${FULL_URL}" target="_blank" rel="noopener">${esc(LITE ? t('GET THE FULL VERSION') : t('GET THE APP'))}</a>`}
       <p class="pz-msg" id="msg"></p>
       <button class="btn wide" id="later">${esc(t('NOT NOW'))}</button>
+      ${app ? `<button class="aterst" id="rest">${esc(t('RESTORE PURCHASE'))}</button>` : ''}
     </div>`;
   const close = () => { ov.hidden = true; ov.innerHTML = ''; };
   const nej = () => { close(); vidStang?.(); };
@@ -571,12 +571,12 @@ async function paywall2(after, plats = 'gs_seg', vidStang) {
       <div class="counter">🔒</div>
       <h2>${esc(t('THE NIGHT SHIFT IS LOCKED'))}</h2>
       <p>${esc(t('Segments 2–6 of GROUND_SHIFT.bin: the dish, the seventh person, the knocking at the door, the last recording, Christmas morning. Six pieces of evidence, two new endings and REEL 15.'))}</p>
-      ${app ? `<button class="btn primary wide fill" id="buy">${esc(t('UNLOCK GROUND_SHIFT.bin'))} · ${esc(pris)}</button>
-        <button class="btn wide" id="rest">${esc(t('RESTORE PURCHASE'))}</button>`
+      ${app ? `<button class="btn primary wide fill" id="buy">${esc(t('UNLOCK GROUND_SHIFT.bin'))} · ${esc(pris)}</button>`
       : iapp ? `<p>${esc(t('The night shift opens very soon. Check back in a day or two.'))}</p>`
       : `<p>${esc(t('The full file is in the iPhone app.'))}</p><a class="btn primary wide" id="get" href="${FULL_URL}" target="_blank" rel="noopener">${esc(t('GET THE APP'))}</a>`}
       <p class="pz-msg" id="msg"></p>
       <button class="btn wide" id="later">${esc(t('NOT NOW'))}</button>
+      ${app ? `<button class="aterst" id="rest">${esc(t('RESTORE PURCHASE'))}</button>` : ''}
     </div>`;
   const close = () => { ov.hidden = true; ov.innerHTML = ''; };
   const nej = () => { close(); vidStang?.(); };

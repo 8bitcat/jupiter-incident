@@ -318,3 +318,5 @@ body.flimmer #app { animation: flimmer 0.18s steps(2) infinite; }
 .tv-kort.kopplad i { position: absolute; top: 6px; inset-inline-end: 8px; font-style: normal; color: var(--red); font-weight: bold; }
 .tv-kort.last { color: var(--dim); opacity: 0.55; cursor: default; }
 .doc.tavlarad .ik { color: var(--red); }
+/* köpkollen 24 dec: «Återställ köp» är en liten länk under köpsidan. Som lika stor knapp intill köpknappen trycktes den av dem som ville köpa (19 tryck, 0 köp i Lite). */
+.aterst { display: block; margin: 14px auto 0; padding: 12px 16px; min-height: 44px; background: none; border: 0; color: inherit; opacity: .6; font: inherit; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
